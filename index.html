@@ -42,20 +42,20 @@
                   radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.25), transparent 50%),
                   linear-gradient(180deg, #040b1a 0%, #0b1936 55%, #071226 100%);
     }
-    .theme-royal {
-      background: radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.26), transparent 50%),
-                  radial-gradient(circle at 15% 45%, rgba(225, 29, 72, 0.2), transparent 45%),
-                  linear-gradient(180deg, #16091c 0%, #271033 55%, #120718 100%);
-    }
-    .theme-cosmos {
-      background: radial-gradient(circle at 75% 15%, rgba(139, 92, 246, 0.28), transparent 48%),
-                  radial-gradient(circle at 20% 40%, rgba(14, 165, 233, 0.22), transparent 50%),
-                  linear-gradient(180deg, #030712 0%, #0f172a 55%, #050a18 100%);
+    .theme-night {
+      background: radial-gradient(circle at 50% 12%, rgba(59, 130, 246, 0.24), transparent 50%),
+                  radial-gradient(circle at 20% 45%, rgba(14, 165, 233, 0.16), transparent 45%),
+                  linear-gradient(180deg, #020617 0%, #09132b 55%, #030712 100%);
     }
     .theme-forest {
-      background: radial-gradient(circle at 50% 15%, rgba(52, 211, 153, 0.22), transparent 50%),
+      background: radial-gradient(circle at 50% 15%, rgba(52, 211, 153, 0.24), transparent 50%),
                   radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.14), transparent 45%),
                   linear-gradient(180deg, #041311 0%, #0a2923 55%, #041411 100%);
+    }
+    .theme-purple {
+      background: radial-gradient(circle at 75% 15%, rgba(168, 85, 247, 0.3), transparent 48%),
+                  radial-gradient(circle at 20% 40%, rgba(236, 72, 153, 0.2), transparent 50%),
+                  linear-gradient(180deg, #0f051d 0%, #1e0b36 55%, #090312 100%);
     }
 
     .glass-pill {
@@ -117,6 +117,15 @@
       animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-pin-shake {
+      animation: pinShake 0.36s ease-in-out;
+    }
+
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
 
@@ -132,7 +141,7 @@
   <!-- ==================== 1. YUQORI HEADER ==================== -->
   <header class="relative z-20 w-full max-w-[100vw] px-3 pt-3 sm:px-6 sm:pt-4 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-1.5 min-w-0">
-      <div class="glass-pill rounded-2xl px-3 py-1.5 flex items-center gap-2 min-w-0">
+      <div id="brandLogoTrigger" title="QorYulduz" class="glass-pill rounded-2xl px-3 py-1.5 flex items-center gap-2 min-w-0 select-none cursor-pointer">
         <span class="text-lg flex-shrink-0">✨</span>
         <div class="min-w-0 leading-tight">
           <div class="font-display font-extrabold text-sm sm:text-base bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent truncate">
@@ -153,7 +162,7 @@
 
     <!-- Boshqaruv Tugmalari -->
     <div class="flex items-center gap-1.5 flex-wrap justify-end">
-      <button id="manageTreeBtn" type="button" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300 border-amber-400/35 flex items-center gap-1">
+      <button id="manageTreeBtn" type="button" style="display: none;" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-bold text-amber-300 border-amber-400/35 items-center gap-1">
         <span>⚙️</span>
         <span class="hidden sm:inline">Boshqarish</span>
       </button>
@@ -200,28 +209,28 @@
       <div>
         <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Orqa fon sahnasi</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-theme="theme-aurora" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/10 border border-amber-400 text-amber-200">🌌 Shimol yog'dusi</button>
-          <button type="button" data-theme="theme-royal" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">👑 Oltin saroy</button>
-          <button type="button" data-theme="theme-cosmos" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🪐 Muzli koinot</button>
-          <button type="button" data-theme="theme-forest" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🌲 Qishki o'rmon</button>
+          <button type="button" data-theme="theme-aurora" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/10 border border-amber-400 text-amber-200">🌌 Shimoliy yog'du</button>
+          <button type="button" data-theme="theme-night" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🌃 Tungi osmon</button>
+          <button type="button" data-theme="theme-forest" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🎄 Qishki o'rmon</button>
+          <button type="button" data-theme="theme-purple" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🔮 Sehrli binafsha</button>
         </div>
       </div>
       <div>
         <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Chiroqlar rejimi</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-light="classic" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/10 border border-cyan-400 text-cyan-200">✨ Klassik</button>
-          <button type="button" data-light="party" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">⚡ Tezkor</button>
-          <button type="button" data-light="calm" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🕯️ Mayin</button>
-          <button type="button" data-light="gold" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🌟 Oltin nur</button>
+          <button type="button" data-light="colorful" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/10 border border-cyan-400 text-cyan-200">✨ Rang-barang</button>
+          <button type="button" data-light="gold" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">🌟 Issiq oltin</button>
+          <button type="button" data-light="ice" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">❄️ Muz ko'k</button>
+          <button type="button" data-light="disco" class="light-opt touch-target text-xs font-semibold rounded-xl px-2 py-2 bg-white/5 border border-white/10 text-slate-200">⚡ Disko</button>
         </div>
       </div>
       <div>
         <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Archa uchi bezagi</div>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" data-topper="star" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/10 border border-amber-400">⭐ Yulduz</button>
-          <button type="button" data-topper="moon" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">🌙 Oy</button>
-          <button type="button" data-topper="angel" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">👼 Farishta</button>
-          <button type="button" data-topper="crown" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">👑 Toj</button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-topper="star" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/10 border border-amber-400">⭐ Oltin Yulduz</button>
+          <button type="button" data-topper="snow" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">❄️ Qor Parchasi</button>
+          <button type="button" data-topper="crown" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">👑 Oltin Toj</button>
+          <button type="button" data-topper="crystal" class="topper-opt touch-target text-xs font-bold rounded-xl py-1.5 bg-white/5 border border-white/10">💎 Muz Kristall</button>
         </div>
       </div>
     </div>
@@ -313,7 +322,7 @@
           Savollarga sirli tarzda javob ber, uni qanchalik bilishingni tekshir va archaga o'yinchoq os!
         </p>
       </div>
-      <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+      <div id="dockStartForm" class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
         <input
           id="guestNameInput"
           type="text"
@@ -326,6 +335,9 @@
           <span>Boshladik</span>
           <span>🚀</span>
         </button>
+      </div>
+      <div id="dockClosedBanner" class="hidden w-full sm:w-auto bg-rose-500/15 border border-rose-400/35 rounded-2xl px-4 py-2.5 text-xs font-bold text-rose-200 text-center">
+        🔒 Test hozircha egasi tomonidan yopilgan
       </div>
     </div>
   </section>
@@ -502,136 +514,302 @@
         </button>
       </div>
 
-      <!-- 2-BOSQICH -->
+      <!-- 2-BOSQICH: SAVOLLARNI TANLASH VA TAHRIRLASH -->
       <div id="creatorStep2" class="hidden space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-2xl p-2.5">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs text-slate-300 font-semibold">Soni:</span>
-            <button type="button" data-qcount="5" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">5 ta</button>
-            <button type="button" data-qcount="10" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-amber-400/25 border border-amber-400 text-amber-200 font-bold">10 ta</button>
+            <button type="button" data-qcount="5" class="qcount-btn min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-slate-200">5 ta</button>
+            <button type="button" data-qcount="10" class="qcount-btn min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-200">10 ta</button>
+            <button type="button" data-qcount="15" class="qcount-btn min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-slate-200">15 ta</button>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="randomQuestionsBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/35 text-cyan-200">🎲 Tasodifiy to'ldirish</button>
-            <button id="addCustomQuestionBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/35 text-emerald-200">+ O'z savolingiz</button>
+            <button id="randomQuestionsBtn" type="button" class="min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-cyan-500/20 border border-cyan-400/35 text-cyan-200">🎲 Tasodifiy</button>
+            <button id="addCustomQuestionBtn" type="button" class="min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-200">+ Savol</button>
           </div>
         </div>
 
-        <p class="text-[11px] text-slate-400">O'zingizga mos to'g'ri javobni belgilang (yashil ramka):</p>
+        <div id="creatorQuestionsList" class="space-y-2.5 max-h-[42dvh] overflow-y-auto custom-scroll pr-1"></div>
 
-        <div id="creatorQuestionsList" class="space-y-3 max-h-[45dvh] overflow-y-auto custom-scroll pr-1"></div>
-
-        <div class="flex gap-2 pt-1">
-          <button id="backToStep1Btn" type="button" class="glass-pill touch-target px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-200">← Orqaga</button>
-          <button id="saveTreeBtn" type="button" class="btn-gold touch-target flex-1 py-3 rounded-xl font-display font-extrabold text-xs sm:text-sm">
-            Archani yaratish va Silka olish ✨
+        <div class="flex items-center gap-2 pt-1">
+          <button id="backToStep1Btn" type="button" class="glass-pill touch-target px-4 py-3 rounded-xl text-xs font-bold text-slate-200">
+            ← Orqaga
+          </button>
+          <button id="saveTreeBtn" type="button" class="btn-gold touch-target flex-1 py-3 rounded-xl font-display font-extrabold text-sm">
+            ✨ Archani yaratish va havola olish
           </button>
         </div>
       </div>
 
-      <!-- 3-BOSQICH -->
-      <div id="creatorStep3" class="hidden flex-col items-center text-center">
-        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-3xl mb-3">🎉</div>
-        <h3 class="font-display font-extrabold text-lg text-white mb-1">Archangiz tayyor!</h3>
-        <p class="text-xs text-slate-300 mb-4 max-w-sm">Quyidagi havolani do'stlaringizga yuboring — ular test yechishi bilan natijasi jonli archangizda ko'rinadi.</p>
+      <!-- 3-BOSQICH: TAYYOR SILKA -->
+      <div id="creatorStep3" class="hidden flex-col space-y-4">
+        <div class="bg-emerald-500/15 border border-emerald-400/35 rounded-2xl p-4 text-center">
+          <div class="text-2xl mb-1">🎉</div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-white">Archangiz tayyor bo'ldi!</h3>
+          <p class="text-xs text-slate-300 mt-1">Quyidagi havolani do'stlaringizga yuboring — ularning javoblari jonli tarzda archangizga tushadi.</p>
+        </div>
 
-        <div class="w-full bg-white/10 border border-white/20 rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-3">
-          <input id="shareLinkInput" type="text" readonly class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-cyan-200 px-2 py-1.5 outline-none" />
-          <button id="copyLinkBtn" type="button" class="touch-target bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap">
-            Nusxalash 📋
+        <div class="flex items-center gap-2">
+          <input id="shareLinkInput" type="text" readonly class="touch-target flex-1 min-w-0 bg-black/35 border border-white/15 rounded-xl px-3 py-2.5 text-xs text-cyan-200 outline-none" />
+          <button id="copyLinkBtn" type="button" class="btn-gold touch-target px-4 py-2.5 rounded-xl font-extrabold text-xs whitespace-nowrap">
+            Nusxa 📋
           </button>
         </div>
 
-        <div class="w-full bg-amber-400/10 border border-amber-400/30 rounded-2xl px-3.5 py-2.5 mb-4 flex items-center justify-between gap-2 text-left">
-          <div>
-            <div class="text-[11px] font-semibold text-amber-200">🔑 Boshqaruv PIN-kodi (boshqa telefondan kirish uchun)</div>
-            <div class="text-[11px] text-slate-300">Archani tozalash yoki javoblarni o'chirish uchun saqlab qo'ying</div>
-          </div>
-          <span id="creatorPinDisplay" class="font-display font-black text-lg text-amber-300 bg-black/40 border border-amber-400/40 px-3 py-1 rounded-xl tracking-widest">0000</span>
-        </div>
-
-        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <a id="tgShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="touch-target bg-[#229ED9] text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5">
-            <span>✈️</span>
-            <span>Telegramda ulashish</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a id="shareTelegramBtn" href="#" target="_blank" rel="noopener" class="touch-target bg-[#229ED9] text-white font-bold text-xs rounded-xl py-3 px-4 flex items-center justify-center gap-2">
+            <span>✈️ Telegramda ulashish</span>
           </a>
-          <button id="testAsFriendBtn" type="button" class="btn-gold touch-target py-3 rounded-xl text-xs font-extrabold">
-            Do'st sifatida sinash 👀
-          </button>
-          <button id="goToMyTreeBtn" type="button" class="glass-pill touch-target py-3 rounded-xl text-xs font-bold text-white">
-            Archamni ko'rish 🎄
+          <button id="goToCreatedTreeBtn" type="button" class="glass-pill touch-target text-white font-bold text-xs rounded-xl py-3 px-4 flex items-center justify-center gap-2">
+            <span>🎄 Archamga o'tish</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 9. EGASI UCHUN BOSHQARUV PANELI (⚙️ BOSHQARISH) ==================== -->
+  <!-- ==================== 9. TELEFON QULFI & 3 BO'LIMLI ADMIN BOSHQARUV PANELI ==================== -->
   <div id="manageModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/85 backdrop-blur-md p-2 sm:p-4">
-    <div class="glass-card w-full max-w-[540px] max-h-[92dvh] overflow-y-auto custom-scroll rounded-t-3xl sm:rounded-3xl p-4 sm:p-6 animate-pop">
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <div class="min-w-0">
-          <h2 class="font-display font-extrabold text-base sm:text-xl text-white truncate">⚙️ Archani Boshqarish</h2>
-          <p id="manageSubtitle" class="text-[11px] sm:text-xs text-slate-300">Egasi uchun maxsus boshqaruv paneli</p>
+    <div class="glass-card w-full max-w-[600px] max-h-[92dvh] overflow-y-auto custom-scroll rounded-t-3xl sm:rounded-3xl p-4 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-white">⚙️ Archani Boshqarish</h2>
+          <p id="manageSubtitle" class="text-[11px] text-slate-300">Xavfsizlik tekshiruvi</p>
         </div>
-        <button id="closeManageBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
+        <button id="closeManageBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
       </div>
 
-      <!-- PIN orqali tasdiqlash oynasi -->
-      <div id="managePinGate" class="space-y-3 py-2">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-xs text-slate-300 leading-relaxed">
-          🔐 Ushbu archa egasi ekanligingizni tasdiqlash uchun archa yaratilganda berilgan <b>4 xonali PIN-kodni</b> kiriting:
+      <!-- TELEFON QULFI KO'RINISHIDAGI MAXFIY PIN OYNASI -->
+      <div id="managePinGate" class="py-3 px-2 flex flex-col items-center text-center select-none">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-xl mb-2">
+          🔒
         </div>
-        <div class="flex items-center gap-2">
-          <input id="managePinInput" type="tel" inputmode="numeric" maxlength="4" placeholder="4 xonali PIN" class="touch-target flex-1 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white text-center font-display font-extrabold tracking-widest" />
-          <button id="unlockManageBtn" type="button" class="btn-gold touch-target px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm">
-            Kirish 🔓
+        <h3 class="font-display font-extrabold text-base sm:text-lg text-white">Maxfiy Kodni Kiriting</h3>
+        <p id="managePinPromptDesc" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+          Boshqaruv panelini ochish uchun 4 xonali kodingizni tering
+        </p>
+
+        <!-- Telefon qulfidagi 4 ta dumaloq nuqta -->
+        <div id="pinDotsContainer" class="flex items-center justify-center gap-4 my-5">
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40 bg-transparent transition-all duration-150"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40 bg-transparent transition-all duration-150"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40 bg-transparent transition-all duration-150"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-white/40 bg-transparent transition-all duration-150"></span>
+        </div>
+
+        <!-- Telefon ekranidagi raqamli klaviatura -->
+        <div id="pinKeypadGrid" class="grid grid-cols-3 gap-3.5 max-w-[260px] w-full mx-auto">
+          <button type="button" data-digit="1" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">1</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">&nbsp;</span>
+          </button>
+          <button type="button" data-digit="2" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">2</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">ABC</span>
+          </button>
+          <button type="button" data-digit="3" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">3</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">DEF</span>
+          </button>
+          <button type="button" data-digit="4" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">4</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">GHI</span>
+          </button>
+          <button type="button" data-digit="5" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">5</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">JKL</span>
+          </button>
+          <button type="button" data-digit="6" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">6</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">MNO</span>
+          </button>
+          <button type="button" data-digit="7" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">7</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">PQRS</span>
+          </button>
+          <button type="button" data-digit="8" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">8</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">TUV</span>
+          </button>
+          <button type="button" data-digit="9" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">9</span>
+            <span class="text-[8px] tracking-widest text-slate-400 mt-0.5">WXYZ</span>
+          </button>
+          <button type="button" id="pinClearKey" class="w-16 h-16 mx-auto rounded-full bg-white/5 hover:bg-white/10 active:scale-95 transition flex items-center justify-center text-[11px] font-bold text-slate-300">
+            Tozalash
+          </button>
+          <button type="button" data-digit="0" class="pin-key w-16 h-16 mx-auto rounded-full glass-pill hover:bg-white/15 active:scale-95 transition flex flex-col items-center justify-center">
+            <span class="font-display font-bold text-xl text-white leading-none">0</span>
+          </button>
+          <button type="button" id="pinBackKey" class="w-16 h-16 mx-auto rounded-full bg-white/5 hover:bg-white/10 active:scale-95 transition flex items-center justify-center text-base font-bold text-amber-200">
+            ⌫
           </button>
         </div>
       </div>
 
-      <!-- Tasdiqlangan Boshqaruv Paneli -->
+      <!-- TASDIQLANGAN 3 BO'LIMLI ADMIN PANELI -->
       <div id="manageDashboard" class="hidden space-y-4">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-200">🔑 Boshqaruv PIN-kodingiz:</span>
-            <span id="managePinBadge" class="font-display font-black text-sm text-amber-300 bg-amber-400/15 border border-amber-400/35 px-3 py-0.5 rounded-lg tracking-widest">----</span>
+        <div class="grid grid-cols-3 gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+          <button type="button" data-mtab="responses" class="admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-extrabold bg-amber-400 text-slate-950">
+            📋 Javoblar
+          </button>
+          <button type="button" data-mtab="design" class="admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-bold text-slate-200">
+            🎨 Dizayn
+          </button>
+          <button type="button" data-mtab="security" class="admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-bold text-slate-200">
+            📝 Savol & PIN
+          </button>
+        </div>
+
+        <!-- TAB 1: 📋 JAVOBLAR & TOZALASH -->
+        <div id="adminTabResponses" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-[11px] text-slate-400">Jami ishtirokchilar</div>
+              <div id="adminTotalPlayersStat" class="font-display font-black text-xl text-cyan-300 mt-0.5">0 ta</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-[11px] text-slate-400">O'rtacha natija</div>
+              <div id="adminAvgScoreStat" class="font-display font-black text-xl text-amber-300 mt-0.5">0%</div>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5 flex items-center gap-2">
             <input id="manageShareLinkInput" type="text" readonly class="flex-1 min-w-0 bg-black/30 border border-white/10 rounded-xl px-2.5 py-2 text-xs text-cyan-200 outline-none" />
             <button id="manageCopyLinkBtn" type="button" class="touch-target bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap">
-              Nusxa 📋
+              Silka 📋
             </button>
+          </div>
+
+          <div class="bg-rose-500/10 border border-rose-400/30 rounded-2xl p-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-rose-200">🧹 Barcha o'yinchoqlarni tozalash</div>
+                <div class="text-[11px] text-slate-300">Archa bo'shaydi, savollar va silka saqlanadi.</div>
+              </div>
+              <button id="askClearTreeBtn" type="button" class="touch-target bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap">
+                🧹 Barcha o'yinchoqlarni tozalash
+              </button>
+            </div>
+            <div id="clearConfirmBox" class="hidden mt-3 pt-3 border-t border-rose-400/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+              <span class="text-xs font-bold text-rose-200">Rostdan ham barcha o'yinchoq va javoblar o'chirilsinmi?</span>
+              <div class="flex items-center gap-2">
+                <button id="cancelClearBtn" type="button" class="glass-pill touch-target px-3 py-2 rounded-xl text-xs font-bold text-slate-200">Yo'q</button>
+                <button id="confirmClearBtn" type="button" class="touch-target bg-rose-500 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold">Ha, tozalansin!</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-200">📋 Javoblar (<span id="manageCountLabel">0</span>)</span>
+              <span class="text-[11px] text-slate-400">Ustiga bossangiz javoblari ochiladi</span>
+            </div>
+            <div id="manageEntriesList" class="space-y-2 max-h-[34dvh] overflow-y-auto custom-scroll pr-1"></div>
           </div>
         </div>
 
-        <!-- Archani tozalash -->
-        <div class="bg-rose-500/10 border border-rose-400/30 rounded-2xl p-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <div class="text-xs font-extrabold text-rose-200">🧹 Archani tozalash (noldan boshlash)</div>
-              <div class="text-[11px] text-slate-300 mt-0.5">Barcha o'yinchoq va javoblar o'chadi, lekin silka va savollaringiz o'zgarishsiz qoladi.</div>
-            </div>
-            <button id="askClearTreeBtn" type="button" class="touch-target bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap">
-              🧹 Archani tozalash
-            </button>
+        <!-- TAB 2: 🎨 ARCHA & MUHIT DIZAYNI -->
+        <div id="adminTabDesign" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Archa egasi ismi / Sarlavha</label>
+            <input id="adminCreatorNameInput" type="text" maxlength="24" class="touch-target w-full bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white" />
           </div>
 
-          <div id="clearConfirmBox" class="hidden mt-3 pt-3 border-t border-rose-400/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-            <span class="text-xs font-bold text-rose-200">Rostdan ham barcha javoblarni o'chirasizmi?</span>
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1">Do'stlar uchun taklif matni</label>
+            <textarea id="adminWelcomeTextInput" rows="2" maxlength="160" class="w-full bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2 text-white resize-none"></textarea>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-200 mb-1.5">Archa uchi bezagi</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              <button type="button" data-atop="star" class="admin-top-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">⭐ Oltin Yulduz</button>
+              <button type="button" data-atop="snow" class="admin-top-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">❄️ Qor Parchasi</button>
+              <button type="button" data-atop="crown" class="admin-top-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">👑 Oltin Toj</button>
+              <button type="button" data-atop="crystal" class="admin-top-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">💎 Muz Kristall</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-200 mb-1.5">Archa chiroqlari uslubi</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              <button type="button" data-alight="colorful" class="admin-light-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">✨ Rang-barang</button>
+              <button type="button" data-alight="gold" class="admin-light-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🌟 Issiq oltin</button>
+              <button type="button" data-alight="ice" class="admin-light-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">❄️ Muz ko'k</button>
+              <button type="button" data-alight="disco" class="admin-light-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">⚡ Disko</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-200 mb-1.5">Osmon / Orqa fon muhiti</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-atheme="theme-aurora" class="admin-theme-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🌌 Shimoliy yog'du</button>
+              <button type="button" data-atheme="theme-night" class="admin-theme-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🌃 Tungi osmon</button>
+              <button type="button" data-atheme="theme-forest" class="admin-theme-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🎄 Qishki o'rmon</button>
+              <button type="button" data-atheme="theme-purple" class="admin-theme-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🔮 Sehrli binafsha</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-200 mb-1.5">Qor yog'ish tezligi</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-asnow="normal" class="admin-snow-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">❄️ Oddiy</button>
+              <button type="button" data-asnow="blizzard" class="admin-snow-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">🌨️ Kuchli bo'ron</button>
+              <button type="button" data-asnow="light" class="admin-snow-opt touch-target text-xs font-bold rounded-xl py-2 bg-white/10 border border-white/15">✨ Yengil</button>
+            </div>
+          </div>
+
+          <button id="saveAdminDesignBtn" type="button" class="btn-gold touch-target w-full py-3 rounded-xl font-display font-extrabold text-sm">
+            💾 Dizaynni saqlash
+          </button>
+        </div>
+
+        <!-- TAB 3: 📝 SAVOLLAR & XAVFSIZLIK -->
+        <div id="adminTabSecurity" class="hidden space-y-4">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+            <div class="text-xs font-bold text-slate-200">Test qabul qilish holati</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="quizStatusOpenBtn" class="touch-target rounded-xl py-2 px-2.5 text-xs font-bold border">🟢 Ochiq (Test ishlayapti)</button>
+              <button type="button" id="quizStatusClosedBtn" class="touch-target rounded-xl py-2 px-2.5 text-xs font-bold border">🔴 Yopiq (Vaqtincha yopiq)</button>
+            </div>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 space-y-2">
+            <div class="text-xs font-bold text-slate-200">Reyting ro'yxati ko'rinishi</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="lbPublicBtn" class="touch-target rounded-xl py-2 px-2.5 text-xs font-bold border">👁️ Hammaga ko'rinsin</button>
+              <button type="button" id="lbPrivateBtn" class="touch-target rounded-xl py-2 px-2.5 text-xs font-bold border">🔒 Faqat menga ko'rinsin</button>
+            </div>
+          </div>
+
+          <div class="bg-amber-400/10 border border-amber-400/30 rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-200">🔐 Xavfsizlik PIN-kodi</span>
+              <div class="flex items-center gap-2">
+                <span id="adminCurrentPinMask" class="font-display font-black text-sm text-amber-300 tracking-widest">••••</span>
+                <button type="button" id="toggleShowCurrentPinBtn" class="text-[11px] bg-white/10 px-2 py-1 rounded-lg text-slate-200">👁️ Ko'rish</button>
+              </div>
+            </div>
             <div class="flex items-center gap-2">
-              <button id="cancelClearBtn" type="button" class="glass-pill touch-target px-3 py-2 rounded-xl text-xs font-bold text-slate-200">Bekor qilish</button>
-              <button id="confirmClearBtn" type="button" class="touch-target bg-rose-500 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold">Ha, tozalansin!</button>
+              <input id="adminNewPinInput" type="tel" inputmode="numeric" maxlength="4" placeholder="Yangi 4 xonali PIN" class="touch-target flex-1 bg-black/30 border border-white/15 focus:border-amber-300 outline-none rounded-xl px-3 py-2 text-white text-center font-display font-bold tracking-widest" />
+              <button type="button" id="updateAdminPinBtn" class="touch-target bg-amber-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl whitespace-nowrap">
+                🔐 PIN-kodni yangilash
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- Ishtirokchilar ro'yxati -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-slate-200">📋 Kelgan javoblar ro'yxati (<span id="manageCountLabel">0</span>)</span>
-            <span class="text-[11px] text-slate-400">Alohida o'chirish mumkin</span>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-200">📝 Savollarni tahrirlash</span>
+              <button type="button" id="adminAddQuestionBtn" class="min-h-[36px] text-xs font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 px-3 py-1 rounded-xl">
+                + Savol qo'shish
+              </button>
+            </div>
+            <div id="adminQuestionsEditorList" class="space-y-2.5 max-h-[32dvh] overflow-y-auto custom-scroll pr-1"></div>
+            <button type="button" id="saveAdminQuestionsBtn" class="btn-gold touch-target w-full py-3 rounded-xl font-display font-extrabold text-sm">
+              💾 Savollarni saqlash
+            </button>
           </div>
-          <div id="manageEntriesList" class="space-y-2 max-h-[38dvh] overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </div>
     </div>
@@ -737,7 +915,7 @@
       { cat: "Sovg'a", q: "{ism}ga Yangi yilda qaysi sovg'a ko'proq yoqadi?", options: ["Kutilmagan syurpriz", "Yangi gadjet yoki aksessuar", "Shirinliklar to'plami", "Naqd pul 🙂"], correct: 3 },
       { cat: "Uyqu", q: "{ism} kechasi soat nechada uxlaydi?", options: ["22:00 – 23:00 da", "Yarim tunda (00:00 – 01:00)", "Soat 02:00 dan keyin", "Har kuni har xil"], correct: 1 },
       { cat: "Rang", q: "{ism}ning eng sevimli rangi qaysi?", options: ["Qora", "Ko'k yoki moviy", "Oq yoki kulrang", "Yashil yoki qizil"], correct: 0 },
-      { cat: "Musiqa", q: "{ism} qanday musiqalarni ko'proq tinglaydi?", options: ["O'zbekcha zamononaviy xitlar", "Xorijiy rep va pop", "Sokin lirik qo'shiqlar", "Kayfiyatiga qarab hammasini"], correct: 3 },
+      { cat: "Musiqa", q: "{ism} qanday musiqalarni ko'proq tinglaydi?", options: ["O'zbekcha zamonaviy xitlar", "Xorijiy rep va pop", "Sokin lirik qo'shiqlar", "Kayfiyatiga qarab hammasini"], correct: 3 },
       { cat: "Jahli", q: "{ism}ning jahli chiqsa o'zini qanday tutadi?", options: ["Jim bo'lib qoladi", "Tez gapirib, tez tinchlanadi", "Hazilga burib yuboradi", "Yolg'iz qolishni xohlaydi"], correct: 1 },
       { cat: "Sport", q: "{ism} qaysi sport turiga ko'proq qiziqadi?", options: ["Futbol", "Gym / Fitnes", "Voleybol yoki basketbol", "Sportdan ko'ra uxlash yaxshi 😄"], correct: 0 },
       { cat: "Telefon", q: "{ism} telefonda eng ko'p qaysi ilovaga kiradi?", options: ["Telegram", "Instagram", "YouTube", "TikTok"], correct: 0 },
@@ -764,7 +942,6 @@
       { x: 116, y: 418 }, { x: 200, y: 422 }, { x: 284, y: 418 }
     ];
 
-    /* 25 dan 200+ gacha o'yinchoqlar uchun konus bo'ylab oltin-burchakli koordinatalar */
     function getSlotCoordinate(idx) {
       if (idx < TREE_SLOTS.length) return TREE_SLOTS[idx];
       const extraIdx = idx - TREE_SLOTS.length;
@@ -810,14 +987,20 @@
     const urlParams = new URLSearchParams(window.location.search);
     const treeIdFromUrl = urlParams.get("t");
 
+    const DEFAULT_WELCOME_TEXT = "Savollarga sirli tarzda javob ber, uni qanchalik bilishingni tekshir va archaga o'yinchoq os!";
+
     let appState = {
       treeId: treeIdFromUrl || "demo",
       ownerName: "Parviz",
+      welcomeText: DEFAULT_WELCOME_TEXT,
       pin: "",
+      quizOpen: true,
+      showLeaderboard: true,
+      snowIntensity: "normal",
       questions: QUESTION_BANK.slice(0, 10),
       ornaments: [...DEMO_ORNAMENTS],
       bgTheme: "theme-aurora",
-      lightMode: "classic",
+      lightMode: "colorful",
       topper: "star"
     };
 
@@ -834,22 +1017,68 @@
 
     let creatorDraft = {
       ownerName: "",
+      pin: "4927",
       questionCount: 10,
       questions: []
     };
 
-    let unlockedPins = {};
+    let adminDraft = {
+      topper: "star",
+      lightMode: "colorful",
+      bgTheme: "theme-aurora",
+      snowIntensity: "normal",
+      quizOpen: true,
+      showLeaderboard: true,
+      questions: [],
+      showPinPlain: false
+    };
+
+    let isAdminSessionUnlocked = false;
     let unsubscribeTree = null;
     let unsubscribeOrnaments = null;
 
+    /* BITTA MAXFIY MASTER KOD (FAQAT EGASI BILADI) */
+    const MASTER_SECRET_PIN = "4927";
+    let enteredPinBuffer = "";
+    let isCheckingPin = false;
+
+    function getActiveSecretPin() {
+      try {
+        const customMaster = localStorage.getItem("qy_master_secret_pin");
+        if (customMaster && /^\d{4}$/.test(customMaster)) return customMaster;
+      } catch (e) {}
+      if (appState.pin && /^\d{4}$/.test(String(appState.pin))) return String(appState.pin);
+      return MASTER_SECRET_PIN;
+    }
+
     /* ==================== 6. YORDAMCHI FUNKSIYALAR ==================== */
     function showToast(msg) {
-      const el = document.getElementById("toastBox");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Havola nusxalandi! 📋");
+      } catch (e) {
+        showToast("Havolani qo'lda nusxalang");
+      }
+    }
+
+    function formatQuestionText(raw, name) {
+      return (raw || "").replace(/\{ism\}/gi, name || "Do'stingiz");
     }
 
     function escapeHtml(str) {
@@ -860,690 +1089,664 @@
         .replace(/"/g, "&quot;");
     }
 
-    function formatQuestion(template, ownerName) {
-      const name = (ownerName || "Parviz").trim();
-      return String(template || "").replace(/\{ism\}/gi, name);
-    }
-
     function generateShortId() {
-      const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
       let res = "";
-      for (let i = 0; i < 7; i++) {
-        res += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
+      for (let i = 0; i < 7; i++) res += chars[Math.floor(Math.random() * chars.length)];
       return res;
     }
 
-    function generateFourDigitPin() {
-      return String(Math.floor(1000 + Math.random() * 9000));
-    }
-
-    function isCurrentUserOwner() {
-      if (!appState.treeId || appState.treeId === "demo") return false;
-      if (unlockedPins[appState.treeId]) return true;
+    function getOwnedTreePinsMap() {
       try {
-        if (localStorage.getItem("qy_my_tree_id") === appState.treeId) return true;
-        const ownedMap = JSON.parse(localStorage.getItem("qy_owned_trees") || "{}");
-        if (ownedMap[appState.treeId]) return true;
-      } catch (e) {}
-      return false;
+        return JSON.parse(localStorage.getItem("qy_owned_tree_pins") || "{}");
+      } catch (e) {
+        return {};
+      }
     }
 
     function markTreeAsOwned(treeId, pin) {
-      if (!treeId || treeId === "demo") return;
-      unlockedPins[treeId] = pin || true;
       try {
         localStorage.setItem("qy_my_tree_id", treeId);
-        const ownedMap = JSON.parse(localStorage.getItem("qy_owned_trees") || "{}");
-        ownedMap[treeId] = pin || true;
-        localStorage.setItem("qy_owned_trees", JSON.stringify(ownedMap));
+        const map = getOwnedTreePinsMap();
+        map[treeId] = String(pin || getActiveSecretPin());
+        localStorage.setItem("qy_owned_tree_pins", JSON.stringify(map));
       } catch (e) {}
     }
 
-    function getSavedPinForTree(treeId) {
-      if (appState.pin) return appState.pin;
+    function isBrowserCreatorOfTree(treeId) {
+      if (!treeId || treeId === "demo") return false;
       try {
-        const ownedMap = JSON.parse(localStorage.getItem("qy_owned_trees") || "{}");
-        if (typeof ownedMap[treeId] === "string") return ownedMap[treeId];
-        const localCached = getLocalTree(treeId);
-        if (localCached && localCached.pin) return localCached.pin;
-      } catch (e) {}
-      return "";
+        const map = getOwnedTreePinsMap();
+        if (map[treeId]) return true;
+        return localStorage.getItem("qy_my_tree_id") === treeId;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getSavedPinForTree(treeId) {
+      return getActiveSecretPin();
     }
 
     function getRankAndVerdict(score, total, ownerName) {
       const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-      const name = ownerName || "do'stingiz";
-      if (pct <= 30) {
+      if (pct >= 80) {
         return {
           pct,
-          rank: "Begona tanish 😅",
-          verdict: `Siz ${name}ni umuman tanimas ekansiz — unga yaqin emassiz 😅`
+          badge: "👑 Eng Yaqin Do'st",
+          verdict: `Qoyil! Siz ${ownerName}ni juda yaxshi bilasiz — haqiqiy sirdosh do'stsiz! 🌟`
         };
       }
-      if (pct <= 60) {
+      if (pct >= 50) {
         return {
           pct,
-          rank: "Yaxshi tanish 😉",
-          verdict: `Yaxshi tanishsiz, lekin ${name} haqida hali bilmaydigan narsalaringiz ko'p 😉`
-        };
-      }
-      if (pct <= 90) {
-        return {
-          pct,
-          rank: "Haqiqiy yaqin do'st 🔥",
-          verdict: `Zo'r natija! Siz ${name}ning haqiqiy yaqin do'stisiz 🔥`
+          badge: "🌟 Sirdosh Do'st",
+          verdict: `Yaxshi natija! ${ownerName} haqida ko'p narsani bilasiz, lekin hali kichik sirlar bor 😉`
         };
       }
       return {
         pct,
-        rank: "Qiyomatli do'st 👑",
-        verdict: `Dahshat! Siz ${name}ni ich-ichidan bilasiz — qiyomatli do'stsiz! 👑`
+        badge: "🎄 Yangi Tanish",
+        verdict: `Yangi yilda ${ownerName} bilan ko'proq suhbatlashish va yaqinroq tanishish kerak ekan 😄`
       };
     }
 
-    /* ==================== 7. FIRESTORE VA LOKAL XOTIRA OPERATSIYALARI ==================== */
-    function saveLocalTree(id, data) {
-      try {
-        localStorage.setItem("qy_tree_" + id, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function getLocalTree(id) {
-      try {
-        const raw = localStorage.getItem("qy_tree_" + id);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
+    function renderOrnamentShapeSvg(shape, color) {
+      const c = color || "#ef4444";
+      switch (shape) {
+        case "star":
+          return `<polygon points="0,-20 6,-6 20,-6 9,3 13,17 0,9 -13,17 -9,3 -20,-6 -6,-6" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+        case "heart":
+          return `<path d="M0,16 C-20,2 -20,-14 -8,-16 C-2,-17 0,-11 0,-11 C0,-11 2,-17 8,-16 C20,-14 20,2 0,16 Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+        case "gift":
+          return `<rect x="-15" y="-12" width="30" height="26" rx="4" fill="${c}" stroke="#fff" stroke-width="1.5"/>
+                  <rect x="-3" y="-12" width="6" height="26" fill="#fde047"/>
+                  <rect x="-15" y="-2" width="30" height="6" fill="#fde047"/>`;
+        case "bell":
+          return `<path d="M-14,10 L14,10 L10,-6 C10,-14 -10,-14 -10,-6 Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>
+                  <circle cx="0" cy="14" r="4" fill="#fde047"/>`;
+        case "snow":
+          return `<g stroke="${c}" stroke-width="3.2" stroke-linecap="round">
+                    <line x1="0" y1="-18" x2="0" y2="18"/><line x1="-18" y1="0" x2="18" y2="0"/>
+                    <line x1="-13" y1="-13" x2="13" y2="13"/><line x1="-13" y1="13" x2="13" y2="-13"/>
+                  </g><circle cx="0" cy="0" r="4.5" fill="#fff"/>`;
+        case "diamond":
+          return `<polygon points="0,-19 16,0 0,19 -16,0" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+        case "crown":
+          return `<path d="M-16,12 L-16,-6 L-7,4 L0,-12 L7,4 L16,-6 L16,12 Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+        default:
+          return `<rect x="-4" y="-21" width="8" height="5" rx="1.5" fill="#fbbf24"/>
+                  <circle cx="0" cy="1" r="16" fill="${c}" stroke="#fff" stroke-width="1.5"/>
+                  <ellipse cx="-5" cy="-4" rx="4" ry="6" fill="rgba(255,255,255,0.35)" transform="rotate(-20 -5 -4)"/>`;
       }
     }
 
-    function checkMyTreeButton() {
-      try {
-        const savedId = localStorage.getItem("qy_my_tree_id");
-        const btn = document.getElementById("myTreeBtn");
-        if (btn && savedId && savedId !== appState.treeId) {
-          btn.classList.remove("hidden");
-          btn.classList.add("flex");
-          btn.onclick = () => {
-            window.location.href = window.location.pathname + "?t=" + encodeURIComponent(savedId);
-          };
-        } else if (btn) {
-          btn.classList.add("hidden");
-          btn.classList.remove("flex");
-        }
-      } catch (e) {}
-    }
-
-    async function loadTreeData(treeId) {
-      if (unsubscribeTree) { try { unsubscribeTree(); } catch (e) {} }
-      if (unsubscribeOrnaments) { try { unsubscribeOrnaments(); } catch (e) {} }
-
-      if (!treeId || treeId === "demo") {
-        appState.treeId = "demo";
-        appState.ownerName = "Parviz";
-        appState.pin = "";
-        appState.questions = QUESTION_BANK.slice(0, 10);
-        appState.ornaments = [...DEMO_ORNAMENTS];
-        renderAllUI();
-        checkMyTreeButton();
-        return;
+    /* ==================== 7. ARCHA & O'YINCHOQLARNI CHIZISH ==================== */
+    function renderTopper() {
+      const layer = document.getElementById("treeTopperLayer");
+      if (!layer) return;
+      const t = appState.topper || "star";
+      if (t === "snow") {
+        layer.innerHTML = `
+          <g stroke="#e0f2fe" stroke-width="3.6" stroke-linecap="round">
+            <line x1="0" y1="-22" x2="0" y2="22"/><line x1="-22" y1="0" x2="22" y2="0"/>
+            <line x1="-16" y1="-16" x2="16" y2="16"/><line x1="-16" y1="16" x2="16" y2="-16"/>
+          </g>
+          <circle cx="0" cy="0" r="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>`;
+      } else if (t === "crown") {
+        layer.innerHTML = `<path d="M-18,12 L-18,-8 L-8,3 L0,-16 L8,3 L18,-8 L18,12 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
+      } else if (t === "crystal") {
+        layer.innerHTML = `<polygon points="0,-24 18,0 0,24 -18,0" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.2"/>`;
+      } else {
+        layer.innerHTML = `<polygon points="0,-24 7,-8 24,-8 10,3 15,20 0,10 -15,20 -10,3 -24,-8 -7,-8" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
       }
-
-      appState.treeId = treeId;
-      const localCached = getLocalTree(treeId);
-      if (localCached) {
-        appState.ownerName = localCached.ownerName || "Do'stingiz";
-        appState.pin = localCached.pin || "";
-        appState.questions = localCached.questions || QUESTION_BANK.slice(0, 10);
-        appState.ornaments = localCached.ornaments || [];
-        renderAllUI();
-      }
-      checkMyTreeButton();
-
-      if (!isFirebaseReady || !db) {
-        updateDbStatus(false, "Lokal rejim");
-        return;
-      }
-
-      try {
-        const treeRef = doc(db, "trees", treeId);
-
-        unsubscribeTree = onSnapshot(
-          treeRef,
-          (docSnap) => {
-            updateDbStatus(true, "Jonli baza");
-            if (docSnap.exists()) {
-              const data = docSnap.data();
-              appState.ownerName = data.ownerName || "Do'stingiz";
-              appState.pin = data.pin || appState.pin || "";
-              if (Array.isArray(data.questions) && data.questions.length > 0) {
-                appState.questions = data.questions;
-              }
-              if (data.bgTheme) {
-                appState.bgTheme = data.bgTheme;
-                document.getElementById("appBody").className = `${appState.bgTheme} flex flex-col justify-between relative`;
-              }
-              if (data.lightMode) appState.lightMode = data.lightMode;
-              if (data.topper) appState.topper = data.topper;
-              renderAllUI();
-            } else if (!localCached) {
-              showToast("Bu havola topilmadi, yangi archa yaratishingiz mumkin!");
-            }
-          },
-          (err) => {
-            console.warn("Firestore tree snapshot xatosi:", err);
-            updateDbStatus(false, "Lokal rejim");
-          }
-        );
-
-        const ornamentsCol = collection(db, "trees", treeId, "ornaments");
-        unsubscribeOrnaments = onSnapshot(
-          ornamentsCol,
-          (querySnap) => {
-            updateDbStatus(true, "Jonli baza");
-            const items = [];
-            querySnap.forEach((docItem) => {
-              items.push({ id: docItem.id, ...docItem.data() });
-            });
-            items.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
-            appState.ornaments = items;
-
-            saveLocalTree(treeId, {
-              ownerName: appState.ownerName,
-              pin: appState.pin,
-              questions: appState.questions,
-              ornaments: items
-            });
-
-            renderAllUI();
-            const manageModal = document.getElementById("manageModal");
-            if (manageModal && !manageModal.classList.contains("hidden")) {
-              renderManageEntries();
-            }
-          },
-          (err) => {
-            console.warn("Firestore ornaments snapshot xatosi:", err);
-            updateDbStatus(false, "Lokal rejim");
-          }
-        );
-      } catch (err) {
-        console.warn("Firestore ulanish xatosi:", err);
-        updateDbStatus(false, "Lokal rejim");
-      }
-    }
-
-    async function saveOrUpdateOrnamentToStore(ornamentObj, existingDocId, existingLocalId) {
-      const localId = existingLocalId || ("loc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
-      const payload = { ...ornamentObj, _localId: localId };
-
-      // Demo yoki offline lokal rejimda darhol ko'rinishi uchun
-      if (appState.treeId === "demo" || !isFirebaseReady || !db) {
-        const idx = appState.ornaments.findIndex((o) => o._localId === localId || o.id === localId);
-        if (idx >= 0) {
-          appState.ornaments[idx] = { ...appState.ornaments[idx], ...payload };
-        } else {
-          appState.ornaments.push({ id: localId, ...payload });
-        }
-        if (appState.treeId !== "demo") {
-          saveLocalTree(appState.treeId, {
-            ownerName: appState.ownerName,
-            pin: appState.pin,
-            questions: appState.questions,
-            ornaments: appState.ornaments
-          });
-        }
-        renderAllUI();
-        return { docId: localId, localId };
-      }
-
-      try {
-        const ornamentsCol = collection(db, "trees", appState.treeId, "ornaments");
-        if (existingDocId && !String(existingDocId).startsWith("loc_")) {
-          const docRef = doc(db, "trees", appState.treeId, "ornaments", existingDocId);
-          await setDoc(docRef, payload, { merge: true });
-          return { docId: existingDocId, localId };
-        } else {
-          const newDocRef = await addDoc(ornamentsCol, payload);
-          return { docId: newDocRef.id, localId };
-        }
-      } catch (err) {
-        console.warn("Firestore ornament saqlash xatosi:", err);
-        appState.ornaments.push({ id: localId, ...payload });
-        renderAllUI();
-        return { docId: localId, localId };
-      }
-    }
-
-    async function deleteSingleOrnament(item) {
-      if (!item) return;
-      appState.ornaments = appState.ornaments.filter((o) => o.id !== item.id);
-      renderAllUI();
-      renderManageEntries();
-
-      if (appState.treeId !== "demo") {
-        saveLocalTree(appState.treeId, {
-          ownerName: appState.ownerName,
-          pin: appState.pin,
-          questions: appState.questions,
-          ornaments: appState.ornaments
-        });
-      }
-
-      if (isFirebaseReady && db && appState.treeId !== "demo" && item.id && !String(item.id).startsWith("loc_")) {
-        try {
-          await deleteDoc(doc(db, "trees", appState.treeId, "ornaments", item.id));
-        } catch (err) {
-          console.warn("Yozuvni o'chirishda xato:", err);
-        }
-      }
-    }
-
-    async function clearEntireTreeOrnaments() {
-      const currentItems = [...appState.ornaments];
-      appState.ornaments = [];
-      renderAllUI();
-      renderManageEntries();
-
-      if (appState.treeId !== "demo") {
-        saveLocalTree(appState.treeId, {
-          ownerName: appState.ownerName,
-          pin: appState.pin,
-          questions: appState.questions,
-          ornaments: []
-        });
-      }
-
-      if (isFirebaseReady && db && appState.treeId !== "demo") {
-        try {
-          const ornamentsCol = collection(db, "trees", appState.treeId, "ornaments");
-          const snap = await getDocs(ornamentsCol);
-          const deletePromises = [];
-          snap.forEach((d) => {
-            deletePromises.push(deleteDoc(doc(db, "trees", appState.treeId, "ornaments", d.id)));
-          });
-          await Promise.all(deletePromises);
-        } catch (err) {
-          console.warn("Archani tozalashda xato:", err);
-        }
-      }
-    }
-
-    async function incrementOrnamentLike(item) {
-      item.likes = (item.likes || 0) + 1;
-      if (isFirebaseReady && db && appState.treeId !== "demo" && item.id && !String(item.id).startsWith("loc_")) {
-        try {
-          await updateDoc(doc(db, "trees", appState.treeId, "ornaments", item.id), {
-            likes: increment(1)
-          });
-        } catch (e) {}
-      }
-    }
-
-    /* ==================== 8. SVG ARCHA CHIROQLARI, TOPPER VA O'YINCHOQLAR ==================== */
-    function renderAllUI() {
-      const owner = appState.ownerName || "Parviz";
-      document.getElementById("hudOwnerLabel").textContent = `${owner}ning archasi`;
-      document.getElementById("dockTitle").textContent = `${owner} seni QorYulduz archasiga chaqirdi ✨`;
-      document.getElementById("ornamentCountBadge").textContent = String(appState.ornaments.length);
-
-      const manageBtn = document.getElementById("manageTreeBtn");
-      if (manageBtn) {
-        if (appState.treeId === "demo") {
-          manageBtn.classList.add("hidden");
-          manageBtn.classList.remove("flex");
-        } else {
-          manageBtn.classList.remove("hidden");
-          manageBtn.classList.add("flex");
-        }
-      }
-
-      renderTreeLights();
-      renderTreeTopper();
-      renderOrnamentsOnTree();
     }
 
     function renderTreeLights() {
       const layer = document.getElementById("treeLightsLayer");
       if (!layer) return;
-
-      const coords = [
-        [175, 126], [225, 130], [150, 182], [200, 172], [250, 185],
-        [132, 230], [182, 224], [232, 228], [268, 236],
-        [110, 286], [160, 280], [210, 284], [260, 282], [292, 294],
-        [95, 344], [145, 338], [195, 346], [245, 340], [298, 347],
-        [85, 402], [138, 396], [192, 404], [246, 398], [306, 406]
+      const pts = [
+        [182, 118], [218, 118], [160, 156], [200, 162], [240, 156],
+        [136, 200], [178, 208], [222, 208], [264, 200],
+        [118, 248], [160, 256], [200, 260], [240, 256], [282, 248],
+        [102, 304], [148, 312], [200, 316], [252, 312], [298, 304],
+        [88, 360], [134, 370], [180, 374], [220, 374], [266, 370], [312, 360],
+        [106, 416], [156, 424], [200, 426], [244, 424], [294, 416]
       ];
 
       const palettes = {
-        classic: ["#fde047", "#38bdf8", "#f43f5e", "#34d399"],
-        party: ["#f43f5e", "#facc15", "#22d3ee", "#c084fc"],
-        calm: ["#fef08a", "#fed7aa", "#fde68a", "#ffffff"],
-        gold: ["#fde047", "#f59e0b", "#fef08a", "#fbbf24"]
+        colorful: ["#ef4444", "#fbbf24", "#38bdf8", "#a855f7", "#10b981", "#f43f5e"],
+        gold: ["#fde047", "#fbbf24", "#f59e0b", "#fef08a"],
+        ice: ["#38bdf8", "#7dd3fc", "#e0f2fe", "#818cf8"],
+        disco: ["#f43f5e", "#22d3ee", "#facc15", "#c084fc", "#4ade80"]
       };
+      const colors = palettes[appState.lightMode] || palettes.colorful;
+      const speedClass = appState.lightMode === "disco" ? "bulb-fast" : appState.lightMode === "ice" ? "bulb-calm" : "";
 
-      const cols = palettes[appState.lightMode] || palettes.classic;
-      const speedClass = appState.lightMode === "party" ? "bulb-fast" : appState.lightMode === "calm" ? "bulb-calm" : "";
-
-      layer.innerHTML = coords.map(([cx, cy], idx) => {
-        const c = cols[idx % cols.length];
-        const delay = ((idx % 5) * 0.28).toFixed(2);
-        return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${c}" class="bulb-anim ${speedClass}" style="animation-delay:${delay}s" />`;
+      layer.innerHTML = pts.map(([x, y], i) => {
+        const c = colors[i % colors.length];
+        const delay = (i * 0.14).toFixed(2);
+        return `<circle cx="${x}" cy="${y}" r="4.2" fill="${c}" class="bulb-anim ${speedClass}" style="animation-delay:${delay}s; filter: drop-shadow(0 0 6px ${c});"/>`;
       }).join("");
     }
 
-    function renderTreeTopper() {
-      const layer = document.getElementById("treeTopperLayer");
-      if (!layer) return;
-
-      const toppers = {
-        star: `<polygon points="0,-24 7,-8 24,-6 11,5 15,22 0,13 -15,22 -11,5 -24,-6 -7,-8" fill="#fde047" stroke="#f59e0b" stroke-width="1.5" />`,
-        moon: `<path d="M8,-20 A20,20 0 1,0 18,12 A15,15 0 1,1 8,-20 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5" />`,
-        angel: `<circle cx="0" cy="-12" r="6" fill="#fde047" /><ellipse cx="0" cy="-20" rx="8" ry="2.2" fill="none" stroke="#fef08a" stroke-width="1.5" /><path d="M-16,-4 Q-6,-12 0,-4 Q6,-12 16,-4 Q10,6 0,2 Q-10,6 -16,-4 Z" fill="#e0f2fe" /><polygon points="0,-4 -10,18 10,18" fill="#fef08a" />`,
-        crown: `<path d="M-18,12 L-20,-8 L-8,2 L0,-14 L8,2 L20,-8 L18,12 Z" fill="#fde047" stroke="#d97706" stroke-width="1.5" />`
-      };
-
-      layer.innerHTML = toppers[appState.topper] || toppers.star;
-    }
-
-    function getOrnamentInnerSvg(shape, color) {
-      const c = color || "#ef4444";
-      const cap = `<rect x="-3.5" y="-17" width="7" height="4" rx="1.5" fill="#fde047" /><circle cx="0" cy="-19" r="2.2" fill="none" stroke="#fde047" stroke-width="1.3" />`;
-      switch (shape) {
-        case "star":
-          return `${cap}<polygon points="0,-14 4.2,-5 14,-3.8 6.8,3 8.8,13 0,8 -8.8,13 -6.8,3 -14,-3.8 -4.2,-5" fill="${c}" stroke="#fff" stroke-width="1.2" />`;
-        case "heart":
-          return `${cap}<path d="M0,12 C-14,3 -16,-10 -7,-12 C-2,-13 0,-9 0,-7 C0,-9 2,-13 7,-12 C16,-10 14,3 0,12 Z" fill="${c}" stroke="#fff" stroke-width="1.2" />`;
-        case "gift":
-          return `${cap}<rect x="-11" y="-11" width="22" height="22" rx="4" fill="${c}" stroke="#fff" stroke-width="1.2" /><rect x="-2" y="-11" width="4" height="22" fill="#fde047" /><rect x="-11" y="-2" width="22" height="4" fill="#fde047" />`;
-        case "bell":
-          return `${cap}<path d="M-11,8 Q-11,-11 0,-12 Q11,-11 11,8 L14,11 L-14,11 Z" fill="${c}" stroke="#fff" stroke-width="1.2" /><circle cx="0" cy="13" r="3" fill="#fde047" />`;
-        case "snow":
-          return `${cap}<g stroke="${c}" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-13" x2="0" y2="13" /><line x1="-11" y1="-6.5" x2="11" y2="6.5" /><line x1="-11" y1="6.5" x2="11" y2="-6.5" /></g><circle cx="0" cy="0" r="4" fill="#fff" />`;
-        case "diamond":
-          return `${cap}<polygon points="0,-14 13,0 0,14 -13,0" fill="${c}" stroke="#fff" stroke-width="1.2" />`;
-        case "crown":
-          return `${cap}<path d="M-12,9 L-14,-6 L-6,1 L0,-11 L6,1 L14,-6 L12,9 Z" fill="${c}" stroke="#fff" stroke-width="1.2" />`;
-        default:
-          return `${cap}<circle cx="0" cy="0" r="13" fill="${c}" stroke="#fff" stroke-width="1.2" /><ellipse cx="-4" cy="-4" rx="3.5" ry="2" fill="rgba(255,255,255,0.45)" transform="rotate(-25 -4 -4)" />`;
-      }
-    }
-
-    function renderOrnamentsOnTree() {
+    function renderOrnaments() {
       const layer = document.getElementById("ornamentsLayer");
       if (!layer) return;
-      layer.innerHTML = "";
+      const list = appState.ornaments || [];
+      const count = list.length;
 
-      const count = appState.ornaments.length;
-      // 24 tadan oshganda o'yinchoqlarni biroz ixchamlashtiramiz (50-200 ta sig'ishi uchun)
-      const scaleFactor = count <= 24 ? 1 : count <= 60 ? 0.78 : count <= 120 ? 0.64 : 0.54;
-      const showLabels = count <= 75;
+      const scaleFactor = count > 60 ? 0.62 : count > 36 ? 0.72 : count > 24 ? 0.84 : 1;
 
-      appState.ornaments.forEach((item, idx) => {
-        const pos = getSlotCoordinate(idx);
-        const displayName = item.guestName || item.name || "Do'st";
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", `translate(${pos.x}, ${pos.y}) scale(${scaleFactor})`);
-        g.style.cursor = "pointer";
-
-        const shortName = displayName.length > 10 ? displayName.slice(0, 9) + "…" : displayName;
-        const labelSvg = showLabels ? `
-          <rect x="-26" y="15" width="52" height="14" rx="7" fill="rgba(15, 23, 42, 0.88)" stroke="rgba(255,255,255,0.28)" stroke-width="0.8" />
-          <text x="0" y="24.5" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(shortName)}</text>
-        ` : "";
-
-        g.innerHTML = `
-          ${getOrnamentInnerSvg(item.shape, item.color)}
-          ${labelSvg}
+      layer.innerHTML = list.map((item, idx) => {
+        const slot = getSlotCoordinate(idx);
+        const safeName = escapeHtml(item.guestName || "Do'st");
+        const label = safeName.length > 9 ? safeName.slice(0, 8) + "…" : safeName;
+        return `
+          <g class="ornament-node cursor-pointer" data-oid="${escapeHtml(item.id)}" transform="translate(${slot.x}, ${slot.y}) scale(${scaleFactor})">
+            <line x1="0" y1="-26" x2="0" y2="-16" stroke="#fde047" stroke-width="1.6" />
+            ${renderOrnamentShapeSvg(item.shape, item.color)}
+            <rect x="-25" y="16" width="50" height="14" rx="7" fill="rgba(2, 6, 23, 0.84)" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" />
+            <text x="0" y="25.5" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${label}</text>
+          </g>
         `;
+      }).join("");
 
-        g.addEventListener("click", (e) => {
+      layer.querySelectorAll(".ornament-node").forEach((el) => {
+        el.addEventListener("click", (e) => {
           e.stopPropagation();
-          playChime("tap");
-          openOrnamentDetail(item);
+          const found = appState.ornaments.find((o) => o.id === el.dataset.oid);
+          if (found) openOrnamentDetail(found);
         });
+      });
 
-        layer.appendChild(g);
+      const badge = document.getElementById("ornamentCountBadge");
+      if (badge) badge.textContent = String(count);
+    }
+
+    function applyThemeAndLights() {
+      const body = document.getElementById("appBody");
+      body.classList.remove("theme-aurora", "theme-night", "theme-forest", "theme-purple");
+      body.classList.add(appState.bgTheme || "theme-aurora");
+
+      document.querySelectorAll(".theme-opt").forEach((btn) => {
+        const active = btn.dataset.theme === appState.bgTheme;
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("text-amber-200", active);
+        btn.classList.toggle("bg-white/10", active);
+      });
+      document.querySelectorAll(".light-opt").forEach((btn) => {
+        const active = btn.dataset.light === appState.lightMode;
+        btn.classList.toggle("border-cyan-400", active);
+        btn.classList.toggle("text-cyan-200", active);
+        btn.classList.toggle("bg-white/10", active);
+      });
+      document.querySelectorAll(".topper-opt").forEach((btn) => {
+        const active = btn.dataset.topper === appState.topper;
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("bg-white/10", active);
+      });
+
+      renderTreeLights();
+      renderTopper();
+    }
+
+    function syncTopManageButtonVisibility() {
+      const manageBtn = document.getElementById("manageTreeBtn");
+      if (!manageBtn) return;
+      const canShow = appState.treeId !== "demo" && isBrowserCreatorOfTree(appState.treeId);
+      manageBtn.style.display = canShow ? "inline-flex" : "none";
+    }
+
+    function syncDockUI() {
+      const startForm = document.getElementById("dockStartForm");
+      const closedBanner = document.getElementById("dockClosedBanner");
+      const subtitleEl = document.getElementById("dockSubtitle");
+      if (subtitleEl) subtitleEl.textContent = appState.welcomeText || DEFAULT_WELCOME_TEXT;
+
+      if (appState.quizOpen === false) {
+        startForm.classList.add("hidden");
+        closedBanner.classList.remove("hidden");
+      } else {
+        startForm.classList.remove("hidden");
+        closedBanner.classList.add("hidden");
+      }
+      syncTopManageButtonVisibility();
+    }
+
+    /* ==================== 8. FIREBASE REAL-TIME TINGLOVCHILAR ==================== */
+    function subscribeToTree(treeId) {
+      if (unsubscribeTree) { unsubscribeTree(); unsubscribeTree = null; }
+      if (unsubscribeOrnaments) { unsubscribeOrnaments(); unsubscribeOrnaments = null; }
+
+      try {
+        const savedMyId = localStorage.getItem("qy_my_tree_id");
+        const myTreeBtn = document.getElementById("myTreeBtn");
+        if (savedMyId && savedMyId !== treeId) {
+          myTreeBtn.classList.remove("hidden");
+          myTreeBtn.classList.add("flex");
+        } else {
+          myTreeBtn.classList.add("hidden");
+          myTreeBtn.classList.remove("flex");
+        }
+      } catch (e) {}
+
+      syncTopManageButtonVisibility();
+
+      if (!treeId || treeId === "demo") {
+        appState.treeId = "demo";
+        appState.ownerName = "Parviz";
+        appState.welcomeText = DEFAULT_WELCOME_TEXT;
+        appState.quizOpen = true;
+        appState.showLeaderboard = true;
+        appState.snowIntensity = "normal";
+        appState.questions = QUESTION_BANK.slice(0, 10);
+        appState.ornaments = [...DEMO_ORNAMENTS];
+        updateHeaderAndDock();
+        applyThemeAndLights();
+        renderOrnaments();
+        renderLeaderboard();
+        return;
+      }
+
+      if (!isFirebaseReady || !db) {
+        loadFromLocalFallback(treeId);
+        return;
+      }
+
+      const treeDocRef = doc(db, "trees", treeId);
+      unsubscribeTree = onSnapshot(treeDocRef, (snap) => {
+        updateDbStatus(true, "Jonli baza");
+        if (snap.exists()) {
+          const data = snap.data();
+          appState.treeId = treeId;
+          appState.ownerName = data.creatorName || "Do'stingiz";
+          appState.welcomeText = data.welcomeText || DEFAULT_WELCOME_TEXT;
+          appState.pin = data.pin ? String(data.pin) : "";
+          appState.quizOpen = data.quizOpen !== false;
+          appState.showLeaderboard = data.showLeaderboard !== false;
+          appState.snowIntensity = data.snowIntensity || "normal";
+          if (Array.isArray(data.questions) && data.questions.length > 0) {
+            appState.questions = data.questions;
+          }
+          if (data.bgTheme) appState.bgTheme = data.bgTheme;
+          if (data.lightMode) appState.lightMode = data.lightMode;
+          if (data.topper) appState.topper = data.topper;
+          updateHeaderAndDock();
+          applyThemeAndLights();
+          if (!document.getElementById("manageDashboard").classList.contains("hidden")) {
+            syncAdminDesignUI();
+            syncAdminSecurityUI();
+          }
+        } else {
+          loadFromLocalFallback(treeId);
+        }
+      }, (err) => {
+        console.warn("Tree snapshot xatosi:", err);
+        updateDbStatus(false, "Lokal rejim");
+        loadFromLocalFallback(treeId);
+      });
+
+      const ornamentsColRef = collection(db, "trees", treeId, "ornaments");
+      unsubscribeOrnaments = onSnapshot(ornamentsColRef, (querySnap) => {
+        const list = [];
+        querySnap.forEach((docItem) => {
+          list.push({ id: docItem.id, ...docItem.data() });
+        });
+        list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        appState.ornaments = list;
+        renderOrnaments();
+        renderLeaderboard();
+        if (!document.getElementById("manageDashboard").classList.contains("hidden")) {
+          renderManageEntries();
+        }
+      }, (err) => {
+        console.warn("Ornaments snapshot xatosi:", err);
       });
     }
 
-    /* ==================== 9. SIRLI VIKTORINA VA OXIRGI SAVOLDA AVTO-SAQLASH ==================== */
+    function loadFromLocalFallback(treeId) {
+      try {
+        const raw = localStorage.getItem("qy_local_tree_" + treeId);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.treeId = treeId;
+          appState.ownerName = parsed.creatorName || "Parviz";
+          appState.welcomeText = parsed.welcomeText || DEFAULT_WELCOME_TEXT;
+          appState.pin = parsed.pin ? String(parsed.pin) : "";
+          appState.quizOpen = parsed.quizOpen !== false;
+          appState.showLeaderboard = parsed.showLeaderboard !== false;
+          appState.snowIntensity = parsed.snowIntensity || "normal";
+          if (parsed.bgTheme) appState.bgTheme = parsed.bgTheme;
+          if (parsed.lightMode) appState.lightMode = parsed.lightMode;
+          if (parsed.topper) appState.topper = parsed.topper;
+          appState.questions = parsed.questions || QUESTION_BANK.slice(0, 10);
+          appState.ornaments = parsed.ornaments || [];
+        }
+      } catch (e) {}
+      updateHeaderAndDock();
+      applyThemeAndLights();
+      renderOrnaments();
+      renderLeaderboard();
+    }
+
+    function saveLocalFallbackTree() {
+      if (appState.treeId === "demo") return;
+      try {
+        localStorage.setItem("qy_local_tree_" + appState.treeId, JSON.stringify({
+          creatorName: appState.ownerName,
+          welcomeText: appState.welcomeText,
+          pin: appState.pin,
+          quizOpen: appState.quizOpen,
+          showLeaderboard: appState.showLeaderboard,
+          snowIntensity: appState.snowIntensity,
+          bgTheme: appState.bgTheme,
+          lightMode: appState.lightMode,
+          topper: appState.topper,
+          questions: appState.questions,
+          ornaments: appState.ornaments
+        }));
+      } catch (e) {}
+    }
+
+    function updateHeaderAndDock() {
+      document.getElementById("hudOwnerLabel").textContent = `${appState.ownerName}ning archasi`;
+      document.getElementById("dockTitle").textContent = `${appState.ownerName} seni QorYulduz archasiga chaqirdi ✨`;
+      syncDockUI();
+    }
+
+    /* ==================== 9. SIRLI VIKTORINA & AVTOMATIK SAQLASH ==================== */
     function startQuiz() {
+      if (appState.quizOpen === false) {
+        showToast("🔒 Test hozircha egasi tomonidan yopilgan.");
+        return;
+      }
       const nameInput = document.getElementById("guestNameInput");
-      const nameVal = (nameInput.value || "").trim();
-      if (!nameVal) {
+      const name = (nameInput.value || "").trim();
+      if (!name) {
         showToast("Avval ismingizni kiriting! 😊");
         nameInput.focus();
         return;
       }
 
       playChime("tap");
-
       quizSession = {
-        guestName: nameVal,
+        guestName: name,
         currentIndex: 0,
         userAnswers: [],
         score: 0,
-        selectedShape: ORNAMENT_SHAPES[Math.floor(Math.random() * ORNAMENT_SHAPES.length)].id,
-        selectedColor: ORNAMENT_COLORS[Math.floor(Math.random() * ORNAMENT_COLORS.length)],
+        selectedShape: "bauble",
+        selectedColor: "#ef4444",
         currentGuestDocId: null,
-        localTempId: null
+        localTempId: "loc_" + Date.now()
       };
 
       document.getElementById("quizActiveView").classList.remove("hidden");
-      const loading = document.getElementById("quizLoadingView");
-      loading.classList.add("hidden");
-      loading.classList.remove("flex");
-
-      renderCurrentQuestion();
+      document.getElementById("quizLoadingView").classList.add("hidden");
+      document.getElementById("quizLoadingView").classList.remove("flex");
 
       const modal = document.getElementById("quizModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      renderQuizQuestion();
     }
 
-    async function finishQuizWithSuspense() {
-      document.getElementById("quizActiveView").classList.add("hidden");
-      const loading = document.getElementById("quizLoadingView");
-      loading.classList.remove("hidden");
-      loading.classList.add("flex");
-      document.getElementById("quizLoadingSub").textContent = `${quizSession.guestName}, javoblaringiz ${appState.ownerName}ning javoblari bilan solishtirilmoqda...`;
+    function renderQuizQuestion() {
+      const total = appState.questions.length;
+      const idx = quizSession.currentIndex;
+      const qObj = appState.questions[idx];
 
-      // Oxirgi savolga javob berilishi bilanoq natijani Firestore'ga AVTOMATIK saqlaymiz!
-      const autoRecord = {
+      document.getElementById("quizProgressBadge").textContent = `${idx + 1} / ${total}`;
+      document.getElementById("quizCatBadge").textContent = qObj.cat || "Savol";
+      document.getElementById("quizProgressBar").style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      document.getElementById("quizQuestionText").textContent = formatQuestionText(qObj.q, appState.ownerName);
+
+      const letters = ["A", "B", "C", "D"];
+      const list = document.getElementById("quizOptionsList");
+      list.innerHTML = qObj.options.map((opt, optIdx) => `
+        <button type="button" data-opt="${optIdx}" class="quiz-opt-btn touch-target w-full text-left bg-white/5 hover:bg-white/10 active:bg-amber-400/20 border border-white/15 hover:border-amber-300/60 rounded-2xl p-3.5 transition flex items-center gap-3">
+          <span class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center font-display font-bold text-xs text-amber-300 flex-shrink-0">${letters[optIdx]}</span>
+          <span class="text-sm font-medium text-white leading-snug break-words">${escapeHtml(opt)}</span>
+        </button>
+      `).join("");
+
+      list.querySelectorAll(".quiz-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleQuizAnswer(Number(btn.dataset.opt)));
+      });
+    }
+
+    function handleQuizAnswer(chosenIdx) {
+      const qObj = appState.questions[quizSession.currentIndex];
+      const isRight = chosenIdx === qObj.correct;
+      if (isRight) quizSession.score += 1;
+
+      quizSession.userAnswers.push({
+        question: formatQuestionText(qObj.q, appState.ownerName),
+        chosenIndex: chosenIdx,
+        chosenText: qObj.options[chosenIdx] || "",
+        correctIndex: qObj.correct,
+        correctText: qObj.options[qObj.correct] || "",
+        isCorrect: isRight
+      });
+
+      playChime("tap");
+
+      if (quizSession.currentIndex + 1 < appState.questions.length) {
+        quizSession.currentIndex += 1;
+        renderQuizQuestion();
+      } else {
+        finishQuizAndAutoSave();
+      }
+    }
+
+    async function finishQuizAndAutoSave() {
+      document.getElementById("quizActiveView").classList.add("hidden");
+      const loadingView = document.getElementById("quizLoadingView");
+      loadingView.classList.remove("hidden");
+      loadingView.classList.add("flex");
+
+      const total = appState.questions.length;
+      const defaultWish = QUICK_WISHES[0];
+
+      const autoPayload = {
         guestName: quizSession.guestName,
-        name: quizSession.guestName,
         score: quizSession.score,
-        total: appState.questions.length,
+        total,
         shape: quizSession.selectedShape,
         color: quizSession.selectedColor,
-        wish: `${appState.ownerName}ga Yangi yil tabrigi! ✨`,
+        wish: defaultWish,
         likes: 0,
         answers: quizSession.userAnswers,
-        timestamp: Date.now()
+        createdAt: Date.now()
       };
 
-      const savedMeta = await saveOrUpdateOrnamentToStore(autoRecord, null, null);
-      quizSession.currentGuestDocId = savedMeta.docId;
-      quizSession.localTempId = savedMeta.localId;
+      if (appState.treeId !== "demo" && isFirebaseReady && db) {
+        try {
+          const ornamentsRef = collection(db, "trees", appState.treeId, "ornaments");
+          const docRef = await addDoc(ornamentsRef, autoPayload);
+          quizSession.currentGuestDocId = docRef.id;
+        } catch (err) {
+          console.warn("Avtomatik saqlashda xato:", err);
+          appState.ornaments.push({ id: quizSession.localTempId, ...autoPayload });
+          saveLocalFallbackTree();
+        }
+      } else {
+        appState.ornaments.push({ id: quizSession.localTempId, ...autoPayload });
+        saveLocalFallbackTree();
+        renderOrnaments();
+        renderLeaderboard();
+      }
 
       setTimeout(() => {
         document.getElementById("quizModal").classList.add("hidden");
         document.getElementById("quizModal").classList.remove("flex");
         playChime("win");
-        openResultAndStudio();
-      }, 900);
+        openStudioModal();
+      }, 950);
     }
 
-    function renderCurrentQuestion() {
+    /* ==================== 10. O'YINCHOQ TANLASH STUDIYASI ==================== */
+    function openStudioModal() {
       const total = appState.questions.length;
-      const qObj = appState.questions[quizSession.currentIndex];
+      const { pct, badge, verdict } = getRankAndVerdict(quizSession.score, total, appState.ownerName);
 
-      document.getElementById("quizProgressBadge").textContent = `${quizSession.currentIndex + 1} / ${total}`;
-      document.getElementById("quizCatBadge").textContent = qObj.cat || "Do'stlik";
-      document.getElementById("quizProgressBar").style.width = `${((quizSession.currentIndex + 1) / total) * 100}%`;
-      document.getElementById("quizQuestionText").textContent = formatQuestion(qObj.q, appState.ownerName);
+      document.getElementById("scorePercentLabel").textContent = `${pct}%`;
+      const ring = document.getElementById("scoreRingCircle");
+      const offset = 169.6 - (169.6 * pct) / 100;
+      setTimeout(() => { ring.style.strokeDashoffset = String(offset); }, 60);
 
-      const list = document.getElementById("quizOptionsList");
-      list.innerHTML = "";
-
-      qObj.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "touch-target w-full text-left bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl px-4 py-3 text-sm sm:text-base font-semibold text-white transition break-words";
-        btn.textContent = optText;
-
-        btn.addEventListener("click", () => {
-          playChime("tap");
-          Array.from(list.children).forEach((b) => (b.disabled = true));
-          btn.classList.remove("bg-white/10", "border-white/15");
-          btn.classList.add("bg-cyan-400/25", "border-cyan-300", "text-cyan-100");
-
-          const isCorrect = idx === qObj.correct;
-          if (isCorrect) quizSession.score += 1;
-
-          quizSession.userAnswers.push({
-            question: formatQuestion(qObj.q, appState.ownerName),
-            chosenText: optText,
-            correctText: qObj.options[qObj.correct] || "",
-            isCorrect
-          });
-
-          setTimeout(() => {
-            if (quizSession.currentIndex + 1 < total) {
-              quizSession.currentIndex += 1;
-              renderCurrentQuestion();
-            } else {
-              finishQuizWithSuspense();
-            }
-          }, 340);
-        });
-
-        list.appendChild(btn);
-      });
-    }
-
-    /* ==================== 10. NATIJA VA O'YINCHOQ STUDIYASI ==================== */
-    function openResultAndStudio() {
-      const total = appState.questions.length;
-      const { pct, rank, verdict } = getRankAndVerdict(quizSession.score, total, appState.ownerName);
-
-      document.getElementById("resultRankPill").textContent = rank;
+      document.getElementById("resultRankPill").textContent = badge;
       document.getElementById("resultScoreHeading").textContent = `${quizSession.score} / ${total} to'g'ri javob`;
       document.getElementById("resultVerdictBox").textContent = verdict;
-      document.getElementById("scorePercentLabel").textContent = `${pct}%`;
+      document.getElementById("previewOrnamentName").textContent = quizSession.guestName;
+      document.getElementById("wishInput").value = "";
 
-      const ring = document.getElementById("scoreRingCircle");
-      const circumference = 169.6;
-      ring.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
-
-      const revBox = document.getElementById("reviewAnswersBox");
-      revBox.classList.add("hidden");
-      document.getElementById("reviewArrow").textContent = "▾";
-      revBox.innerHTML = quizSession.userAnswers.map((a, i) => `
-        <div class="bg-black/30 border ${a.isCorrect ? "border-emerald-400/35" : "border-rose-400/35"} rounded-xl p-2.5 text-xs">
-          <div class="font-bold text-slate-200 mb-1">${i + 1}. ${escapeHtml(a.question)}</div>
-          <div class="${a.isCorrect ? "text-emerald-300" : "text-rose-300"}">
-            ${a.isCorrect ? "✅" : "❌"} Sizning javob: <b>${escapeHtml(a.chosenText)}</b>
+      const reviewBox = document.getElementById("reviewAnswersBox");
+      reviewBox.innerHTML = quizSession.userAnswers.map((ans, i) => `
+        <div class="text-xs bg-black/30 border ${ans.isCorrect ? "border-emerald-500/35" : "border-rose-500/35"} rounded-xl p-2.5">
+          <div class="font-semibold text-slate-200 mb-1">${i + 1}. ${escapeHtml(ans.question)}</div>
+          <div class="${ans.isCorrect ? "text-emerald-300" : "text-rose-300"}">
+            ${ans.isCorrect ? "✅" : "❌"} Sizning javob: <b>${escapeHtml(ans.chosenText)}</b>
           </div>
-          ${!a.isCorrect ? `<div class="text-cyan-200 mt-0.5">💡 To'g'ri javob: <b>${escapeHtml(a.correctText)}</b></div>` : ""}
+          ${!ans.isCorrect ? `<div class="text-emerald-300 mt-0.5">✔️ To'g'ri javob: <b>${escapeHtml(ans.correctText)}</b></div>` : ""}
         </div>
       `).join("");
 
-      document.getElementById("previewOrnamentName").textContent = quizSession.guestName;
-      document.getElementById("wishInput").value = "";
       renderStudioControls();
       updateStudioPreview();
 
       const modal = document.getElementById("studioModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+    }
 
-      if (pct >= 70) launchFireworks();
+    function updateStudioPreview() {
+      document.getElementById("previewOrnamentSvg").innerHTML = renderOrnamentShapeSvg(
+        quizSession.selectedShape,
+        quizSession.selectedColor
+      );
     }
 
     function renderStudioControls() {
       const shapeGrid = document.getElementById("shapeGrid");
-      shapeGrid.innerHTML = ORNAMENT_SHAPES.map((s) => `
-        <button type="button" data-shape="${s.id}" class="shape-choice touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center border text-xs ${quizSession.selectedShape === s.id ? "bg-amber-400/20 border-amber-400 text-amber-200 font-bold" : "bg-white/5 border-white/10 text-slate-300"}">
-          <span class="text-base">${s.emoji}</span>
-          <span class="text-[10px] mt-0.5">${s.label}</span>
-        </button>
-      `).join("");
+      shapeGrid.innerHTML = ORNAMENT_SHAPES.map((s) => {
+        const active = s.id === quizSession.selectedShape;
+        return `
+          <button type="button" data-shape="${s.id}" class="shape-opt-btn min-h-[44px] rounded-xl py-1.5 px-1 border text-center transition ${active ? "bg-amber-400/20 border-amber-400 text-white" : "bg-white/5 border-white/10 text-slate-300"}">
+            <div class="text-base leading-none">${s.emoji}</div>
+            <div class="text-[10px] font-semibold mt-1 truncate">${s.label}</div>
+          </button>
+        `;
+      }).join("");
 
-      shapeGrid.querySelectorAll(".shape-choice").forEach((btn) => {
+      shapeGrid.querySelectorAll(".shape-opt-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          playChime("tap");
           quizSession.selectedShape = btn.dataset.shape;
+          playChime("tap");
           renderStudioControls();
           updateStudioPreview();
         });
       });
 
       const colorGrid = document.getElementById("colorGrid");
-      colorGrid.innerHTML = ORNAMENT_COLORS.map((c) => `
-        <button type="button" data-color="${c}" class="color-choice w-9 h-9 rounded-full border-2 transition ${quizSession.selectedColor === c ? "border-white scale-110" : "border-transparent opacity-80"}" style="background:${c}"></button>
-      `).join("");
+      colorGrid.innerHTML = ORNAMENT_COLORS.map((hex) => {
+        const active = hex === quizSession.selectedColor;
+        return `
+          <button type="button" data-color="${hex}" style="background:${hex};" class="color-opt-btn w-8 h-8 rounded-full border-2 transition ${active ? "border-white scale-110 ring-2 ring-amber-300" : "border-white/30"}"></button>
+        `;
+      }).join("");
 
-      colorGrid.querySelectorAll(".color-choice").forEach((btn) => {
+      colorGrid.querySelectorAll(".color-opt-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          playChime("tap");
           quizSession.selectedColor = btn.dataset.color;
+          playChime("tap");
           renderStudioControls();
           updateStudioPreview();
         });
       });
 
-      const wishChips = document.getElementById("quickWishesBox");
-      wishChips.innerHTML = QUICK_WISHES.map((w) => `
-        <button type="button" class="text-[11px] bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 px-2.5 py-1.5 rounded-xl text-left">${escapeHtml(w)}</button>
+      const quickBox = document.getElementById("quickWishesBox");
+      quickBox.innerHTML = QUICK_WISHES.map((w) => `
+        <button type="button" class="quick-wish-chip text-[11px] bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 rounded-full px-2.5 py-1.5 text-left">
+          ${escapeHtml(w)}
+        </button>
       `).join("");
 
-      wishChips.querySelectorAll("button").forEach((btn, i) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("wishInput").value = QUICK_WISHES[i];
+      quickBox.querySelectorAll(".quick-wish-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.getElementById("wishInput").value = chip.textContent.trim();
         });
       });
     }
 
-    function updateStudioPreview() {
-      const svg = document.getElementById("previewOrnamentSvg");
-      if (svg) svg.innerHTML = getOrnamentInnerSvg(quizSession.selectedShape, quizSession.selectedColor);
-    }
+    async function hangOrnament() {
+      const btn = document.getElementById("hangOrnamentBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Archaga osilmoqda...";
 
-    async function hangOrnamentNow() {
-      const wishVal = (document.getElementById("wishInput").value || "").trim() || QUICK_WISHES[0];
-      const updatedOrnament = {
-        guestName: quizSession.guestName,
-        name: quizSession.guestName,
-        score: quizSession.score,
-        total: appState.questions.length,
+      const wishText = (document.getElementById("wishInput").value || "").trim() || QUICK_WISHES[0];
+      const total = appState.questions.length;
+
+      const updatedFields = {
         shape: quizSession.selectedShape,
         color: quizSession.selectedColor,
-        wish: wishVal,
-        answers: quizSession.userAnswers
+        wish: wishText
       };
+
+      if (appState.treeId !== "demo" && isFirebaseReady && db) {
+        try {
+          if (quizSession.currentGuestDocId) {
+            const docRef = doc(db, "trees", appState.treeId, "ornaments", quizSession.currentGuestDocId);
+            await updateDoc(docRef, updatedFields);
+          } else {
+            const ornamentsRef = collection(db, "trees", appState.treeId, "ornaments");
+            await addDoc(ornamentsRef, {
+              guestName: quizSession.guestName,
+              score: quizSession.score,
+              total,
+              ...updatedFields,
+              likes: 0,
+              answers: quizSession.userAnswers,
+              createdAt: Date.now()
+            });
+          }
+        } catch (err) {
+          console.warn("Firestore yangilashda xato:", err);
+        }
+      } else {
+        const localIdx = appState.ornaments.findIndex((o) => o.id === quizSession.localTempId);
+        if (localIdx !== -1) {
+          appState.ornaments[localIdx] = { ...appState.ornaments[localIdx], ...updatedFields };
+        }
+        saveLocalFallbackTree();
+        renderOrnaments();
+        renderLeaderboard();
+      }
+
+      btn.disabled = false;
+      btn.textContent = "🎄 Archaga osish! ✨";
 
       document.getElementById("studioModal").classList.add("hidden");
       document.getElementById("studioModal").classList.remove("flex");
       document.getElementById("guestNameInput").value = "";
 
-      await saveOrUpdateOrnamentToStore(updatedOrnament, quizSession.currentGuestDocId, quizSession.localTempId);
       playChime("hang");
-      launchFireworks();
-      showToast(`🎄 ${quizSession.guestName}, o'yinchog'ingiz va tilagingiz saqlandi!`);
+      launchFireworksBurst();
+      showToast(`🎄 ${quizSession.guestName}ning o'yinchog'i archaga osildi!`);
     }
 
-    /* ==================== 11. O'YINCHOQ TAFSILOTLARI VA REYTING ==================== */
-    function openOrnamentDetail(item) {
-      const total = item.total || appState.questions.length || 10;
-      const displayName = item.guestName || item.name || "Do'st";
-      const { rank } = getRankAndVerdict(item.score || 0, total, appState.ownerName);
+    /* ==================== 11. DO'ST O'YINCHOG'I TAFSILOTI & REYTING ==================== */
+    let activeDetailOrnament = null;
 
-      document.getElementById("detailOrnamentSvg").innerHTML = getOrnamentInnerSvg(item.shape, item.color);
-      document.getElementById("detailFriendName").textContent = displayName;
+    function openOrnamentDetail(item) {
+      activeDetailOrnament = item;
+      const total = item.total || appState.questions.length || 10;
+      const { badge } = getRankAndVerdict(item.score || 0, total, appState.ownerName);
+
+      document.getElementById("detailOrnamentSvg").innerHTML = renderOrnamentShapeSvg(item.shape, item.color);
+      document.getElementById("detailFriendName").textContent = item.guestName || "Do'st";
       document.getElementById("detailScoreBadge").textContent = `${item.score || 0} / ${total} ball`;
-      document.getElementById("detailRankBadge").textContent = rank;
+      document.getElementById("detailRankBadge").textContent = badge;
       document.getElementById("detailWishText").textContent = item.wish || "Yangi yilingiz muborak!";
       document.getElementById("detailLikesCount").textContent = String(item.likes || 0);
 
@@ -1554,26 +1757,18 @@
 
       if (Array.isArray(item.answers) && item.answers.length > 0) {
         ansSection.classList.remove("hidden");
-        ansBox.innerHTML = item.answers.map((a, i) => `
-          <div class="bg-black/30 border ${a.isCorrect ? "border-emerald-400/30" : "border-rose-400/30"} rounded-xl p-2 text-[11px]">
-            <div class="font-semibold text-slate-200">${i + 1}. ${escapeHtml(a.question)}</div>
-            <div class="${a.isCorrect ? "text-emerald-300" : "text-rose-300"} mt-0.5">
-              ${a.isCorrect ? "✅" : "❌"} Tanlagan javobi: <b>${escapeHtml(a.chosenText)}</b>
+        ansBox.innerHTML = item.answers.map((ans, idx) => `
+          <div class="text-xs bg-black/35 border ${ans.isCorrect ? "border-emerald-500/35" : "border-rose-500/35"} rounded-xl p-2">
+            <div class="font-semibold text-slate-200">${idx + 1}. ${escapeHtml(ans.question)}</div>
+            <div class="${ans.isCorrect ? "text-emerald-300" : "text-rose-300"} mt-0.5">
+              ${ans.isCorrect ? "✅" : "❌"} Belgilagan: <b>${escapeHtml(ans.chosenText)}</b>
             </div>
-            ${!a.isCorrect ? `<div class="text-cyan-200">💡 To'g'ri javob: <b>${escapeHtml(a.correctText)}</b></div>` : ""}
+            ${!ans.isCorrect ? `<div class="text-emerald-300">✔️ To'g'ri: <b>${escapeHtml(ans.correctText)}</b></div>` : ""}
           </div>
         `).join("");
       } else {
         ansSection.classList.add("hidden");
       }
-
-      const likeBtn = document.getElementById("likeOrnamentBtn");
-      likeBtn.onclick = () => {
-        playChime("tap");
-        incrementOrnamentLike(item);
-        document.getElementById("detailLikesCount").textContent = String(item.likes);
-        showToast("❤️ Tabrik yuborildi!");
-      };
 
       const modal = document.getElementById("ornamentDetailModal");
       modal.classList.remove("hidden");
@@ -1581,48 +1776,66 @@
     }
 
     function renderLeaderboard() {
-      const list = document.getElementById("leaderboardList");
-      if (!list) return;
+      const container = document.getElementById("leaderboardList");
+      if (!container) return;
 
-      if (!appState.ornaments.length) {
-        list.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">Hali hech kim o'yinchoq osmagan. Birinchi bo'ling! 🎄</div>`;
+      const isOwner = isBrowserCreatorOfTree(appState.treeId);
+      if (appState.showLeaderboard === false && !isOwner) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 text-slate-300 text-xs space-y-2">
+            <div class="text-2xl">🔒</div>
+            <div class="font-bold text-sm text-white">Reyting ro'yxati yashirilgan</div>
+            <p class="text-slate-400">Archa egasi reyting natijalarini faqat o'ziga ko'rinadigan qilib qo'ygan.</p>
+          </div>
+        `;
         return;
       }
 
-      const sorted = [...appState.ornaments].sort((a, b) => (b.score || 0) - (a.score || 0));
-      list.innerHTML = sorted.map((item, idx) => {
-        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+      const sorted = [...(appState.ornaments || [])].sort((a, b) => (b.score || 0) - (a.score || 0));
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Hali hech kim o'yinchoq osmagan. Birinchi bo'ling! 🎄</div>`;
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      container.innerHTML = sorted.map((item, idx) => {
         const total = item.total || appState.questions.length || 10;
-        const displayName = item.guestName || item.name || "Do'st";
+        const pct = Math.round(((item.score || 0) / total) * 100);
+        const rankIcon = medals[idx] || `#${idx + 1}`;
         return `
-          <div data-idx="${idx}" class="lb-row touch-target bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="font-display font-extrabold text-sm text-amber-300 w-7 text-center flex-shrink-0">${medal}</span>
-              <div class="min-w-0">
-                <div class="font-bold text-sm text-white truncate">${escapeHtml(displayName)}</div>
-                <div class="text-[11px] text-slate-400 truncate">"${escapeHtml(item.wish)}"</div>
+          <div data-lid="${escapeHtml(item.id)}" class="lb-card cursor-pointer bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 flex items-center gap-3 transition">
+            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center font-display font-extrabold text-sm flex-shrink-0">${rankIcon}</div>
+            <svg viewBox="-26 -26 52 52" class="w-9 h-9 flex-shrink-0">${renderOrnamentShapeSvg(item.shape, item.color)}</svg>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-white truncate">${escapeHtml(item.guestName)}</span>
+                <span class="text-xs font-extrabold text-amber-300 whitespace-nowrap">${item.score || 0}/${total} (${pct}%)</span>
               </div>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-xs font-extrabold bg-cyan-400/20 text-cyan-200 px-2.5 py-1 rounded-full">${item.score || 0}/${total}</span>
+              <p class="text-[11px] text-slate-300 truncate mt-0.5">"${escapeHtml(item.wish || "")}"</p>
             </div>
           </div>
         `;
       }).join("");
 
-      list.querySelectorAll(".lb-row").forEach((row, i) => {
-        row.addEventListener("click", () => {
-          document.getElementById("leaderboardModal").classList.add("hidden");
-          document.getElementById("leaderboardModal").classList.remove("flex");
-          openOrnamentDetail(sorted[i]);
+      container.querySelectorAll(".lb-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const found = appState.ornaments.find((o) => o.id === card.dataset.lid);
+          if (found) {
+            document.getElementById("leaderboardModal").classList.add("hidden");
+            document.getElementById("leaderboardModal").classList.remove("flex");
+            openOrnamentDetail(found);
+          }
         });
       });
     }
 
     /* ==================== 12. 3 BOSQICHLI ARCHA YARATISH STUDIYASI ==================== */
     function openCreatorModal() {
+      const secretPin = getActiveSecretPin();
       creatorDraft = {
         ownerName: "",
+        pin: secretPin,
         questionCount: 10,
         questions: JSON.parse(JSON.stringify(QUESTION_BANK.slice(0, 10))).map((q) => ({ ...q, enabled: true }))
       };
@@ -1638,256 +1851,548 @@
     function showCreatorStep(step) {
       document.getElementById("creatorStep1").classList.toggle("hidden", step !== 1);
       document.getElementById("creatorStep2").classList.toggle("hidden", step !== 2);
-      const s3 = document.getElementById("creatorStep3");
+      const step3 = document.getElementById("creatorStep3");
       if (step === 3) {
-        s3.classList.remove("hidden");
-        s3.classList.add("flex");
+        step3.classList.remove("hidden");
+        step3.classList.add("flex");
       } else {
-        s3.classList.add("hidden");
-        s3.classList.remove("flex");
+        step3.classList.add("hidden");
+        step3.classList.remove("flex");
       }
 
       document.getElementById("cBar1").className = `h-1.5 rounded-full ${step >= 1 ? "bg-amber-400" : "bg-white/15"}`;
       document.getElementById("cBar2").className = `h-1.5 rounded-full ${step >= 2 ? "bg-amber-400" : "bg-white/15"}`;
-      document.getElementById("cBar3").className = `h-1.5 rounded-full ${step >= 3 ? "bg-amber-400" : "bg-white/15"}`;
+      document.getElementById("cBar3").className = `h-1.5 rounded-full ${step >= 3 ? "bg-emerald-400" : "bg-white/15"}`;
 
-      const subs = {
-        1: "1-bosqich: Ismingni kiriting",
-        2: "2-bosqich: Savollar va to'g'ri javoblarni belgilang",
-        3: "3-bosqich: Tayyor havolani do'stlaringizga ulashing!"
+      const titles = {
+        1: "1-bosqich: Ismingni yoz",
+        2: "2-bosqich: Savollarni va to'g'ri javoblarni belgilang",
+        3: "3-bosqich: Tayyor havolani ulashing!"
       };
-      document.getElementById("creatorStepSubtitle").textContent = subs[step];
+      document.getElementById("creatorStepSubtitle").textContent = titles[step] || "";
     }
 
     function renderCreatorQuestions() {
       const container = document.getElementById("creatorQuestionsList");
-      container.innerHTML = "";
+      const name = creatorDraft.ownerName || "Do'stingiz";
 
-      creatorDraft.questions.forEach((qObj, qIdx) => {
-        const card = document.createElement("div");
-        card.className = `rounded-2xl p-3 border ${qObj.enabled ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/10 opacity-50"}`;
-
-        const displayQ = formatQuestion(qObj.q, creatorDraft.ownerName);
-
-        card.innerHTML = `
-          <div class="flex items-center gap-2 mb-2.5">
-            <input type="checkbox" ${qObj.enabled ? "checked" : ""} class="q-enable accent-amber-400 w-5 h-5 flex-shrink-0" />
-            <span class="text-xs font-extrabold text-amber-300">#${qIdx + 1}</span>
-            <input type="text" value="${escapeHtml(displayQ)}" class="q-title flex-1 min-w-0 bg-black/30 border border-white/15 rounded-xl px-2.5 py-2 text-white font-semibold outline-none focus:border-amber-300" />
+      container.innerHTML = creatorDraft.questions.map((qObj, idx) => `
+        <div class="bg-white/5 border ${qObj.enabled ? "border-white/15" : "border-white/5 opacity-50"} rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs font-bold text-amber-200 cursor-pointer">
+              <input type="checkbox" data-qtoggle="${idx}" ${qObj.enabled ? "checked" : ""} class="w-4 h-4 accent-amber-400" />
+              <span>Savol #${idx + 1}</span>
+            </label>
+            <span class="text-[10px] text-slate-400">To'g'ri javobni tanlang</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="text" data-qtext="${idx}" value="${escapeHtml(formatQuestionText(qObj.q, name))}" class="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-300" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             ${qObj.options.map((opt, oIdx) => `
-              <label class="touch-target flex items-center gap-2 bg-black/25 border ${qObj.correct === oIdx ? "border-emerald-400 bg-emerald-500/15" : "border-white/10"} rounded-xl px-3 py-2 cursor-pointer">
-                <input type="radio" name="qradio_${qIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="q-radio accent-emerald-400 w-4 h-4 flex-shrink-0" data-oidx="${oIdx}" />
-                <input type="text" value="${escapeHtml(opt)}" class="q-opt flex-1 min-w-0 bg-transparent text-slate-100 outline-none" data-oidx="${oIdx}" />
-              </label>
+              <div class="flex items-center gap-1.5 bg-black/25 border ${qObj.correct === oIdx ? "border-emerald-400/60" : "border-white/10"} rounded-xl px-2 py-1.5">
+                <input type="radio" name="qcorr_${idx}" data-qcorr="${idx}" data-oidx="${oIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="accent-emerald-400 w-4 h-4 flex-shrink-0" />
+                <input type="text" data-qopt="${idx}" data-oidx="${oIdx}" value="${escapeHtml(opt)}" class="w-full min-w-0 bg-transparent text-xs text-slate-100 outline-none" />
+              </div>
             `).join("")}
           </div>
-        `;
+        </div>
+      `).join("");
 
-        card.querySelector(".q-enable").addEventListener("change", (e) => {
-          qObj.enabled = e.target.checked;
+      container.querySelectorAll("[data-qtoggle]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          creatorDraft.questions[Number(cb.dataset.qtoggle)].enabled = cb.checked;
+        });
+      });
+      container.querySelectorAll("[data-qtext]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          creatorDraft.questions[Number(inp.dataset.qtext)].q = inp.value;
+        });
+      });
+      container.querySelectorAll("[data-qcorr]").forEach((rad) => {
+        rad.addEventListener("change", () => {
+          creatorDraft.questions[Number(rad.dataset.qcorr)].correct = Number(rad.dataset.oidx);
           renderCreatorQuestions();
         });
-
-        card.querySelector(".q-title").addEventListener("input", (e) => {
-          qObj.q = e.target.value;
+      });
+      container.querySelectorAll("[data-qopt]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          creatorDraft.questions[Number(inp.dataset.qopt)].options[Number(inp.dataset.oidx)] = inp.value;
         });
-
-        card.querySelectorAll(".q-radio").forEach((r) => {
-          r.addEventListener("change", () => {
-            qObj.correct = Number(r.dataset.oidx);
-            renderCreatorQuestions();
-          });
-        });
-
-        card.querySelectorAll(".q-opt").forEach((inp) => {
-          inp.addEventListener("input", (e) => {
-            qObj.options[Number(inp.dataset.oidx)] = e.target.value;
-          });
-        });
-
-        container.appendChild(card);
       });
     }
 
-    async function finalizeAndCreateTree() {
-      const activeQs = creatorDraft.questions
-        .filter((q) => q.enabled && q.q.trim())
+    async function saveNewTree() {
+      const enabledQuestions = creatorDraft.questions
+        .filter((q) => q.enabled && (q.q || "").trim())
         .map((q) => ({
-          cat: q.cat || "Do'stlik",
-          q: formatQuestion(q.q.trim(), creatorDraft.ownerName),
-          options: q.options.map((o) => o.trim() || "Variant"),
-          correct: q.correct
+          cat: q.cat || "Maxsus",
+          q: formatQuestionText(q.q.trim(), creatorDraft.ownerName),
+          options: q.options.map((o) => (o || "Variant").trim()),
+          correct: q.correct || 0
         }));
 
-      if (activeQs.length < 3) {
-        showToast("Kamida 3 ta savol tanlang!");
+      if (enabledQuestions.length < 3) {
+        showToast("Kamida 3 ta savol tanlang! 📝");
         return;
       }
 
+      const btn = document.getElementById("saveTreeBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Yaratilmoqda...";
+
       const newId = generateShortId();
-      const pin = generateFourDigitPin();
+      const pin = getActiveSecretPin();
       const treePayload = {
-        ownerName: creatorDraft.ownerName,
-        pin: pin,
-        questions: activeQs,
+        creatorName: creatorDraft.ownerName,
+        welcomeText: DEFAULT_WELCOME_TEXT,
+        pin,
+        quizOpen: true,
+        showLeaderboard: true,
+        snowIntensity: "normal",
+        questions: enabledQuestions,
         bgTheme: appState.bgTheme,
         lightMode: appState.lightMode,
         topper: appState.topper,
         createdAt: Date.now()
       };
 
-      markTreeAsOwned(newId, pin);
-      saveLocalTree(newId, { ...treePayload, ornaments: [] });
-
       if (isFirebaseReady && db) {
         try {
           await setDoc(doc(db, "trees", newId), treePayload);
-          updateDbStatus(true, "Jonli baza");
         } catch (err) {
-          console.warn("Firestore archa saqlash xatosi:", err);
-          updateDbStatus(false, "Lokal rejim");
+          console.warn("Firestore tree saqlash xatosi:", err);
         }
       }
 
+      try {
+        markTreeAsOwned(newId, pin);
+        localStorage.setItem("qy_local_tree_" + newId, JSON.stringify({ ...treePayload, ornaments: [] }));
+      } catch (e) {}
+
       const shareUrl = `${window.location.origin}${window.location.pathname}?t=${newId}`;
       document.getElementById("shareLinkInput").value = shareUrl;
-      document.getElementById("creatorPinDisplay").textContent = pin;
 
       const tgText = encodeURIComponent(`🎄 ${creatorDraft.ownerName} seni QorYulduz archasiga chaqirdi! Meni qanchalik bilishingni tekshir va archamga o'yinchoq os ✨`);
-      document.getElementById("tgShareBtn").href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${tgText}`;
+      document.getElementById("shareTelegramBtn").href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${tgText}`;
 
-      window.history.replaceState({}, "", `?t=${newId}`);
-      loadTreeData(newId);
+      document.getElementById("goToCreatedTreeBtn").onclick = () => {
+        window.history.pushState({}, "", `?t=${newId}`);
+        document.getElementById("creatorModal").classList.add("hidden");
+        document.getElementById("creatorModal").classList.remove("flex");
+        subscribeToTree(newId);
+      };
 
-      showCreatorStep(3);
+      btn.disabled = false;
+      btn.textContent = "✨ Archani yaratish va havola olish";
       playChime("win");
-      launchFireworks();
+      showCreatorStep(3);
     }
 
-    /* ==================== 13. EGASI UCHUN BOSHQARUV PANELI (⚙️ BOSHQARISH) ==================== */
+    /* ==================== 13. TELEFON QULFI & 3 BO'LIMLI ADMIN BOSHQARUV PANELI ==================== */
+    function updatePinDotsUI(status = "normal") {
+      const container = document.getElementById("pinDotsContainer");
+      const dots = document.querySelectorAll(".pin-dot");
+      if (!dots.length) return;
+
+      dots.forEach((dot, idx) => {
+        if (status === "error") {
+          dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-rose-400 bg-rose-500 scale-110 transition-all duration-150";
+        } else if (status === "success") {
+          dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-emerald-400 bg-emerald-400 scale-110 transition-all duration-150";
+        } else if (idx < enteredPinBuffer.length) {
+          dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-amber-300 bg-amber-300 scale-110 transition-all duration-150";
+        } else {
+          dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-white/40 bg-transparent transition-all duration-150";
+        }
+      });
+
+      if (container) {
+        container.classList.remove("animate-pin-shake");
+        if (status === "error") {
+          void container.offsetWidth;
+          container.classList.add("animate-pin-shake");
+        }
+      }
+    }
+
+    function handlePinDigitInput(digit) {
+      if (isCheckingPin || enteredPinBuffer.length >= 4) return;
+      playChime("tap");
+      enteredPinBuffer += String(digit);
+      updatePinDotsUI("normal");
+
+      if (enteredPinBuffer.length === 4) {
+        isCheckingPin = true;
+        const expected = getActiveSecretPin();
+        setTimeout(() => {
+          if (enteredPinBuffer === expected || enteredPinBuffer === MASTER_SECRET_PIN) {
+            updatePinDotsUI("success");
+            playChime("win");
+            setTimeout(() => {
+              enteredPinBuffer = "";
+              isCheckingPin = false;
+              showManageDashboard();
+              showToast("🔓 Xush kelibsiz! Boshqaruv paneli ochildi.");
+            }, 220);
+          } else {
+            updatePinDotsUI("error");
+            showToast("❌ Maxfiy kod noto'g'ri! Qaytadan tering.");
+            setTimeout(() => {
+              enteredPinBuffer = "";
+              isCheckingPin = false;
+              updatePinDotsUI("normal");
+            }, 460);
+          }
+        }, 120);
+      }
+    }
+
     function openManageModal() {
       const modal = document.getElementById("manageModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.getElementById("clearConfirmBox").classList.add("hidden");
 
-      if (isCurrentUserOwner()) {
-        showManageDashboard();
-      } else {
-        document.getElementById("managePinGate").classList.remove("hidden");
-        document.getElementById("manageDashboard").classList.add("hidden");
-        document.getElementById("managePinInput").value = "";
-        document.getElementById("manageSubtitle").textContent = "PIN-kod orqali egasini tasdiqlash";
-      }
+      isAdminSessionUnlocked = false;
+      enteredPinBuffer = "";
+      isCheckingPin = false;
+      updatePinDotsUI("normal");
+
+      document.getElementById("managePinGate").classList.remove("hidden");
+      document.getElementById("manageDashboard").classList.add("hidden");
+      document.getElementById("manageSubtitle").textContent = "Xavfsizlik tekshiruvi";
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        const active = btn.dataset.mtab === tabName;
+        btn.className = active
+          ? "admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-extrabold bg-amber-400 text-slate-950"
+          : "admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-bold text-slate-200";
+      });
+      document.getElementById("adminTabResponses").classList.toggle("hidden", tabName !== "responses");
+      document.getElementById("adminTabDesign").classList.toggle("hidden", tabName !== "design");
+      document.getElementById("adminTabSecurity").classList.toggle("hidden", tabName !== "security");
     }
 
     function showManageDashboard() {
+      isAdminSessionUnlocked = true;
       document.getElementById("managePinGate").classList.add("hidden");
       document.getElementById("manageDashboard").classList.remove("hidden");
-      document.getElementById("manageSubtitle").textContent = `${appState.ownerName}ning archasini boshqarish`;
+      document.getElementById("manageSubtitle").textContent = `${appState.ownerName}ning archasi — Admin Panel`;
 
-      const pin = getSavedPinForTree(appState.treeId);
-      document.getElementById("managePinBadge").textContent = pin || "Saqlangan";
+      adminDraft = {
+        topper: appState.topper || "star",
+        lightMode: appState.lightMode || "colorful",
+        bgTheme: appState.bgTheme || "theme-aurora",
+        snowIntensity: appState.snowIntensity || "normal",
+        quizOpen: appState.quizOpen !== false,
+        showLeaderboard: appState.showLeaderboard !== false,
+        questions: JSON.parse(JSON.stringify(appState.questions || [])),
+        showPinPlain: false
+      };
 
-      const currentUrl = `${window.location.origin}${window.location.pathname}?t=${appState.treeId}`;
-      document.getElementById("manageShareLinkInput").value = currentUrl;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?t=${appState.treeId}`;
+      document.getElementById("manageShareLinkInput").value = shareUrl;
 
+      switchAdminTab("responses");
       renderManageEntries();
+      syncAdminDesignUI();
+      syncAdminSecurityUI();
+      renderAdminQuestionsEditor();
     }
 
     function renderManageEntries() {
-      const list = document.getElementById("manageEntriesList");
-      const countEl = document.getElementById("manageCountLabel");
-      if (countEl) countEl.textContent = String(appState.ornaments.length);
-      if (!list) return;
+      const list = appState.ornaments || [];
+      const totalPlayers = list.length;
+      document.getElementById("manageCountLabel").textContent = String(totalPlayers);
+      document.getElementById("adminTotalPlayersStat").textContent = `${totalPlayers} ta`;
 
-      if (!appState.ornaments.length) {
-        list.innerHTML = `<div class="text-center text-xs text-slate-400 py-6 bg-white/5 rounded-2xl border border-white/10">Archa hozircha bo'sh ✨</div>`;
+      let avgPct = 0;
+      if (totalPlayers > 0) {
+        const sumPct = list.reduce((acc, item) => {
+          const t = item.total || appState.questions.length || 10;
+          return acc + Math.round(((item.score || 0) / t) * 100);
+        }, 0);
+        avgPct = Math.round(sumPct / totalPlayers);
+      }
+      document.getElementById("adminAvgScoreStat").textContent = `${avgPct}%`;
+
+      const container = document.getElementById("manageEntriesList");
+      if (totalPlayers === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">Archa hozircha bo'sh. Do'stlaringiz test yechganda shu yerda ko'rinadi 🎄</div>`;
         return;
       }
 
-      const total = appState.questions.length || 10;
-      list.innerHTML = appState.ornaments.map((item, idx) => {
-        const displayName = item.guestName || item.name || "Do'st";
+      container.innerHTML = list.map((item) => {
+        const total = item.total || appState.questions.length || 10;
         return `
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1 cursor-pointer manage-view-item" data-idx="${idx}">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-xs sm:text-sm text-white truncate">${escapeHtml(displayName)}</span>
-                <span class="text-[11px] font-extrabold bg-cyan-400/20 text-cyan-200 px-2 py-0.5 rounded-full flex-shrink-0">${item.score || 0}/${item.total || total}</span>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <div data-minspect="${escapeHtml(item.id)}" class="manage-inspect flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <svg viewBox="-26 -26 52 52" class="w-8 h-8 flex-shrink-0">${renderOrnamentShapeSvg(item.shape, item.color)}</svg>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(item.guestName)} <span class="text-amber-300">(${item.score || 0}/${total})</span></div>
+                <div class="text-[11px] text-slate-400 truncate">"${escapeHtml(item.wish || "")}"</div>
               </div>
-              <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(item.wish || "")}</div>
             </div>
-            <button type="button" data-idx="${idx}" class="manage-del-btn touch-target px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-rose-200 text-xs font-bold flex-shrink-0">
+            <button type="button" data-mdel="${escapeHtml(item.id)}" class="manage-del-btn min-h-[38px] px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-bold whitespace-nowrap">
               🗑️ O'chirish
             </button>
           </div>
         `;
       }).join("");
 
-      list.querySelectorAll(".manage-view-item").forEach((el) => {
+      container.querySelectorAll(".manage-inspect").forEach((el) => {
         el.addEventListener("click", () => {
-          const item = appState.ornaments[Number(el.dataset.idx)];
-          if (item) openOrnamentDetail(item);
+          const found = appState.ornaments.find((o) => o.id === el.dataset.minspect);
+          if (found) {
+            document.getElementById("manageModal").classList.add("hidden");
+            document.getElementById("manageModal").classList.remove("flex");
+            openOrnamentDetail(found);
+          }
         });
       });
 
-      list.querySelectorAll(".manage-del-btn").forEach((btn) => {
+      container.querySelectorAll(".manage-del-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const item = appState.ornaments[Number(btn.dataset.idx)];
-          if (!item) return;
-          const nm = item.guestName || item.name || "Do'st";
-          await deleteSingleOrnament(item);
-          showToast(`🗑️ ${nm}ning javobi o'chirildi`);
+          const oid = btn.dataset.mdel;
+          btn.disabled = true;
+          btn.textContent = "⏳...";
+          if (appState.treeId !== "demo" && isFirebaseReady && db) {
+            try {
+              await deleteDoc(doc(db, "trees", appState.treeId, "ornaments", oid));
+              showToast("🗑️ Javob va o'yinchoq o'chirildi");
+            } catch (e) {
+              showToast("O'chirishda xatolik yuz berdi");
+            }
+          } else {
+            appState.ornaments = appState.ornaments.filter((o) => o.id !== oid);
+            saveLocalFallbackTree();
+            renderOrnaments();
+            renderLeaderboard();
+            renderManageEntries();
+            showToast("🗑️ O'chirildi");
+          }
         });
       });
     }
 
-    /* ==================== 14. YULDUZLAR, QOR YOG'ISHI VA MUSHAKBOZLIK CANVAS ==================== */
-    const fxCanvas = document.getElementById("fxCanvas");
-    const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
-    let stars = [];
-    let snowflakes = [];
-    let sparks = [];
+    function syncAdminDesignUI() {
+      document.getElementById("adminCreatorNameInput").value = appState.ownerName || "";
+      document.getElementById("adminWelcomeTextInput").value = appState.welcomeText || DEFAULT_WELCOME_TEXT;
 
-    function resizeFxCanvas() {
-      if (!fxCanvas) return;
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
+      document.querySelectorAll(".admin-top-opt").forEach((btn) => {
+        const active = btn.dataset.atop === adminDraft.topper;
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("text-amber-200", active);
+      });
+      document.querySelectorAll(".admin-light-opt").forEach((btn) => {
+        const active = btn.dataset.alight === adminDraft.lightMode;
+        btn.classList.toggle("border-cyan-400", active);
+        btn.classList.toggle("text-cyan-200", active);
+      });
+      document.querySelectorAll(".admin-theme-opt").forEach((btn) => {
+        const active = btn.dataset.atheme === adminDraft.bgTheme;
+        btn.classList.toggle("border-amber-400", active);
+        btn.classList.toggle("text-amber-200", active);
+      });
+      document.querySelectorAll(".admin-snow-opt").forEach((btn) => {
+        const active = btn.dataset.asnow === adminDraft.snowIntensity;
+        btn.classList.toggle("border-cyan-400", active);
+        btn.classList.toggle("text-cyan-200", active);
+      });
     }
 
-    function initWeatherParticles() {
-      stars = Array.from({ length: 55 }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * (window.innerHeight * 0.72),
-        r: Math.random() * 1.6 + 0.4,
-        phase: Math.random() * Math.PI * 2
-      }));
+    function syncAdminSecurityUI() {
+      const openBtn = document.getElementById("quizStatusOpenBtn");
+      const closedBtn = document.getElementById("quizStatusClosedBtn");
+      if (adminDraft.quizOpen) {
+        openBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-extrabold border border-emerald-400 bg-emerald-500/20 text-emerald-200";
+        closedBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-bold border border-white/10 bg-white/5 text-slate-300";
+      } else {
+        openBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-bold border border-white/10 bg-white/5 text-slate-300";
+        closedBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-extrabold border border-rose-400 bg-rose-500/20 text-rose-200";
+      }
 
-      snowflakes = Array.from({ length: 65 }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2.4 + 0.8,
-        vy: Math.random() * 1.1 + 0.4,
-        vx: (Math.random() - 0.5) * 0.4
-      }));
+      const pubBtn = document.getElementById("lbPublicBtn");
+      const privBtn = document.getElementById("lbPrivateBtn");
+      if (adminDraft.showLeaderboard) {
+        pubBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-extrabold border border-cyan-400 bg-cyan-500/20 text-cyan-200";
+        privBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-bold border border-white/10 bg-white/5 text-slate-300";
+      } else {
+        pubBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-bold border border-white/10 bg-white/5 text-slate-300";
+        privBtn.className = "touch-target rounded-xl py-2 px-2.5 text-xs font-extrabold border border-amber-400 bg-amber-500/20 text-amber-200";
+      }
+
+      const currentPin = getActiveSecretPin();
+      document.getElementById("adminCurrentPinMask").textContent = adminDraft.showPinPlain ? currentPin : "••••";
+      document.getElementById("toggleShowCurrentPinBtn").textContent = adminDraft.showPinPlain ? "🙈 Yashirish" : "👁️ Ko'rish";
     }
 
-    function launchFireworks() {
-      playChime("win");
-      const colors = ["#fde047", "#38bdf8", "#f43f5e", "#34d399", "#c084fc"];
+    function renderAdminQuestionsEditor() {
+      const container = document.getElementById("adminQuestionsEditorList");
+      container.innerHTML = adminDraft.questions.map((qObj, idx) => `
+        <div class="bg-white/5 border border-white/15 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-200">Savol #${idx + 1}</span>
+            <button type="button" data-aqdel="${idx}" class="aq-del-btn text-[11px] text-rose-300 bg-rose-500/15 px-2 py-1 rounded-lg">🗑️ O'chirish</button>
+          </div>
+          <input type="text" data-aqtext="${idx}" value="${escapeHtml(qObj.q)}" class="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-300" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${qObj.options.map((opt, oIdx) => `
+              <div class="flex items-center gap-1.5 bg-black/25 border ${qObj.correct === oIdx ? "border-emerald-400/60" : "border-white/10"} rounded-xl px-2 py-1.5">
+                <input type="radio" name="aqcorr_${idx}" data-aqcorr="${idx}" data-oidx="${oIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="accent-emerald-400 w-4 h-4 flex-shrink-0" />
+                <input type="text" data-aqopt="${idx}" data-oidx="${oIdx}" value="${escapeHtml(opt)}" class="w-full min-w-0 bg-transparent text-xs text-slate-100 outline-none" />
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".aq-del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (adminDraft.questions.length <= 2) {
+            showToast("Kamida 2 ta savol qolishi kerak!");
+            return;
+          }
+          adminDraft.questions.splice(Number(btn.dataset.aqdel), 1);
+          renderAdminQuestionsEditor();
+        });
+      });
+      container.querySelectorAll("[data-aqtext]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          adminDraft.questions[Number(inp.dataset.aqtext)].q = inp.value;
+        });
+      });
+      container.querySelectorAll("[data-aqcorr]").forEach((rad) => {
+        rad.addEventListener("change", () => {
+          adminDraft.questions[Number(rad.dataset.aqcorr)].correct = Number(rad.dataset.oidx);
+          renderAdminQuestionsEditor();
+        });
+      });
+      container.querySelectorAll("[data-aqopt]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          adminDraft.questions[Number(inp.dataset.aqopt)].options[Number(inp.dataset.oidx)] = inp.value;
+        });
+      });
+    }
+
+    async function saveTreeSettingsToFirestore(partialObj) {
+      Object.assign(appState, partialObj);
+      if (partialObj.creatorName) appState.ownerName = partialObj.creatorName;
+      updateHeaderAndDock();
+      applyThemeAndLights();
+      renderLeaderboard();
+
+      if (appState.treeId !== "demo" && isFirebaseReady && db) {
+        try {
+          await setDoc(doc(db, "trees", appState.treeId), partialObj, { merge: true });
+        } catch (err) {
+          console.warn("Sozlamalarni saqlashda xato:", err);
+        }
+      }
+      saveLocalFallbackTree();
+    }
+
+    async function clearAllTreeOrnaments() {
+      const btn = document.getElementById("confirmClearBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Tozalanmoqda...";
+
+      if (appState.treeId !== "demo" && isFirebaseReady && db) {
+        try {
+          const ornamentsRef = collection(db, "trees", appState.treeId, "ornaments");
+          const snap = await getDocs(ornamentsRef);
+          const deletions = [];
+          snap.forEach((docItem) => {
+            deletions.push(deleteDoc(doc(db, "trees", appState.treeId, "ornaments", docItem.id)));
+          });
+          await Promise.all(deletions);
+          showToast("🧹 Archa barcha o'yinchoqlardan tozalandi!");
+        } catch (e) {
+          showToast("Tozalashda xatolik yuz berdi");
+        }
+      } else {
+        appState.ornaments = [];
+        saveLocalFallbackTree();
+        renderOrnaments();
+        renderLeaderboard();
+        renderManageEntries();
+        showToast("🧹 Archa tozalandi!");
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Ha, tozalansin!";
+      document.getElementById("clearConfirmBox").classList.add("hidden");
+    }
+
+    /* ==================== 14. ZOOM VA PAN BOSHQARUVI ==================== */
+    let treeZoom = 1;
+    let treePan = { x: 0, y: 0 };
+
+    function applyTreeTransform() {
+      const box = document.getElementById("treeTransformBox");
+      box.style.transform = `translate(${treePan.x}px, ${treePan.y}px) scale(${treeZoom})`;
+    }
+
+    function initZoomAndPan() {
+      const stage = document.getElementById("treeStage");
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      document.getElementById("zoomInBtn").onclick = () => {
+        treeZoom = Math.min(2.3, +(treeZoom + 0.25).toFixed(2));
+        applyTreeTransform();
+      };
+      document.getElementById("zoomOutBtn").onclick = () => {
+        treeZoom = Math.max(0.75, +(treeZoom - 0.25).toFixed(2));
+        if (treeZoom <= 1) treePan = { x: 0, y: 0 };
+        applyTreeTransform();
+      };
+      document.getElementById("resetZoomBtn").onclick = () => {
+        treeZoom = 1;
+        treePan = { x: 0, y: 0 };
+        applyTreeTransform();
+      };
+
+      stage.addEventListener("dblclick", () => {
+        treeZoom = treeZoom > 1.1 ? 1 : 1.75;
+        if (treeZoom === 1) treePan = { x: 0, y: 0 };
+        applyTreeTransform();
+      });
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".ornament-node") || e.target.closest("button")) return;
+        dragging = true;
+        startX = e.clientX - treePan.x;
+        startY = e.clientY - treePan.y;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        treePan.x = e.clientX - startX;
+        treePan.y = e.clientY - startY;
+        applyTreeTransform();
+      });
+
+      window.addEventListener("pointerup", () => { dragging = false; });
+    }
+
+    /* ==================== 15. YULDUZLAR, QOR VA MUSHAKBOZLIK CANVAS ==================== */
+    let fireworksList = [];
+
+    function launchFireworksBurst() {
+      const canvas = document.getElementById("fxCanvas");
+      const palette = ["#fde047", "#38bdf8", "#f43f5e", "#4ade80", "#c084fc"];
       for (let b = 0; b < 3; b++) {
-        const cx = window.innerWidth * (0.25 + Math.random() * 0.5);
-        const cy = window.innerHeight * (0.18 + Math.random() * 0.25);
-        const col = colors[b % colors.length];
-        for (let i = 0; i < 36; i++) {
-          const angle = (Math.PI * 2 * i) / 36;
-          const speed = 1.5 + Math.random() * 3.5;
-          sparks.push({
-            x: cx,
-            y: cy,
+        const cx = canvas.width * (0.25 + Math.random() * 0.5);
+        const cy = canvas.height * (0.18 + Math.random() * 0.35);
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        for (let p = 0; p < 34; p++) {
+          const angle = (Math.PI * 2 * p) / 34;
+          const speed = 1.6 + Math.random() * 3.4;
+          fireworksList.push({
+            x: cx, y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
@@ -1897,112 +2402,320 @@
       }
     }
 
-    function animateFx(time = 0) {
-      if (!fxCtx || !fxCanvas) return;
-      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    function initCanvasFX() {
+      const canvas = document.getElementById("fxCanvas");
+      const ctx = canvas.getContext("2d");
 
-      // Miltillovchi yulduzlar
-      stars.forEach((st) => {
-        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.002 + st.phase));
-        fxCtx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-        fxCtx.beginPath();
-        fxCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        fxCtx.fill();
-      });
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
 
-      // Qor uchqunlari
-      fxCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
-      snowflakes.forEach((s) => {
-        s.y += s.vy;
-        s.x += s.vx;
-        if (s.y > fxCanvas.height) { s.y = -5; s.x = Math.random() * fxCanvas.width; }
-        if (s.x > fxCanvas.width) s.x = 0;
-        if (s.x < 0) s.x = fxCanvas.width;
-        fxCtx.beginPath();
-        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        fxCtx.fill();
-      });
+      const stars = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.72,
+        r: Math.random() * 1.4 + 0.4,
+        phase: Math.random() * Math.PI * 2
+      }));
 
-      // Mushakbozlik
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const p = sparks[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.05;
-        p.alpha -= 0.018;
-        if (p.alpha <= 0) {
-          sparks.splice(i, 1);
-          continue;
+      const snow = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.3 + 0.8,
+        vy: Math.random() * 0.9 + 0.4,
+        vx: (Math.random() - 0.5) * 0.4
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const t = Date.now() * 0.002;
+        stars.forEach((s) => {
+          const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t + s.phase));
+          ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const speedMult = appState.snowIntensity === "blizzard" ? 2.5 : appState.snowIntensity === "light" ? 0.45 : 1;
+        const activeSnowCount = appState.snowIntensity === "light" ? 45 : appState.snowIntensity === "blizzard" ? snow.length : 80;
+
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        for (let i = 0; i < activeSnowCount; i++) {
+          const f = snow[i];
+          f.y += f.vy * speedMult;
+          f.x += (f.vx + Math.sin(t * 0.5 + f.y * 0.01) * 0.25) * speedMult;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
-        fxCtx.globalAlpha = p.alpha;
-        fxCtx.fillStyle = p.color;
-        fxCtx.beginPath();
-        fxCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        fxCtx.fill();
+
+        for (let i = fireworksList.length - 1; i >= 0; i--) {
+          const p = fireworksList[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) {
+            fireworksList.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(frame);
       }
-      fxCtx.globalAlpha = 1;
-      requestAnimationFrame(animateFx);
+      requestAnimationFrame(frame);
     }
 
-    /* ==================== 15. ARCHA ZOOM VA SURISH (DRAG) ==================== */
-    let zoomScale = 1;
-    let panX = 0;
-    let panY = 0;
-    let isDragging = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
-
-    function applyTreeTransform() {
-      const box = document.getElementById("treeTransformBox");
-      if (box) {
-        box.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
-      }
-    }
-
-    function setupTreeGestures() {
-      const stage = document.getElementById("treeStage");
-      if (!stage) return;
-
-      stage.addEventListener("pointerdown", (e) => {
-        if (e.target.closest("button")) return;
-        isDragging = true;
-        dragStartX = e.clientX - panX;
-        dragStartY = e.clientY - panY;
-      });
-
-      window.addEventListener("pointermove", (e) => {
-        if (!isDragging) return;
-        panX = Math.max(-140, Math.min(140, e.clientX - dragStartX));
-        panY = Math.max(-140, Math.min(140, e.clientY - dragStartY));
-        applyTreeTransform();
-      });
-
-      window.addEventListener("pointerup", () => {
-        isDragging = false;
-      });
-
-      stage.addEventListener("dblclick", () => {
-        zoomScale = zoomScale > 1.2 ? 1 : 1.55;
-        if (zoomScale === 1) { panX = 0; panY = 0; }
-        applyTreeTransform();
-      });
-
-      document.getElementById("zoomInBtn").onclick = () => {
-        zoomScale = Math.min(2.2, +(zoomScale + 0.25).toFixed(2));
-        applyTreeTransform();
-      };
-      document.getElementById("zoomOutBtn").onclick = () => {
-        zoomScale = Math.max(0.8, +(zoomScale - 0.25).toFixed(2));
-        applyTreeTransform();
-      };
-      document.getElementById("resetZoomBtn").onclick = () => {
-        zoomScale = 1; panX = 0; panY = 0;
-        applyTreeTransform();
-      };
-    }
-
-    /* ==================== 16. TUGMALAR VA EVENTLAR ==================== */
+    /* ==================== 16. BARCHA TUGMALARNI ULASH ==================== */
     function bindAllEvents() {
+      document.getElementById("soundToggleBtn").onclick = () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+        if (soundEnabled) playChime("tap");
+      };
+
+      document.getElementById("fireworksBtn").onclick = () => {
+        playChime("win");
+        launchFireworksBurst();
+      };
+
+      const themePop = document.getElementById("themePopover");
+      document.getElementById("themeBtn").onclick = () => themePop.classList.toggle("hidden");
+      document.getElementById("closeThemePopover").onclick = () => themePop.classList.add("hidden");
+
+      document.querySelectorAll(".theme-opt").forEach((btn) => {
+        btn.onclick = () => {
+          appState.bgTheme = btn.dataset.theme;
+          applyThemeAndLights();
+        };
+      });
+      document.querySelectorAll(".light-opt").forEach((btn) => {
+        btn.onclick = () => {
+          appState.lightMode = btn.dataset.light;
+          applyThemeAndLights();
+        };
+      });
+      document.querySelectorAll(".topper-opt").forEach((btn) => {
+        btn.onclick = () => {
+          appState.topper = btn.dataset.topper;
+          applyThemeAndLights();
+        };
+      });
+
+      document.getElementById("myTreeBtn").onclick = () => {
+        try {
+          const myId = localStorage.getItem("qy_my_tree_id");
+          if (myId) {
+            window.history.pushState({}, "", `?t=${myId}`);
+            subscribeToTree(myId);
+          }
+        } catch (e) {}
+      };
+
+      // Yashirin kirish: yuqori chapdagi QorYulduz yozuvini 3 marta bosganda PIN oynasi ochiladi
+      let logoTapCount = 0;
+      let logoTapTimer = null;
+      document.getElementById("brandLogoTrigger").onclick = () => {
+        if (appState.treeId === "demo") return;
+        logoTapCount += 1;
+        clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
+        if (logoTapCount >= 3) {
+          logoTapCount = 0;
+          openManageModal();
+        }
+      };
+
+      document.getElementById("manageTreeBtn").onclick = openManageModal;
+      document.getElementById("closeManageBtn").onclick = () => {
+        document.getElementById("manageModal").classList.add("hidden");
+        document.getElementById("manageModal").classList.remove("flex");
+      };
+
+      // PIN klaviatura tugmalari (telefon qulfi uslubida)
+      document.querySelectorAll(".pin-key").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handlePinDigitInput(btn.dataset.digit);
+        });
+      });
+      document.getElementById("pinClearKey").onclick = () => {
+        if (isCheckingPin) return;
+        enteredPinBuffer = "";
+        updatePinDotsUI("normal");
+      };
+      document.getElementById("pinBackKey").onclick = () => {
+        if (isCheckingPin || !enteredPinBuffer.length) return;
+        enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+        updatePinDotsUI("normal");
+      };
+
+      // Kompyuter klaviaturasidan ham 0-9 raqamlarini terish imkoniyati
+      window.addEventListener("keydown", (e) => {
+        const manageModal = document.getElementById("manageModal");
+        const pinGate = document.getElementById("managePinGate");
+        if (!manageModal || manageModal.classList.contains("hidden") || pinGate.classList.contains("hidden")) return;
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          handlePinDigitInput(e.key);
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          if (!isCheckingPin && enteredPinBuffer.length) {
+            enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+            updatePinDotsUI("normal");
+          }
+        }
+      });
+
+      // Admin Tab tugmalari
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        btn.onclick = () => switchAdminTab(btn.dataset.mtab);
+      });
+
+      document.getElementById("manageCopyLinkBtn").onclick = () => {
+        copyTextSafe(document.getElementById("manageShareLinkInput").value);
+      };
+      document.getElementById("askClearTreeBtn").onclick = () => {
+        document.getElementById("clearConfirmBox").classList.remove("hidden");
+      };
+      document.getElementById("cancelClearBtn").onclick = () => {
+        document.getElementById("clearConfirmBox").classList.add("hidden");
+      };
+      document.getElementById("confirmClearBtn").onclick = clearAllTreeOrnaments;
+
+      // Admin Tab 2: Dizayn boshqaruvi
+      document.querySelectorAll(".admin-top-opt").forEach((btn) => {
+        btn.onclick = () => { adminDraft.topper = btn.dataset.atop; syncAdminDesignUI(); };
+      });
+      document.querySelectorAll(".admin-light-opt").forEach((btn) => {
+        btn.onclick = () => { adminDraft.lightMode = btn.dataset.alight; syncAdminDesignUI(); };
+      });
+      document.querySelectorAll(".admin-theme-opt").forEach((btn) => {
+        btn.onclick = () => { adminDraft.bgTheme = btn.dataset.atheme; syncAdminDesignUI(); };
+      });
+      document.querySelectorAll(".admin-snow-opt").forEach((btn) => {
+        btn.onclick = () => { adminDraft.snowIntensity = btn.dataset.asnow; syncAdminDesignUI(); };
+      });
+
+      document.getElementById("saveAdminDesignBtn").onclick = async () => {
+        const newName = (document.getElementById("adminCreatorNameInput").value || "").trim() || appState.ownerName;
+        const newWelcome = (document.getElementById("adminWelcomeTextInput").value || "").trim() || DEFAULT_WELCOME_TEXT;
+        await saveTreeSettingsToFirestore({
+          creatorName: newName,
+          welcomeText: newWelcome,
+          topper: adminDraft.topper,
+          lightMode: adminDraft.lightMode,
+          bgTheme: adminDraft.bgTheme,
+          snowIntensity: adminDraft.snowIntensity
+        });
+        playChime("win");
+        showToast("💾 Dizayn sozlamalari saqlandi!");
+      };
+
+      // Admin Tab 3: Test holati, Reyting, PIN va Savollar
+      document.getElementById("quizStatusOpenBtn").onclick = async () => {
+        adminDraft.quizOpen = true;
+        syncAdminSecurityUI();
+        await saveTreeSettingsToFirestore({ quizOpen: true });
+        showToast("🟢 Test ochildi!");
+      };
+      document.getElementById("quizStatusClosedBtn").onclick = async () => {
+        adminDraft.quizOpen = false;
+        syncAdminSecurityUI();
+        await saveTreeSettingsToFirestore({ quizOpen: false });
+        showToast("🔴 Test yopildi!");
+      };
+
+      document.getElementById("lbPublicBtn").onclick = async () => {
+        adminDraft.showLeaderboard = true;
+        syncAdminSecurityUI();
+        await saveTreeSettingsToFirestore({ showLeaderboard: true });
+        showToast("👁️ Reyting hammaga ko'rinadigan bo'ldi");
+      };
+      document.getElementById("lbPrivateBtn").onclick = async () => {
+        adminDraft.showLeaderboard = false;
+        syncAdminSecurityUI();
+        await saveTreeSettingsToFirestore({ showLeaderboard: false });
+        showToast("🔒 Reyting faqat sizga ko'rinadi");
+      };
+
+      document.getElementById("toggleShowCurrentPinBtn").onclick = () => {
+        adminDraft.showPinPlain = !adminDraft.showPinPlain;
+        syncAdminSecurityUI();
+      };
+
+      document.getElementById("updateAdminPinBtn").onclick = async () => {
+        const newPin = (document.getElementById("adminNewPinInput").value || "").trim();
+        if (!/^\d{4}$/.test(newPin)) {
+          showToast("Yangi maxfiy kod aniq 4 ta raqam bo'lishi kerak!");
+          return;
+        }
+        try {
+          localStorage.setItem("qy_master_secret_pin", newPin);
+        } catch (e) {}
+        await saveTreeSettingsToFirestore({ pin: newPin });
+        if (isBrowserCreatorOfTree(appState.treeId)) {
+          markTreeAsOwned(appState.treeId, newPin);
+        }
+        document.getElementById("adminNewPinInput").value = "";
+        syncAdminSecurityUI();
+        playChime("win");
+        showToast("🔐 Boshqaruv panelining maxfiy kodi yangilandi!");
+      };
+
+      document.getElementById("adminAddQuestionBtn").onclick = () => {
+        adminDraft.questions.unshift({
+          cat: "Maxsus",
+          q: `${appState.ownerName}ning eng sevimli mashg'uloti nima?`,
+          options: ["Variant 1", "Variant 2", "Variant 3", "Variant 4"],
+          correct: 0
+        });
+        renderAdminQuestionsEditor();
+      };
+
+      document.getElementById("saveAdminQuestionsBtn").onclick = async () => {
+        const cleaned = adminDraft.questions
+          .filter((q) => (q.q || "").trim())
+          .map((q) => ({
+            cat: q.cat || "Maxsus",
+            q: q.q.trim(),
+            options: q.options.map((o) => (o || "Variant").trim()),
+            correct: q.correct || 0
+          }));
+        if (cleaned.length < 2) {
+          showToast("Kamida 2 ta savol bo'lishi kerak!");
+          return;
+        }
+        await saveTreeSettingsToFirestore({ questions: cleaned });
+        playChime("win");
+        showToast("💾 Savollar muvaffaqiyatli yangilandi!");
+      };
+
+      // Reyting
+      document.getElementById("leaderboardBtn").onclick = () => {
+        renderLeaderboard();
+        const modal = document.getElementById("leaderboardModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+      document.getElementById("closeLeaderboardBtn").onclick = () => {
+        document.getElementById("leaderboardModal").classList.add("hidden");
+        document.getElementById("leaderboardModal").classList.remove("flex");
+      };
+
+      // Viktorina
       document.getElementById("startQuizBtn").onclick = startQuiz;
       document.getElementById("guestNameInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") startQuiz();
@@ -2012,14 +2725,15 @@
         document.getElementById("quizModal").classList.remove("flex");
       };
 
+      // Studiya
       document.getElementById("toggleReviewBtn").onclick = () => {
         const box = document.getElementById("reviewAnswersBox");
         const hidden = box.classList.toggle("hidden");
         document.getElementById("reviewArrow").textContent = hidden ? "▾" : "▴";
       };
+      document.getElementById("hangOrnamentBtn").onclick = hangOrnament;
 
-      document.getElementById("hangOrnamentBtn").onclick = hangOrnamentNow;
-
+      // Do'st o'yinchog'i tafsiloti & javoblari
       document.getElementById("closeDetailBtn").onclick = () => {
         document.getElementById("ornamentDetailModal").classList.add("hidden");
         document.getElementById("ornamentDetailModal").classList.remove("flex");
@@ -2029,57 +2743,27 @@
         const hidden = box.classList.toggle("hidden");
         document.getElementById("friendAnswersArrow").textContent = hidden ? "▾" : "▴";
       };
+      document.getElementById("likeOrnamentBtn").onclick = async () => {
+        if (!activeDetailOrnament) return;
+        playChime("tap");
+        activeDetailOrnament.likes = (activeDetailOrnament.likes || 0) + 1;
+        document.getElementById("detailLikesCount").textContent = String(activeDetailOrnament.likes);
 
-      document.getElementById("leaderboardBtn").onclick = () => {
-        renderLeaderboard();
-        const m = document.getElementById("leaderboardModal");
-        m.classList.remove("hidden");
-        m.classList.add("flex");
-      };
-      document.getElementById("closeLeaderboardBtn").onclick = () => {
-        document.getElementById("leaderboardModal").classList.add("hidden");
-        document.getElementById("leaderboardModal").classList.remove("flex");
-      };
-
-      document.getElementById("soundToggleBtn").onclick = (e) => {
-        soundEnabled = !soundEnabled;
-        e.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
-        if (soundEnabled) playChime("tap");
+        if (appState.treeId !== "demo" && isFirebaseReady && db) {
+          try {
+            const docRef = doc(db, "trees", appState.treeId, "ornaments", activeDetailOrnament.id);
+            await updateDoc(docRef, { likes: increment(1) });
+          } catch (e) {}
+        }
+        showToast("❤️ Tabrik yuborildi!");
       };
 
-      document.getElementById("fireworksBtn").onclick = launchFireworks;
-      document.getElementById("themeBtn").onclick = () => {
-        document.getElementById("themePopover").classList.toggle("hidden");
-      };
-      document.getElementById("closeThemePopover").onclick = () => {
-        document.getElementById("themePopover").classList.add("hidden");
-      };
-
-      document.querySelectorAll(".theme-opt").forEach((btn) => {
-        btn.onclick = () => {
-          appState.bgTheme = btn.dataset.theme;
-          document.getElementById("appBody").className = `${appState.bgTheme} flex flex-col justify-between relative`;
-        };
-      });
-      document.querySelectorAll(".light-opt").forEach((btn) => {
-        btn.onclick = () => {
-          appState.lightMode = btn.dataset.light;
-          renderTreeLights();
-        };
-      });
-      document.querySelectorAll(".topper-opt").forEach((btn) => {
-        btn.onclick = () => {
-          appState.topper = btn.dataset.topper;
-          renderTreeTopper();
-        };
-      });
-
+      // Archa yaratish studiyasi
       document.getElementById("openCreatorBtn").onclick = openCreatorModal;
       document.getElementById("closeCreatorBtn").onclick = () => {
         document.getElementById("creatorModal").classList.add("hidden");
         document.getElementById("creatorModal").classList.remove("flex");
       };
-
       document.getElementById("toStep2Btn").onclick = () => {
         const nm = (document.getElementById("creatorNameInput").value || "").trim();
         if (!nm) {
@@ -2087,16 +2771,22 @@
           return;
         }
         creatorDraft.ownerName = nm;
+        creatorDraft.pin = getActiveSecretPin();
         renderCreatorQuestions();
         showCreatorStep(2);
       };
-
       document.getElementById("backToStep1Btn").onclick = () => showCreatorStep(1);
 
       document.querySelectorAll(".qcount-btn").forEach((btn) => {
         btn.onclick = () => {
           const cnt = Number(btn.dataset.qcount);
           creatorDraft.questionCount = cnt;
+          document.querySelectorAll(".qcount-btn").forEach((b) => {
+            const act = Number(b.dataset.qcount) === cnt;
+            b.className = act
+              ? "qcount-btn min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400 text-amber-200"
+              : "qcount-btn min-h-[36px] text-xs font-bold px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-slate-200";
+          });
           creatorDraft.questions = JSON.parse(JSON.stringify(QUESTION_BANK.slice(0, cnt))).map((q) => ({ ...q, enabled: true }));
           renderCreatorQuestions();
         };
@@ -2106,121 +2796,33 @@
         const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5).slice(0, creatorDraft.questionCount);
         creatorDraft.questions = JSON.parse(JSON.stringify(shuffled)).map((q) => ({ ...q, enabled: true }));
         renderCreatorQuestions();
-        showToast("🎲 Yangi savollar tanlandi!");
+        showToast("🎲 Tasodifiy savollar tanlandi!");
       };
 
       document.getElementById("addCustomQuestionBtn").onclick = () => {
         creatorDraft.questions.unshift({
           cat: "Maxsus",
           q: `${creatorDraft.ownerName}ning eng sevimli mashg'uloti nima?`,
-          options: ["1-variant", "2-variant", "3-variant", "4-variant"],
+          options: ["Variant 1", "Variant 2", "Variant 3", "Variant 4"],
           correct: 0,
           enabled: true
         });
         renderCreatorQuestions();
       };
 
-      document.getElementById("saveTreeBtn").onclick = finalizeAndCreateTree;
-
+      document.getElementById("saveTreeBtn").onclick = saveNewTree;
       document.getElementById("copyLinkBtn").onclick = () => {
-        const inp = document.getElementById("shareLinkInput");
-        inp.select();
-        inp.setSelectionRange(0, 9999);
-        try {
-          document.execCommand("copy");
-          showToast("📋 Silka nusxalandi! Endi do'stlaringizga yuboring");
-        } catch (e) {
-          showToast("Silkani qo'lda nusxalab oling");
-        }
-      };
-
-      document.getElementById("testAsFriendBtn").onclick = () => {
-        document.getElementById("creatorModal").classList.add("hidden");
-        document.getElementById("creatorModal").classList.remove("flex");
-        document.getElementById("guestNameInput").focus();
-        showToast("Ismingizni yozib do'stingiz o'rnida sinab ko'ring 👀");
-      };
-
-      document.getElementById("goToMyTreeBtn").onclick = () => {
-        document.getElementById("creatorModal").classList.add("hidden");
-        document.getElementById("creatorModal").classList.remove("flex");
-        showToast("🎄 Siz o'zingizning archangizdasiz!");
-      };
-
-      document.getElementById("manageTreeBtn").onclick = openManageModal;
-      document.getElementById("closeManageBtn").onclick = () => {
-        document.getElementById("manageModal").classList.add("hidden");
-        document.getElementById("manageModal").classList.remove("flex");
-      };
-
-      document.getElementById("unlockManageBtn").onclick = async () => {
-        const entered = (document.getElementById("managePinInput").value || "").trim();
-        let expected = getSavedPinForTree(appState.treeId);
-
-        if (!expected && isFirebaseReady && db && appState.treeId !== "demo") {
-          try {
-            const snap = await getDoc(doc(db, "trees", appState.treeId));
-            if (snap.exists() && snap.data().pin) {
-              expected = String(snap.data().pin);
-              appState.pin = expected;
-            }
-          } catch (e) {}
-        }
-
-        if (entered && expected && entered === expected) {
-          markTreeAsOwned(appState.treeId, entered);
-          showManageDashboard();
-          showToast("🔓 Boshqaruv paneli ochildi!");
-        } else {
-          showToast("❌ PIN-kod noto'g'ri! Qaytadan tekshiring.");
-        }
-      };
-
-      document.getElementById("manageCopyLinkBtn").onclick = () => {
-        const inp = document.getElementById("manageShareLinkInput");
-        inp.select();
-        inp.setSelectionRange(0, 9999);
-        try {
-          document.execCommand("copy");
-          showToast("📋 Silka nusxalandi!");
-        } catch (e) {}
-      };
-
-      document.getElementById("askClearTreeBtn").onclick = () => {
-        document.getElementById("clearConfirmBox").classList.remove("hidden");
-      };
-      document.getElementById("cancelClearBtn").onclick = () => {
-        document.getElementById("clearConfirmBox").classList.add("hidden");
-      };
-      document.getElementById("confirmClearBtn").onclick = async () => {
-        document.getElementById("clearConfirmBox").classList.add("hidden");
-        await clearEntireTreeOrnaments();
-        showToast("🧹 Archa tozalandi! Endi yangi do'stlarni qabul qilishga tayyor.");
+        copyTextSafe(document.getElementById("shareLinkInput").value);
       };
     }
 
-    /* ==================== 17. ISHGA TUSHIRISH ==================== */
-    function bootApp() {
-      try {
-        resizeFxCanvas();
-        initWeatherParticles();
-        animateFx();
-        window.addEventListener("resize", resizeFxCanvas);
-
-        bindAllEvents();
-        setupTreeGestures();
-        renderAllUI();
-        loadTreeData(treeIdFromUrl || "demo");
-      } catch (err) {
-        console.error("Ishga tushirishda xato:", err);
-      }
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootApp);
-    } else {
-      bootApp();
-    }
+    /* ==================== 17. ILOVANI ISHGA TUSHIRISH ==================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      initCanvasFX();
+      initZoomAndPan();
+      bindAllEvents();
+      subscribeToTree(treeIdFromUrl || "demo");
+    });
   </script>
 </body>
 </html>
