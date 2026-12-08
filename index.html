@@ -101,7 +101,7 @@
 
     @keyframes topperFloat {
       0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.9)); }
-      50% { transform: scale(1.08) rotate(4deg); filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); }
+      50% { transform: scale(1.08) rotate(3deg); filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); }
     }
     .topper-anim {
       transform-box: fill-box;
@@ -232,7 +232,7 @@
     <div class="absolute w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
     <div id="treeTransformBox" class="origin-center transition-transform duration-150 ease-out flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
-      <svg id="treeSvg" viewBox="0 0 420 530" class="h-[44dvh] sm:h-[58dvh] min-h-[260px] max-h-[540px] w-auto max-w-[92vw] drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]">
+      <svg id="treeSvg" viewBox="0 0 400 540" class="h-[44dvh] sm:h-[58dvh] min-h-[260px] max-h-[540px] w-auto max-w-[92vw] drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]">
         <defs>
           <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#10b981" />
@@ -257,31 +257,33 @@
         </defs>
 
         <!-- Qorli taglik -->
-        <ellipse cx="210" cy="498" rx="115" ry="16" fill="rgba(226, 232, 240, 0.16)" />
-        <ellipse cx="210" cy="496" rx="82" ry="10" fill="rgba(255, 255, 255, 0.25)" />
+        <ellipse cx="200" cy="504" rx="115" ry="16" fill="rgba(226, 232, 240, 0.16)" />
+        <ellipse cx="200" cy="502" rx="82" ry="10" fill="rgba(255, 255, 255, 0.25)" />
 
         <!-- Tana va Tuvak -->
-        <rect x="192" y="415" width="36" height="44" rx="4" fill="url(#trunkGrad)" />
-        <path d="M168 450 L252 450 L242 496 L178 496 Z" fill="url(#potGrad)" />
-        <rect x="163" y="444" width="94" height="10" rx="5" fill="#fbbf24" />
+        <rect x="182" y="420" width="36" height="44" rx="4" fill="url(#trunkGrad)" />
+        <path d="M158 456 L242 456 L232 502 L168 502 Z" fill="url(#potGrad)" />
+        <rect x="153" y="450" width="94" height="10" rx="5" fill="#fbbf24" />
 
-        <!-- 4 qavatli Archa Shoxlari -->
-        <path d="M210 315 L82 432 Q210 452 338 432 Z" fill="url(#treeGrad2)" />
-        <path d="M210 230 L102 342 Q210 360 318 342 Z" fill="url(#treeGrad1)" />
-        <path d="M210 150 L124 252 Q210 268 296 252 Z" fill="url(#treeGrad2)" />
-        <path d="M210 76 L148 166 Q210 180 272 166 Z" fill="url(#treeGrad1)" />
+        <!-- 4 qavatli Archa Shoxlari (cho'qqisi aynan x=200, y=62 nuqtada) -->
+        <path d="M200 315 L72 436 Q200 456 328 436 Z" fill="url(#treeGrad2)" />
+        <path d="M200 226 L92 344 Q200 362 308 344 Z" fill="url(#treeGrad1)" />
+        <path d="M200 142 L114 250 Q200 266 286 250 Z" fill="url(#treeGrad2)" />
+        <path d="M200 62 L138 162 Q200 176 262 162 Z" fill="url(#treeGrad1)" />
 
         <!-- Zarhal girlyanda lentalari -->
-        <path d="M158 156 Q210 182 262 156" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
-        <path d="M134 240 Q210 274 286 240" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
-        <path d="M112 328 Q210 366 308 328" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
-        <path d="M94 416 Q210 456 326 416" fill="none" stroke="rgba(244, 114, 182, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M148 152 Q200 178 252 152" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M124 238 Q200 272 276 238" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M102 330 Q200 368 298 330" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M84 420 Q200 460 316 420" fill="none" stroke="rgba(244, 114, 182, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
 
         <!-- Jonli chiroqlar qatlami -->
         <g id="treeLightsLayer"></g>
 
-        <!-- Archa uchi bezagi -->
-        <g id="treeTopperLayer" transform="translate(210, 62)" class="topper-anim"></g>
+        <!-- Archa uchi bezagi (markazi aynan x=200, y=48 nuqtada) -->
+        <g id="treeTopperGroup" transform="translate(200, 48)">
+          <g id="treeTopperLayer" class="topper-anim"></g>
+        </g>
 
         <!-- Do'stlar osgan o'yinchoqlar qatlami -->
         <g id="ornamentsLayer"></g>
@@ -753,13 +755,13 @@
 
     /* ==================== 4. 200+ CHEKSIZ O'YINCHOQ SLOTLARI & DIZAYNLARI ==================== */
     const TREE_SLOTS = [
-      { x: 210, y: 128 },
-      { x: 176, y: 168 }, { x: 244, y: 168 },
-      { x: 154, y: 212 }, { x: 210, y: 208 }, { x: 266, y: 212 },
-      { x: 136, y: 260 }, { x: 185, y: 256 }, { x: 235, y: 256 }, { x: 284, y: 260 },
-      { x: 118, y: 310 }, { x: 164, y: 306 }, { x: 210, y: 310 }, { x: 256, y: 306 }, { x: 302, y: 310 },
-      { x: 102, y: 364 }, { x: 146, y: 360 }, { x: 190, y: 366 }, { x: 230, y: 366 }, { x: 274, y: 360 }, { x: 318, y: 364 },
-      { x: 126, y: 414 }, { x: 210, y: 418 }, { x: 294, y: 414 }
+      { x: 200, y: 124 },
+      { x: 166, y: 164 }, { x: 234, y: 164 },
+      { x: 144, y: 210 }, { x: 200, y: 206 }, { x: 256, y: 210 },
+      { x: 126, y: 258 }, { x: 175, y: 254 }, { x: 225, y: 254 }, { x: 274, y: 258 },
+      { x: 108, y: 310 }, { x: 154, y: 306 }, { x: 200, y: 310 }, { x: 246, y: 306 }, { x: 292, y: 310 },
+      { x: 92, y: 366 }, { x: 136, y: 362 }, { x: 180, y: 368 }, { x: 220, y: 368 }, { x: 264, y: 362 }, { x: 308, y: 366 },
+      { x: 116, y: 418 }, { x: 200, y: 422 }, { x: 284, y: 418 }
     ];
 
     /* 25 dan 200+ gacha o'yinchoqlar uchun konus bo'ylab oltin-burchakli koordinatalar */
@@ -768,10 +770,10 @@
       const extraIdx = idx - TREE_SLOTS.length;
       const goldenAngle = 2.399963229728653;
       const t = (extraIdx * 0.61803398875) % 1;
-      const y = 118 + t * 308;
-      const maxHalfWidth = 22 + ((y - 95) / 335) * 105;
+      const y = 112 + t * 314;
+      const maxHalfWidth = 22 + ((y - 88) / 342) * 105;
       const radial = Math.sin(extraIdx * goldenAngle) * 0.88;
-      const x = 210 + radial * maxHalfWidth;
+      const x = 200 + radial * maxHalfWidth;
       return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
     }
 
@@ -1206,11 +1208,11 @@
       if (!layer) return;
 
       const coords = [
-        [185, 130], [235, 135], [160, 185], [210, 175], [260, 188],
-        [142, 232], [192, 226], [242, 230], [278, 238],
-        [120, 286], [170, 280], [220, 284], [270, 282], [302, 294],
-        [105, 342], [155, 336], [205, 344], [255, 338], [308, 345],
-        [95, 398], [148, 392], [202, 400], [256, 394], [316, 402]
+        [175, 126], [225, 130], [150, 182], [200, 172], [250, 185],
+        [132, 230], [182, 224], [232, 228], [268, 236],
+        [110, 286], [160, 280], [210, 284], [260, 282], [292, 294],
+        [95, 344], [145, 338], [195, 346], [245, 340], [298, 347],
+        [85, 402], [138, 396], [192, 404], [246, 398], [306, 406]
       ];
 
       const palettes = {
