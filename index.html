@@ -1,26 +1,20 @@
-<!DOCTYPE html>
-<html lang="uz">
+<!-- ... existing code ... -->
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>QorYulduz ✨ — Sehrli Yangi Yil & Do'stlik Archasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Firebase v10 Compat SDK (App + Firestore) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<!-- ... existing code ... -->
   <style>
     :root {
-      --glass-bg: rgba(12, 20, 38, 0.52);
-      --glass-bg-strong: rgba(10, 16, 32, 0.78);
+      --glass-bg: rgba(12, 20, 38, 0.56);
+      --glass-bg-strong: rgba(10, 16, 32, 0.84);
       --glass-border: rgba(255, 255, 255, 0.16);
       --gold: #fbbf24;
       --cyan: #38bdf8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -29,12 +23,29 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      max-width: 100vw;
+      overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
       color: #f8fafc;
       background-color: #050b18;
       user-select: none;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    @media (min-width: 641px) {
+      html, body {
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    /* Prevent iOS Safari auto-zoom on input focus */
+    input, textarea, select {
+      font-size: 16px !important;
+      max-width: 100%;
     }
 
     .font-display {
@@ -42,566 +53,261 @@
     }
 
     /* ==================== 4 SWITCHABLE ANIMATED SCENES ==================== */
-    #sceneBackdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      transition: background 1.2s ease;
-    }
-    body[data-scene="aurora"] #sceneBackdrop {
-      background: radial-gradient(ellipse at 50% 0%, #0d3b4c 0%, #091d36 45%, #040915 100%);
-    }
-    body[data-scene="gold"] #sceneBackdrop {
-      background: radial-gradient(ellipse at 50% 15%, #4a1525 0%, #240914 48%, #0d0408 100%);
-    }
-    body[data-scene="cosmos"] #sceneBackdrop {
-      background: radial-gradient(ellipse at 70% 10%, #2e1065 0%, #17103a 45%, #060618 100%);
-    }
-    body[data-scene="forest"] #sceneBackdrop {
-      background: linear-gradient(180deg, #1b1442 0%, #3b1d5a 42%, #7c3a4c 74%, #c26a4a 92%, #111827 100%);
-    }
-
-    /* Aurora Borealis Animated Curtains */
-    #auroraLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 1s ease;
-      overflow: hidden;
-    }
-    body[data-scene="aurora"] #auroraLayer {
-      opacity: 1;
-    }
-    .aurora-ribbon {
-      position: absolute;
-      top: -20%;
-      left: -25%;
-      width: 150%;
-      height: 70%;
-      background: linear-gradient(
-        115deg,
-        transparent 15%,
-        rgba(16, 185, 129, 0.28) 32%,
-        rgba(56, 189, 248, 0.32) 48%,
-        rgba(168, 85, 247, 0.24) 65%,
-        transparent 85%
-      );
-      filter: blur(42px);
-      transform-origin: center;
-      animation: auroraFlow 14s ease-in-out infinite alternate;
-    }
-    .aurora-ribbon-2 {
-      top: -10%;
-      left: -15%;
-      height: 55%;
-      background: linear-gradient(
-        95deg,
-        transparent 20%,
-        rgba(52, 211, 153, 0.25) 40%,
-        rgba(34, 211, 238, 0.28) 58%,
-        rgba(192, 132, 252, 0.2) 75%,
-        transparent 90%
-      );
-      animation: auroraFlow2 19s ease-in-out infinite alternate;
-    }
-    @keyframes auroraFlow {
-      0% { transform: translateX(-6%) translateY(0%) rotate(-4deg) scaleY(1); }
-      50% { transform: translateX(4%) translateY(4%) rotate(2deg) scaleY(1.15); }
-      100% { transform: translateX(-3%) translateY(-2%) rotate(-2deg) scaleY(0.95); }
-    }
-    @keyframes auroraFlow2 {
-      0% { transform: translateX(5%) translateY(2%) rotate(3deg) scaleY(1.05); }
-      50% { transform: translateX(-5%) translateY(-3%) rotate(-3deg) scaleY(1.2); }
-      100% { transform: translateX(3%) translateY(4%) rotate(1deg) scaleY(0.9); }
-    }
-
-    /* Luxury Gold Shimmer Glow */
-    #goldAuraLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 1s ease;
-      background: radial-gradient(circle at 50% 42%, rgba(251, 191, 36, 0.16) 0%, transparent 60%);
-    }
-    body[data-scene="gold"] #goldAuraLayer {
-      opacity: 1;
-    }
-
-    /* Frost Nebula Moon */
-    #cosmosMoon {
-      position: fixed;
-      top: 12%;
-      right: 10%;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(0.8);
-      transition: opacity 1s ease, transform 1s ease;
-    }
-    body[data-scene="cosmos"] #cosmosMoon {
-      opacity: 0.95;
-      transform: scale(1);
-    }
-
-    /* Distant Horizon Silhouettes */
-    #horizonSvg {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 28vh;
-      min-height: 140px;
-      max-height: 260px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* ==================== GLASSMORPHISM SYSTEM ==================== */
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .glass-strong {
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-    .glass-pill {
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: all 0.2s ease;
-    }
-    .glass-pill:hover {
-      background: rgba(30, 41, 59, 0.68);
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Premium Gold CTA Button */
-    .btn-luxury {
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #d97706 100%);
-      color: #0f172a;
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-luxury:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.75);
-    }
-    .btn-luxury:active {
-      transform: scale(0.97);
-    }
-
+<!-- ... existing code ... -->
     /* ==================== TREE & ORNAMENT ANIMATIONS ==================== */
     #treeViewport {
       touch-action: none;
       cursor: grab;
+      width: 100%;
+      max-width: 100vw;
+      overflow: hidden;
     }
     #treeViewport:active {
       cursor: grabbing;
     }
 
+    @media (max-width: 640px) {
+      #mobilePageShell {
+        position: relative;
+        z-index: 10;
+        min-height: 100dvh;
+        width: 100%;
+        max-width: 100vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      }
+
+      #treeViewport {
+        position: relative !important;
+        inset: auto !important;
+        height: 44dvh;
+        min-height: 270px;
+        max-height: 420px;
+        padding: 4px 0 !important;
+        flex-shrink: 0;
+      }
+
+      #treeSvg {
+        height: 100% !important;
+        min-height: 245px !important;
+        max-height: 400px !important;
+        width: auto;
+        max-width: 92vw;
+      }
+
+      #bottomDock {
+        position: relative !important;
+        inset: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100%;
+        padding: 0 10px;
+        margin-top: auto;
+      }
+
+      #bottomDockCard {
+        width: 100% !important;
+        max-width: 560px !important;
+        padding: 16px 14px !important;
+      }
+    }
+
+    @media (min-width: 641px) {
+      #mobilePageShell {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+      #treeViewport {
+        pointer-events: auto;
+      }
+      #bottomDock {
+        pointer-events: none;
+      }
+    }
+
+    /* Mobile Modal & Touch Target Standards */
+    .mobile-modal-card {
+      width: calc(100vw - 20px);
+      max-width: 540px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    @media (max-width: 640px) {
+      .mobile-modal-card {
+        padding: 16px !important;
+      }
+    }
+
+    .touch-btn {
+      min-height: 44px;
+    }
+
     @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.78); }
-    }
-    .bulb-1 { animation: twinkle 2.1s infinite ease-in-out; transform-origin: center; }
-    .bulb-2 { animation: twinkle 2.6s infinite ease-in-out 0.5s; transform-origin: center; }
-    .bulb-3 { animation: twinkle 1.9s infinite ease-in-out 1.1s; transform-origin: center; }
-
-    @keyframes topperPulse {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.85)); transform: scale(1); }
-      50% { filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); transform: scale(1.06); }
-    }
-    .topper-glow {
-      animation: topperPulse 3s infinite ease-in-out;
-      transform-origin: 220px 64px;
-    }
-
-    @keyframes pendulum {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3deg); }
-    }
-    .ornament-sway {
-      transform-origin: 0px -14px;
-      animation: pendulum 4.2s ease-in-out infinite;
-    }
-
-    @keyframes ornamentPop {
-      0% { transform: scale(0) translateY(-20px); opacity: 0; }
-      70% { transform: scale(1.28) translateY(3px); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .ornament-pop {
-      animation: ornamentPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    .ornament-node {
-      cursor: pointer;
-      transition: filter 0.2s ease;
-    }
-    .ornament-node:hover {
-      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95));
-    }
-
-    /* Custom Scrollbar */
-    .custom-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-    }
-
-    /* Modal spring entrance */
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-modal {
-      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-  </style>
-</head>
-<body data-scene="aurora">
-
-  <!-- ==================== 1. ANIMATED BACKGROUND LAYERS ==================== -->
-  <div id="sceneBackdrop"></div>
-
-  <!-- Aurora Borealis Curtains -->
-  <div id="auroraLayer">
-    <div class="aurora-ribbon"></div>
-    <div class="aurora-ribbon aurora-ribbon-2"></div>
-  </div>
-
-  <!-- Royal Gold Aura -->
-  <div id="goldAuraLayer"></div>
-
-  <!-- Cosmic Crescent Moon -->
-  <div id="cosmosMoon">
-    <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
-      <defs>
-        <filter id="moonBlur" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="5" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <path d="M52 57C37 57 25 45 25 30C25 22 28.5 14.8 34.2 10.2C21 12.2 11 23.4 11 37C11 52 23.2 64.2 38.2 64.2C48 64.2 56.5 59 61.2 51.2C58.2 54.8 55.2 57 52 57Z" fill="#e0f2fe" filter="url(#moonBlur)" />
-    </svg>
-  </div>
-
-  <!-- Distant Snowy Mountains & Cozy Cabin Silhouette -->
-  <svg id="horizonSvg" viewBox="0 0 1440 260" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0f172a" stop-opacity="0.65" />
-        <stop offset="100%" stop-color="#020617" stop-opacity="0.95" />
-      </linearGradient>
-      <linearGradient id="mtnFront" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1e293b" stop-opacity="0.75" />
-        <stop offset="100%" stop-color="#030712" stop-opacity="0.98" />
-      </linearGradient>
-    </defs>
-    <!-- Far mountains -->
-    <path d="M0 260 L0 165 L160 90 L310 155 L490 68 L690 152 L880 82 L1090 148 L1280 75 L1440 145 L1440 260 Z" fill="url(#mtnBack)" />
-    <!-- Snow caps -->
-    <path d="M160 90 L130 112 L152 108 L166 118 L188 106 Z" fill="#e2e8f0" opacity="0.22" />
-    <path d="M490 68 L452 96 L480 92 L498 104 L526 90 Z" fill="#e2e8f0" opacity="0.25" />
-    <path d="M880 82 L848 106 L874 102 L892 112 L916 98 Z" fill="#e2e8f0" opacity="0.22" />
-    <path d="M1280 75 L1246 102 L1272 98 L1292 108 L1315 94 Z" fill="#e2e8f0" opacity="0.24" />
-    <!-- Foreground snow hills -->
-    <path d="M0 260 L0 198 Q260 155 560 202 T1120 190 Q1300 175 1440 200 L1440 260 Z" fill="url(#mtnFront)" />
-    <!-- Cozy glowing cabin on the left hill -->
-    <g transform="translate(155, 152)" opacity="0.9">
-      <polygon points="0,20 22,4 44,20" fill="#0f172a" />
-      <rect x="6" y="20" width="32" height="20" fill="#0f172a" />
-      <rect x="12" y="25" width="7" height="7" rx="1" fill="#fbbf24" />
-      <rect x="25" y="25" width="7" height="7" rx="1" fill="#fde047" />
-      <rect x="30" y="6" width="5" height="10" fill="#0f172a" />
-    </g>
-    <!-- Pine silhouettes on right -->
-    <g fill="#060c18" opacity="0.85">
-      <polygon points="1220,210 1236,158 1252,210" />
-      <polygon points="1250,212 1264,170 1278,212" />
-      <polygon points="1280,214 1298,152 1316,214" />
-      <polygon points="90,210 104,165 118,210" />
-    </g>
-  </svg>
-
+<!-- ... existing code ... -->
   <!-- Multi-layer Snow, Stars & Fireworks Canvas -->
   <canvas id="fxCanvas" class="fixed inset-0 w-full h-full z-[3] pointer-events-none"></canvas>
 
   <!-- ==================== 2. TOP FLOATING HUD ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-30 px-3 sm:px-5 pt-3 flex items-center justify-between gap-2 pointer-events-none">
+  <header class="fixed top-0 left-0 right-0 z-30 px-2.5 sm:px-5 pt-2 sm:pt-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none max-w-[100vw]" style="padding-top: calc(env(safe-area-inset-top, 0px) + 8px);">
     <!-- Brand & Owner Pill -->
-    <div class="pointer-events-auto flex items-center gap-2">
-      <div class="glass-pill rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
-        <span class="text-lg sm:text-xl">✨</span>
-        <div class="leading-tight">
-          <div class="font-display font-extrabold text-sm sm:text-base tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent">
+    <div class="pointer-events-auto flex items-center gap-1.5 min-w-0 max-w-full">
+      <div class="glass-pill rounded-2xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <span class="text-base sm:text-xl flex-shrink-0">✨</span>
+        <div class="leading-tight min-w-0">
+          <div class="font-display font-extrabold text-xs sm:text-base tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent truncate">
             QorYulduz
           </div>
-          <div id="hudOwnerSubtitle" class="text-[10px] sm:text-[11px] text-slate-300 font-medium">
+          <div id="hudOwnerSubtitle" class="text-[10px] sm:text-[11px] text-slate-300 font-medium truncate max-w-[115px] sm:max-w-[180px]">
             Sardor archasi
           </div>
         </div>
       </div>
       <!-- Live Database Status Pill -->
-      <div id="dbStatusPill" class="hidden sm:flex glass-pill rounded-full px-2.5 py-1 text-[10px] font-bold text-slate-300 items-center gap-1.5">
+      <div id="dbStatusPill" class="flex glass-pill rounded-full px-2 sm:px-2.5 py-1 text-[9px] sm:text-[10px] font-bold text-slate-300 items-center gap-1 flex-shrink-0">
         <span id="dbStatusDot">⚪</span>
-        <span id="dbStatusText">Demo rejim</span>
+        <span id="dbStatusText" class="hidden xs:inline sm:inline">Demo</span>
       </div>
     </div>
 
     <!-- Right Quick Actions -->
-    <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+    <div class="pointer-events-auto flex items-center gap-1 sm:gap-2 flex-wrap justify-end">
       <!-- Switch back to My Tree (shown if user created a tree) -->
-      <button id="myTreeBtn" type="button" title="O'zimning archamga o'tish" class="hidden glass-pill rounded-xl px-2.5 sm:px-3 py-2 text-xs font-bold text-emerald-300 border-emerald-400/30 items-center gap-1.5 active:scale-95">
+      <button id="myTreeBtn" type="button" title="O'zimning archamga o'tish" class="hidden glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-emerald-300 border-emerald-400/30 items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
         <span>🏡</span>
         <span class="hidden md:inline">Mening archam</span>
       </button>
 
       <!-- Fireworks Trigger -->
-      <button id="fireworksBtn" type="button" title="Mushakbozlik!" class="glass-pill rounded-xl px-2.5 sm:px-3 py-2 text-xs font-semibold text-amber-200 flex items-center gap-1.5 active:scale-95">
+      <button id="fireworksBtn" type="button" title="Mushakbozlik!" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-amber-200 flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
         <span>🎆</span>
         <span class="hidden md:inline">Mushakbozlik</span>
       </button>
 
       <!-- Scene & Lights Customizer -->
-      <button id="styleMenuBtn" type="button" title="Fon va chiroqlar" class="glass-pill rounded-xl px-2.5 sm:px-3 py-2 text-xs font-semibold text-cyan-200 flex items-center gap-1.5 active:scale-95">
+      <button id="styleMenuBtn" type="button" title="Fon va chiroqlar" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-cyan-200 flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
         <span>🌌</span>
         <span class="hidden md:inline">Muhit</span>
       </button>
 
       <!-- Leaderboard Drawer -->
-      <button id="leaderboardBtn" type="button" title="Reyting va tilaklar" class="glass-pill rounded-xl px-2.5 sm:px-3 py-2 text-xs font-semibold text-white flex items-center gap-1.5 active:scale-95">
+      <button id="leaderboardBtn" type="button" title="Reyting va tilaklar" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-white flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
         <span>🏆</span>
         <span class="hidden sm:inline">Reyting</span>
         <span id="hudCountBadge" class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-1.5 py-0.5 rounded-full">5</span>
       </button>
 
       <!-- Create Own Tree -->
-      <button id="openCreatorBtn" type="button" class="btn-luxury rounded-xl px-3 sm:px-3.5 py-2 text-xs font-extrabold flex items-center gap-1.5">
+      <button id="openCreatorBtn" type="button" class="btn-luxury rounded-xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 min-h-[36px] sm:min-h-[40px] whitespace-nowrap">
         <span>🎄</span>
         <span class="hidden sm:inline">O'z archangni yarat</span>
         <span class="sm:hidden">Yaratish</span>
       </button>
 
       <!-- Sound Toggle -->
-      <button id="soundBtn" type="button" aria-label="Ovoz" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white active:scale-95">
+      <button id="soundBtn" type="button" aria-label="Ovoz" class="glass-pill w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white active:scale-95 flex-shrink-0">
         <span id="soundIcon">🔇</span>
       </button>
     </div>
   </header>
 
   <!-- Floating Scene & Lights Popover -->
-  <div id="stylePopover" class="fixed top-16 right-3 sm:right-5 z-40 hidden w-72 glass-strong rounded-2xl p-4 animate-modal">
+  <div id="stylePopover" class="fixed top-14 sm:top-16 right-2.5 left-2.5 sm:left-auto sm:right-5 z-40 hidden sm:w-72 max-w-[calc(100vw-20px)] glass-strong rounded-2xl p-3.5 sm:p-4 animate-modal">
     <div class="flex items-center justify-between mb-3">
       <h3 class="font-display font-bold text-sm text-white">🌌 Muhit va Chiroqlar</h3>
-      <button id="closeStylePopover" type="button" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5">✕</button>
+      <button id="closeStylePopover" type="button" class="text-slate-400 hover:text-white text-sm w-8 h-8 flex items-center justify-center rounded-lg bg-white/5">✕</button>
     </div>
-
-    <div class="mb-3.5">
-      <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Orqa fon sahnasi</div>
-      <div id="sceneButtons" class="grid grid-cols-2 gap-1.5">
-        <button data-scene-pick="aurora" class="scene-pick-btn text-left text-xs px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">🌌 Shimol yog'dusi</button>
-        <button data-scene-pick="gold" class="scene-pick-btn text-left text-xs px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">👑 Oltin saroy</button>
-        <button data-scene-pick="cosmos" class="scene-pick-btn text-left text-xs px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">❄️ Muzli koinot</button>
-        <button data-scene-pick="forest" class="scene-pick-btn text-left text-xs px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">🌲 Qishki o'rmon</button>
-      </div>
-    </div>
-
-    <div class="mb-3.5">
-      <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Archa chiroqlari</div>
-      <div id="lightButtons" class="grid grid-cols-2 gap-1.5">
-        <button data-light-pick="gold" class="light-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">✨ Oltin nur</button>
-        <button data-light-pick="rainbow" class="light-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">🌈 Kamalak</button>
-        <button data-light-pick="aurora" class="light-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">💎 Shimol nuri</button>
-        <button data-light-pick="off" class="light-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">🌑 O'chirilgan</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Archa uchi bezagi</div>
-      <div id="topperButtons" class="grid grid-cols-2 gap-1.5">
-        <button data-topper-pick="star" class="topper-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">⭐ Oltin yulduz</button>
-        <button data-topper-pick="crystal" class="topper-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">❄️ Kristall qor</button>
-        <button data-topper-pick="moon" class="topper-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">🌙 Oy-yulduz</button>
-        <button data-topper-pick="diamond" class="topper-pick-btn text-left text-xs px-2.5 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 transition">💎 Olmos toj</button>
-      </div>
-    </div>
+<!-- ... existing code ... -->
   </div>
 
-  <!-- ==================== 3. INTERACTIVE CHRISTMAS TREE CENTERPIECE ==================== -->
-  <main id="treeViewport" class="fixed inset-0 z-10 flex items-center justify-center pb-28 sm:pb-24 pt-14 overflow-hidden">
-    <div id="treeTransformLayer" class="origin-center transition-transform duration-150 ease-out relative flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
+  <!-- ==================== 3 & 4. RESPONSIVE TREE STAGE + BOTTOM DOCK SHELL ==================== -->
+  <div id="mobilePageShell">
+    <!-- Interactive Christmas Tree Centerpiece -->
+    <main id="treeViewport" class="fixed inset-0 z-10 flex items-center justify-center pb-28 sm:pb-24 pt-14 overflow-hidden relative">
+      <div id="treeTransformLayer" class="origin-center transition-transform duration-150 ease-out relative flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
 
-      <!-- Warm Radial Aura Behind Tree -->
-      <div class="absolute w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+        <!-- Warm Radial Aura Behind Tree -->
+        <div class="absolute w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
 
-      <!-- Ultra-Detailed Illustrated SVG Christmas Tree -->
-      <svg id="treeSvg" viewBox="0 0 440 560" class="h-[62vh] min-h-[360px] max-h-[590px] w-auto drop-shadow-[0_22px_35px_rgba(0,0,0,0.65)]">
-        <defs>
-          <linearGradient id="pineDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#15803d" />
-            <stop offset="50%" stop-color="#0f5132" />
-            <stop offset="100%" stop-color="#062c1b" />
-          </linearGradient>
-          <linearGradient id="pineMid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#22c55e" />
-            <stop offset="45%" stop-color="#166534" />
-            <stop offset="100%" stop-color="#0a361d" />
-          </linearGradient>
-          <linearGradient id="snowTip" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.35" />
-          </linearGradient>
-          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#451a03" />
-            <stop offset="45%" stop-color="#78350f" />
-            <stop offset="100%" stop-color="#3b1502" />
-          </linearGradient>
-          <linearGradient id="potLuxury" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#7f1d1d" />
-            <stop offset="45%" stop-color="#b91c1c" />
-            <stop offset="100%" stop-color="#450a0a" />
-          </linearGradient>
-          <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#b45309" />
-            <stop offset="50%" stop-color="#fde047" />
-            <stop offset="100%" stop-color="#b45309" />
-          </linearGradient>
-        </defs>
+        <!-- Ultra-Detailed Illustrated SVG Christmas Tree -->
+        <svg id="treeSvg" viewBox="0 0 440 560" class="h-[62dvh] min-h-[260px] max-h-[590px] w-auto drop-shadow-[0_22px_35px_rgba(0,0,0,0.65)]">
+<!-- ... existing code ... -->
+          <!-- Dynamic Friend Ornaments Layer -->
+          <g id="ornamentsLayer"></g>
+        </svg>
+      </div>
 
-        <!-- Glowing Snow Base -->
-        <ellipse cx="220" cy="528" rx="115" ry="18" fill="#cbd5e1" opacity="0.25" />
-        <ellipse cx="220" cy="526" rx="86" ry="12" fill="#f8fafc" opacity="0.45" />
+      <!-- Compact Zoom & Reset Controls (Safely inside Tree Stage) -->
+      <div class="absolute right-2.5 bottom-2.5 sm:fixed sm:right-5 sm:bottom-28 z-20 flex flex-col gap-1.5">
+        <button id="zoomInBtn" type="button" title="Kattalashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">+</button>
+        <button id="zoomOutBtn" type="button" title="Kichiklashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">−</button>
+        <button id="resetViewBtn" type="button" title="Asl holatga qaytarish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-cyan-200 text-xs font-bold active:scale-95">↺</button>
+      </div>
 
-        <!-- Luxury Velvet & Gold Base Pot -->
-        <g id="treeBase">
-          <rect x="206" y="458" width="28" height="24" fill="url(#trunkGrad)" />
-          <path d="M180 474 L260 474 L250 524 Q220 532 190 524 Z" fill="url(#potLuxury)" stroke="#450a0a" stroke-width="1.5" />
-          <path d="M184 494 Q220 504 256 494" fill="none" stroke="url(#goldTrim)" stroke-width="3.5" />
-          <rect x="174" y="466" width="92" height="11" rx="5.5" fill="url(#goldTrim)" stroke="#92400e" stroke-width="1" />
-        </g>
+      <!-- Subtle Mobile Pinch/Tap Hint Pill -->
+      <div class="absolute left-2.5 bottom-2.5 sm:hidden pointer-events-none glass-pill rounded-full px-2.5 py-1 text-[10px] text-slate-300 max-w-[68vw] truncate">
+        👆 O'yinchoqni bosing yoki kattalashtiring
+      </div>
+    </main>
 
-        <!-- Tier 5 (Bottom) -->
-        <path d="M220 330 C168 375 118 422 72 458 Q112 475 148 462 Q184 476 220 464 Q256 476 292 462 Q328 475 368 458 C322 422 272 375 220 330 Z" fill="url(#pineDark)" stroke="#052e16" stroke-width="1.5" />
-        <path d="M76 456 Q112 471 146 459 Q110 462 76 456 Z" fill="url(#snowTip)" />
-        <path d="M294 459 Q328 471 364 456 Q330 462 294 459 Z" fill="url(#snowTip)" />
-
-        <!-- Tier 4 -->
-        <path d="M220 264 C176 306 134 352 96 388 Q130 403 160 391 Q190 404 220 393 Q250 404 280 391 Q310 403 344 388 C306 352 264 306 220 264 Z" fill="url(#pineMid)" stroke="#052e16" stroke-width="1.5" />
-        <path d="M100 386 Q130 398 158 389 Q128 391 100 386 Z" fill="url(#snowTip)" />
-        <path d="M282 389 Q310 398 340 386 Q312 391 282 389 Z" fill="url(#snowTip)" />
-
-        <!-- Tier 3 -->
-        <path d="M220 200 C184 238 150 280 118 316 Q148 330 174 319 Q197 330 220 321 Q243 330 266 319 Q292 330 322 316 C290 280 256 238 220 200 Z" fill="url(#pineDark)" stroke="#052e16" stroke-width="1.5" />
-        <path d="M122 314 Q148 325 172 317 Q146 319 122 314 Z" fill="url(#snowTip)" />
-        <path d="M268 317 Q292 325 318 314 Q294 319 268 317 Z" fill="url(#snowTip)" />
-
-        <!-- Tier 2 -->
-        <path d="M220 140 C192 174 166 212 142 246 Q168 258 190 248 Q205 256 220 249 Q235 256 250 248 Q272 258 298 246 C274 212 248 174 220 140 Z" fill="url(#pineMid)" stroke="#052e16" stroke-width="1.5" />
-
-        <!-- Tier 1 (Top) -->
-        <path d="M220 78 C202 110 184 146 166 178 Q186 188 204 180 Q220 188 236 180 Q254 188 274 178 C256 146 238 110 220 78 Z" fill="url(#pineDark)" stroke="#052e16" stroke-width="1.5" />
-
-        <!-- Golden Tinsel Garlands -->
-        <g fill="none" stroke="#fde047" stroke-linecap="round" opacity="0.32">
-          <path d="M174 172 Q220 194 266 170" stroke-width="2.5" stroke-dasharray="2 5" />
-          <path d="M150 238 Q220 268 290 236" stroke-width="3" stroke-dasharray="2 6" />
-          <path d="M126 308 Q220 344 314 306" stroke-width="3.5" stroke-dasharray="2 6" />
-          <path d="M104 380 Q220 420 336 378" stroke-width="3.5" stroke-dasharray="2 7" />
-          <path d="M84 448 Q220 490 356 446" stroke-width="4" stroke-dasharray="2 7" />
-        </g>
-
-        <!-- Dynamic Fairy Lights Layer -->
-        <g id="fairyLightsLayer"></g>
-
-        <!-- Dynamic Tree Topper Layer -->
-        <g id="treeTopperLayer" class="topper-glow"></g>
-
-        <!-- Dynamic Friend Ornaments Layer -->
-        <g id="ornamentsLayer"></g>
-      </svg>
-    </div>
-  </main>
-
-  <!-- Floating Zoom & Reset Controls (Right Side) -->
-  <div class="fixed right-3 sm:right-5 bottom-36 sm:bottom-28 z-20 flex flex-col gap-1.5">
-    <button id="zoomInBtn" type="button" title="Kattalashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">+</button>
-    <button id="zoomOutBtn" type="button" title="Kichiklashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">−</button>
-    <button id="resetViewBtn" type="button" title="Asl holatga qaytarish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-cyan-200 text-xs font-bold active:scale-95">↺</button>
+    <!-- Bottom Floating Glass Action Dock -->
+    <section id="bottomDock" class="fixed bottom-3 sm:bottom-5 left-2.5 right-2.5 z-30 flex justify-center pointer-events-none">
+      <div id="bottomDockCard" class="pointer-events-auto w-full max-w-[560px] glass-strong rounded-3xl px-4 py-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="flex-1 text-center sm:text-left min-w-0">
+          <h1 id="dockTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-snug break-words">
+            Sardor seni QorYulduz archasiga chaqirdi ✨
+          </h1>
+          <p id="dockSubtitle" class="text-xs text-slate-300 mt-1 leading-relaxed break-words">
+            15 ta savolga javob ber, darajangni bil va archaga o'yinchoq os!
+          </p>
+        </div>
+        <div class="w-full sm:w-auto flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-center gap-2">
+          <input
+            id="guestNameInput"
+            type="text"
+            maxlength="22"
+            placeholder="Ismingiz..."
+            autocomplete="off"
+            class="w-full sm:w-40 min-h-[46px] bg-white/10 border border-white/20 focus:border-amber-300 focus:bg-white/15 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400 transition"
+          />
+          <button id="startQuizBtn" type="button" class="touch-btn btn-luxury w-full sm:w-auto rounded-xl px-5 py-3 text-sm font-extrabold whitespace-nowrap flex items-center justify-center">
+            Boshlash ✨
+          </button>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <!-- ==================== 4. BOTTOM FLOATING GLASS ACTION DOCK ==================== -->
-  <section id="bottomDock" class="fixed bottom-3 sm:bottom-5 left-3 right-3 z-30 flex justify-center pointer-events-none">
-    <div class="pointer-events-auto w-full max-w-lg glass-strong rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-center gap-3">
-      <div class="flex-1 text-center sm:text-left">
-        <h1 id="dockTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight">
-          Sardor seni QorYulduz archasiga chaqirdi ✨
-        </h1>
-        <p id="dockSubtitle" class="text-xs text-slate-300 mt-0.5">
-          15 ta savolga javob ber, darajangni bil va archaga o'yinchoq os!
-        </p>
-      </div>
-      <div class="w-full sm:w-auto flex items-center gap-2">
-        <input
-          id="guestNameInput"
-          type="text"
-          maxlength="22"
-          placeholder="Ismingiz..."
-          autocomplete="off"
-          class="flex-1 sm:w-36 bg-white/10 border border-white/20 focus:border-amber-300 focus:bg-white/15 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 transition"
-        />
-        <button id="startQuizBtn" type="button" class="btn-luxury rounded-xl px-4 py-2.5 text-sm font-extrabold whitespace-nowrap">
-          Boshlash ✨
-        </button>
-      </div>
-    </div>
-  </section>
 
   <!-- ==================== 5. QUIZ MODAL ==================== -->
-  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md p-3 sm:p-5">
-    <div class="glass-strong w-full max-w-lg rounded-3xl p-5 sm:p-6 animate-modal relative overflow-hidden">
+  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-2.5 sm:p-5">
+    <div class="glass-strong mobile-modal-card rounded-3xl p-4 sm:p-6 animate-modal relative">
       <!-- Active Question View -->
       <div id="quizQuestionView">
         <!-- Top Bar -->
         <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span id="quizProgressBadge" class="text-xs font-bold bg-white/10 border border-white/15 text-cyan-200 px-3 py-1 rounded-full">1 / 10 savol</span>
+          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+            <span id="quizProgressBadge" class="text-xs font-bold bg-white/10 border border-white/15 text-cyan-200 px-2.5 py-1 rounded-full">1 / 10 savol</span>
             <span id="quizCategoryBadge" class="text-[11px] font-semibold bg-amber-400/15 border border-amber-400/30 text-amber-200 px-2.5 py-1 rounded-full">Shaxsiyat</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 flex-shrink-0">
             <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">🔒 Sirli tekshiruv</span>
-            <button id="closeQuizBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
+            <button id="closeQuizBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
           </div>
         </div>
 
         <!-- Progress Bar -->
-        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-5">
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-4 sm:mb-5">
           <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-300 to-amber-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
         </div>
 
         <!-- Question Text -->
-        <h2 id="quizQuestionText" class="font-display font-bold text-lg sm:text-xl text-white leading-snug mb-5">
+        <h2 id="quizQuestionText" class="font-display font-bold text-base sm:text-xl text-white leading-snug mb-4 sm:mb-5 break-words">
           Savol matni...
         </h2>
 
@@ -610,65 +316,65 @@
       </div>
 
       <!-- Suspenseful Calculation View -->
-      <div id="quizCalcView" class="hidden py-12 flex-col items-center justify-center text-center">
+      <div id="quizCalcView" class="hidden py-10 flex-col items-center justify-center text-center">
         <div class="w-14 h-14 rounded-full border-4 border-white/15 border-t-amber-400 animate-spin mb-4"></div>
-        <h3 class="font-display font-extrabold text-xl text-white">Natija hisoblanmoqda... ✨</h3>
+        <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Natija hisoblanmoqda... ✨</h3>
         <p id="quizCalcSub" class="text-xs sm:text-sm text-slate-300 mt-1">Javoblaringiz tekshirilmoqda</p>
       </div>
     </div>
   </div>
 
   <!-- ==================== 6. RESULT & CUSTOM ORNAMENT STUDIO MODAL ==================== -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
-    <div class="glass-strong w-full max-w-lg rounded-3xl p-5 sm:p-6 animate-modal my-auto max-h-[92vh] overflow-y-auto custom-scroll">
+  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-2.5 sm:p-5 overflow-y-auto">
+    <div class="glass-strong mobile-modal-card rounded-3xl p-4 sm:p-6 animate-modal my-auto custom-scroll">
       <!-- Score & Verdict Header -->
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mb-4">
-        <div class="flex items-center gap-4">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 mb-4">
+        <div class="flex items-center gap-3 sm:gap-4">
           <!-- Animated SVG Percentage Ring -->
-          <div class="relative w-16 h-16 flex-shrink-0">
+          <div class="relative w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 64 64">
               <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5.5" />
               <circle id="scoreRingCircle" cx="32" cy="32" r="27" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition: stroke-dashoffset 1s ease;" />
             </svg>
-            <div id="scorePercentText" class="absolute inset-0 flex items-center justify-center font-display font-extrabold text-sm text-amber-300">0%</div>
+            <div id="scorePercentText" class="absolute inset-0 flex items-center justify-center font-display font-extrabold text-xs sm:text-sm text-amber-300">0%</div>
           </div>
-          <div class="flex-1">
-            <div id="resultRankBadge" class="inline-block text-xs font-extrabold bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">
+          <div class="flex-1 min-w-0">
+            <div id="resultRankBadge" class="inline-block text-[11px] sm:text-xs font-extrabold bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">
               Haqiqiy sirdosh 🔥
             </div>
-            <h3 id="resultScoreTitle" class="font-display font-extrabold text-lg text-white leading-tight">2 / 10 to'g'ri javob</h3>
+            <h3 id="resultScoreTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight break-words">2 / 10 to'g'ri javob</h3>
           </div>
         </div>
         <!-- Dramatic Personalized Verdict -->
-        <p id="resultVerdictText" class="mt-3 text-sm font-semibold text-amber-100 bg-black/25 border border-white/10 rounded-xl px-3.5 py-2.5 leading-snug">
+        <p id="resultVerdictText" class="mt-3 text-xs sm:text-sm font-semibold text-amber-100 bg-black/25 border border-white/10 rounded-xl px-3 py-2.5 leading-snug break-words">
           Natija xulosasi...
         </p>
 
         <!-- Expandable Review Answers Accordion -->
         <div class="mt-3">
-          <button id="toggleReviewBtn" type="button" class="w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between transition">
+          <button id="toggleReviewBtn" type="button" class="touch-btn w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 flex items-center justify-between transition">
             <span>🔍 Javoblarni tekshirish</span>
             <span id="reviewChevron">▾</span>
           </button>
-          <div id="reviewAnswersList" class="hidden mt-2 space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
+          <div id="reviewAnswersList" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </div>
 
       <!-- Live Ornament Preview + Shape & Color Studio -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center mb-4">
-        <div class="flex flex-col items-center justify-center bg-white/5 border border-white/10 rounded-2xl p-4">
-          <svg id="studioPreviewSvg" viewBox="-26 -26 52 52" class="w-20 h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.35)]"></svg>
-          <span id="studioPreviewName" class="mt-2 text-xs font-bold text-white bg-slate-900/70 px-2.5 py-0.5 rounded-full border border-white/15">Ism</span>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-center mb-4">
+        <div class="flex flex-col items-center justify-center bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4">
+          <svg id="studioPreviewSvg" viewBox="-26 -26 52 52" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.35)]"></svg>
+          <span id="studioPreviewName" class="mt-1.5 text-xs font-bold text-white bg-slate-900/70 px-2.5 py-0.5 rounded-full border border-white/15 max-w-full truncate">Ism</span>
         </div>
 
-        <div class="sm:col-span-2 space-y-3">
+        <div class="sm:col-span-2 space-y-3 min-w-0">
           <div>
             <div class="text-[11px] font-semibold text-slate-300 mb-1.5">1. O'yinchoq shakli (8 xil)</div>
             <div id="shapePicker" class="grid grid-cols-4 gap-1.5"></div>
           </div>
           <div>
             <div class="text-[11px] font-semibold text-slate-300 mb-1.5">2. Rangi (8 xil)</div>
-            <div id="colorPicker" class="flex flex-wrap gap-2"></div>
+            <div id="colorPicker" class="grid grid-cols-4 sm:flex sm:flex-wrap gap-2 place-items-center sm:place-items-start"></div>
           </div>
         </div>
       </div>
@@ -676,40 +382,40 @@
       <!-- Wish Input & Quick Chips -->
       <div class="mb-4">
         <div class="text-[11px] font-semibold text-slate-300 mb-1.5">3. Yangi yil tilagingiz</div>
-        <textarea id="wishTextarea" rows="2" maxlength="140" placeholder="Samimiy Yangi yil tilagingizni yozing..." class="w-full bg-white/10 border border-white/15 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 resize-none mb-2"></textarea>
+        <textarea id="wishTextarea" rows="2" maxlength="140" placeholder="Samimiy Yangi yil tilagingizni yozing..." class="w-full bg-white/10 border border-white/15 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400 resize-none mb-2"></textarea>
         <div id="wishChips" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <button id="hangOrnamentBtn" type="button" class="btn-luxury w-full py-3.5 rounded-xl font-display font-extrabold text-base">
+      <button id="hangOrnamentBtn" type="button" class="touch-btn btn-luxury w-full py-3.5 rounded-xl font-display font-extrabold text-base">
         Archaga osish! 🎄✨
       </button>
     </div>
   </div>
 
   <!-- ==================== 7. ORNAMENT WISH CARD MODAL ==================== -->
-  <div id="wishCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
-    <div class="glass-strong w-full max-w-sm rounded-3xl p-6 text-center animate-modal relative">
-      <button id="closeWishCardBtn" type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
-      <div class="w-20 h-20 mx-auto mb-2 flex items-center justify-center">
-        <svg id="wishCardSvg" viewBox="-26 -26 52 52" class="w-20 h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.4)]"></svg>
+  <div id="wishCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 sm:p-4">
+    <div class="glass-strong mobile-modal-card max-w-sm rounded-3xl p-5 sm:p-6 text-center animate-modal relative">
+      <button id="closeWishCardBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
+      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-2 flex items-center justify-center">
+        <svg id="wishCardSvg" viewBox="-26 -26 52 52" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.4)]"></svg>
       </div>
-      <h3 id="wishCardName" class="font-display font-extrabold text-xl text-white"></h3>
-      <div class="flex items-center justify-center gap-2 mt-1.5 mb-4">
+      <h3 id="wishCardName" class="font-display font-extrabold text-lg sm:text-xl text-white break-words"></h3>
+      <div class="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-3.5">
         <span id="wishCardScore" class="text-xs font-bold bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 px-2.5 py-0.5 rounded-full"></span>
         <span id="wishCardRank" class="text-xs font-bold bg-amber-400/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full"></span>
       </div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-sm text-slate-100 italic leading-relaxed mb-4">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-100 italic leading-relaxed mb-3.5 break-words">
         "<span id="wishCardText"></span>"
       </div>
       <!-- Owner Inspection: Friend's Quiz Answers Breakdown -->
-      <div id="wishCardAnswersWrap" class="hidden text-left mb-4">
-        <button id="toggleFriendAnswersBtn" type="button" class="w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between transition">
+      <div id="wishCardAnswersWrap" class="hidden text-left mb-3.5">
+        <button id="toggleFriendAnswersBtn" type="button" class="touch-btn w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between transition">
           <span>🔍 Javoblarini ko'rish</span>
           <span id="friendAnswersChevron">▾</span>
         </button>
-        <div id="friendAnswersList" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
+        <div id="friendAnswersList" class="hidden mt-2 space-y-2 max-h-40 overflow-y-auto custom-scroll pr-1"></div>
       </div>
-      <button id="likeWishBtn" type="button" class="glass-pill w-full py-2.5 rounded-xl text-sm font-bold text-rose-300 hover:text-rose-200 flex items-center justify-center gap-2 active:scale-95">
+      <button id="likeWishBtn" type="button" class="touch-btn glass-pill w-full py-2.5 rounded-xl text-sm font-bold text-rose-300 hover:text-rose-200 flex items-center justify-center gap-2 active:scale-95">
         <span>❤️</span>
         <span>Tabriklash</span>
         <span id="wishCardLikes" class="bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs px-2 py-0.5 rounded-full">0</span>
@@ -718,43 +424,43 @@
   </div>
 
   <!-- ==================== 8. LEADERBOARD & WISHES DRAWER ==================== -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-slate-950/60 backdrop-blur-sm">
-    <div class="glass-strong w-full max-w-md h-full p-5 flex flex-col animate-modal">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="font-display font-extrabold text-lg text-white">🏆 Reyting & Tilaklar</h2>
-          <p class="text-xs text-slate-400">Do'stni bossangiz, uning o'yinchog'i ko'rsatiladi</p>
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center sm:justify-end bg-slate-950/65 backdrop-blur-sm p-2.5 sm:p-0">
+    <div class="glass-strong w-[calc(100vw-20px)] sm:w-full max-w-md h-[88dvh] sm:h-full rounded-3xl sm:rounded-none p-4 sm:p-5 flex flex-col animate-modal">
+      <div class="flex items-center justify-between mb-3.5">
+        <div class="min-w-0 pr-2">
+          <h2 class="font-display font-extrabold text-base sm:text-lg text-white">🏆 Reyting & Tilaklar</h2>
+          <p class="text-[11px] sm:text-xs text-slate-400">Do'stni bossangiz, uning o'yinchog'i ko'rsatiladi</p>
         </div>
-        <button id="closeLeaderboardBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
+        <button id="closeLeaderboardBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
       </div>
       <div id="leaderboardList" class="flex-1 overflow-y-auto custom-scroll space-y-2.5 pr-1"></div>
     </div>
   </div>
 
   <!-- ==================== 9. 3-STEP CREATOR STUDIO MODAL ==================== -->
-  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-5 overflow-y-auto">
-    <div class="glass-strong w-full max-w-2xl rounded-3xl p-5 sm:p-6 animate-modal my-auto max-h-[92vh] flex flex-col">
+  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-2.5 sm:p-5 overflow-y-auto">
+    <div class="glass-strong mobile-modal-card max-w-2xl rounded-3xl p-4 sm:p-6 animate-modal my-auto flex flex-col">
       <!-- Header -->
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="font-display font-extrabold text-lg sm:text-xl text-white">🎄 O'z QorYulduzingni Yarat</h2>
-          <p id="creatorStepSub" class="text-xs text-slate-300">1-bosqich: Ism va sehrli muhitni tanla</p>
+      <div class="flex items-center justify-between gap-2 mb-3.5">
+        <div class="min-w-0">
+          <h2 class="font-display font-extrabold text-base sm:text-xl text-white truncate">🎄 O'z QorYulduzingni Yarat</h2>
+          <p id="creatorStepSub" class="text-[11px] sm:text-xs text-slate-300 truncate">1-bosqich: Ism va sehrli muhitni tanla</p>
         </div>
-        <button id="closeCreatorBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
+        <button id="closeCreatorBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
       </div>
 
       <!-- Step Indicators -->
-      <div class="grid grid-cols-3 gap-2 mb-5">
+      <div class="grid grid-cols-3 gap-2 mb-4">
         <div id="stepInd1" class="h-1.5 rounded-full bg-amber-400"></div>
         <div id="stepInd2" class="h-1.5 rounded-full bg-white/15"></div>
         <div id="stepInd3" class="h-1.5 rounded-full bg-white/15"></div>
       </div>
 
       <!-- STEP 1: Name & Aesthetics -->
-      <div id="creatorStep1" class="space-y-4 overflow-y-auto custom-scroll pr-1">
+      <div id="creatorStep1" class="space-y-3.5 overflow-y-auto custom-scroll pr-0.5">
         <div>
           <label class="block text-xs font-bold text-slate-200 mb-1.5">Sening isming</label>
-          <input id="creatorNameInput" type="text" maxlength="22" placeholder="Masalan: Jasur yoki Madina" class="w-full bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400" />
+          <input id="creatorNameInput" type="text" maxlength="22" placeholder="Masalan: Jasur yoki Madina" class="w-full min-h-[46px] bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400" />
         </div>
 
         <div>
@@ -773,60 +479,60 @@
           </div>
         </div>
 
-        <button id="creatorNextTo2" type="button" class="btn-luxury w-full py-3 rounded-xl font-display font-extrabold text-sm">
+        <button id="creatorNextTo2" type="button" class="touch-btn btn-luxury w-full py-3 rounded-xl font-display font-extrabold text-sm">
           Keyingi bosqich: Savollar →
         </button>
       </div>
 
       <!-- STEP 2: 25-Question Bank + Custom Questions -->
-      <div id="creatorStep2" class="hidden flex-col flex-1 overflow-hidden">
+      <div id="creatorStep2" class="hidden flex-col flex-1 overflow-hidden min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs text-slate-300 font-semibold">Savollar soni:</span>
-            <button data-qcount="5" class="qcount-btn text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">5 ta</button>
-            <button data-qcount="10" class="qcount-btn text-xs px-2.5 py-1 rounded-lg bg-amber-400/25 border border-amber-400 text-amber-200 font-bold">10 ta</button>
-            <button data-qcount="15" class="qcount-btn text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">15 ta</button>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs text-slate-300 font-semibold">Savollar:</span>
+            <button data-qcount="5" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">5 ta</button>
+            <button data-qcount="10" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-amber-400/25 border border-amber-400 text-amber-200 font-bold">10 ta</button>
+            <button data-qcount="15" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">15 ta</button>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="randomFillBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-400/30">🎲 Tasodifiy to'ldirish</button>
-            <button id="addCustomQBtn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/35 text-emerald-200 hover:bg-emerald-400/30">+ O'z savolingiz</button>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="randomFillBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-400/30">🎲 Tasodifiy</button>
+            <button id="addCustomQBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/35 text-emerald-200 hover:bg-emerald-400/30">+ Savol</button>
           </div>
         </div>
 
-        <div id="creatorQuestionsContainer" class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-1 mb-4 max-h-[46vh]"></div>
+        <div id="creatorQuestionsContainer" class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-0.5 mb-3.5 max-h-[44dvh]"></div>
 
-        <div class="flex gap-2.5">
-          <button id="creatorBackTo1" type="button" class="glass-pill px-4 py-3 rounded-xl text-sm font-bold text-slate-200">← Orqaga</button>
-          <button id="creatorFinishBtn" type="button" class="btn-luxury flex-1 py-3 rounded-xl font-display font-extrabold text-sm">
+        <div class="flex gap-2">
+          <button id="creatorBackTo1" type="button" class="touch-btn glass-pill px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-200 flex-shrink-0">← Orqaga</button>
+          <button id="creatorFinishBtn" type="button" class="touch-btn btn-luxury flex-1 py-3 rounded-xl font-display font-extrabold text-xs sm:text-sm min-w-0">
             QorYulduzni yaratish ✨
           </button>
         </div>
       </div>
 
       <!-- STEP 3: Share Created Tree -->
-      <div id="creatorStep3" class="hidden flex-col items-center text-center py-2">
-        <div class="text-5xl mb-2">✨🎄🎆</div>
-        <h3 class="font-display font-extrabold text-xl text-white">Sening QorYulduzing tayyor!</h3>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1 mb-5 max-w-md">
+      <div id="creatorStep3" class="hidden flex-col items-center text-center py-2 min-w-0">
+        <div class="text-4xl sm:text-5xl mb-2">✨🎄🎆</div>
+        <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Sening QorYulduzing tayyor!</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 mb-4 max-w-md leading-relaxed">
           Quyidagi havolani do'stlaringga yubor. Ular sening savollaringga sirli tarzda javob berib, yakunda seni qanchalik bilishini ko'rishadi va archangga o'yinchoq osishadi!
         </p>
 
-        <div class="w-full bg-white/10 border border-white/20 rounded-2xl p-2 flex items-center gap-2 mb-4">
-          <input id="shareUrlInput" type="text" readonly class="flex-1 bg-transparent text-xs sm:text-sm text-cyan-200 px-2 outline-none truncate" />
-          <button id="copyShareUrlBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl transition whitespace-nowrap">
+        <div class="w-full bg-white/10 border border-white/20 rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4 min-w-0">
+          <input id="shareUrlInput" type="text" readonly class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-cyan-200 px-2 py-1.5 outline-none break-all" />
+          <button id="copyShareUrlBtn" type="button" class="touch-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition whitespace-nowrap flex-shrink-0">
             Nusxalash 📋
           </button>
         </div>
 
-        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <a id="telegramShareLink" href="#" target="_blank" rel="noopener noreferrer" class="bg-[#229ED9] hover:bg-[#1d8ec4] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a id="telegramShareLink" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn bg-[#229ED9] hover:bg-[#1d8ec4] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition flex items-center justify-center gap-1.5">
             <span>✈️</span>
             <span>Telegramda ulashish</span>
           </a>
-          <button id="testAsFriendBtn" type="button" class="btn-luxury py-3 rounded-xl text-xs sm:text-sm font-extrabold">
+          <button id="testAsFriendBtn" type="button" class="touch-btn btn-luxury py-3 rounded-xl text-xs sm:text-sm font-extrabold">
             Do'st sifatida sinash 👀
           </button>
-          <button id="viewMyNewTreeBtn" type="button" class="glass-pill py-3 rounded-xl text-xs sm:text-sm font-bold text-white">
+          <button id="viewMyNewTreeBtn" type="button" class="touch-btn glass-pill py-3 rounded-xl text-xs sm:text-sm font-bold text-white">
             Archamni ko'rish 🎄
           </button>
         </div>
@@ -835,838 +541,8 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] hidden glass-strong text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full border border-amber-400/40 shadow-xl"></div>
-
-  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
-  <script>
-    /* =========================================================================
-       1. MASSIVE 25-QUESTION PERSONALIZED UZBEK QUIZ BANK ({ism} PLACEHOLDER)
-       ========================================================================= */
-    const QUESTION_BANK = [
-      { cat: "Did & Ovqat", q: "{ism}ning eng sevimli taomi qaysi?", options: ["Osh (Palov) 🍛", "Shashlik 🍢", "Manti 🥟", "Pitsa & Burger 🍕"], correct: 0 },
-      { cat: "Xobbi & Texno", q: "{ism} bo'sh vaqtida ko'proq nima qiladi?", options: ["Uyda kino/o'yin bilan 🎮", "Do'stlar bilan aylanadi 🚶", "Sayohat va tabiatda 🏔️", "Tushgacha uxlaydi 😴"], correct: 1 },
-      { cat: "Did & Ovqat", q: "{ism} qaysi ichimlikni ko'proq ichadi?", options: ["Issiq ko'k choy 🍵", "Qahva (Coffee) ☕", "Gazli ichimlik 🥤", "Tabiiy sharbat 🧃"], correct: 1 },
-      { cat: "Shaxsiyat", q: "{ism}ning xarakteri qaysi biriga ko'proq mos keladi?", options: ["Hazilkash va kirishimli 😄", "Tinch va mulohazali 🧘", "Lider va qat'iyatli 🦁", "Ijodkor va xayolparast 🎨"], correct: 0 },
-      { cat: "Xobbi & Texno", q: "{ism} qaysi davlatga sayohat qilishni orzu qiladi?", options: ["Shveysariya tog'lari 🏔️", "Dubay va zamonaviy shaharlar 🏙️", "Yaponiya 🇯🇵", "Turkiya dengiz sohillari 🌊"], correct: 0 },
-      { cat: "Shaxsiyat", q: "{ism} kechasi soat nechada uxlaydi?", options: ["22:00 - 23:00 da 🌙", "Yarim tunda 00:00 da 🕛", "01:00 - 02:00 larda 🦉", "Boyo'g'li, tongda uxlaydi! 🌅"], correct: 2 },
-      { cat: "Do'stlik & Sirlar", q: "{ism} xabarlarga qanchalik tez javob yozadi?", options: ["Sekundida, telefon qo'lida ⚡", "10-15 daqiqada 📱", "Ko'rib qo'yib keyin yozadi 👀", "Bir necha soatdan keyin ⏳"], correct: 1 },
-      { cat: "Xobbi & Texno", q: "{ism}ga qaysi kino janri eng ko'p yoqadi?", options: ["Fantastika va sarguzasht 🚀", "Komediya 😂", "Detektiv va triller 🕵️", "Drama yoki anime 🎭"], correct: 0 },
-      { cat: "Shaxsiyat", q: "{ism} qaysi faslni hammadan ko'p yaxshi ko'radi?", options: ["Qorli qish ❄️", "Iliq bahor 🌸", "Issiq yoz ☀️", "Oltin kuz 🍂"], correct: 0 },
-      { cat: "Do'stlik & Sirlar", q: "Agar {ism} 1 million dollar yutib olsa, birinchi nima qilardi?", options: ["Biznes ochardi 💼", "Uy va mashina olardi 🏡", "Dunyo bo'ylab sayohat ✈️", "Oila va do'stlarga ulashardi ❤️"], correct: 0 },
-      { cat: "Yangi yil", q: "{ism}ga eng yoqadigan Yangi yil sovg'asi qaysi?", options: ["Zamonaviy gadjet 📱", "Kutilmagan syurpriz 🎁", "Pul 💵", "Chin dildan tabrik va e'tibor 💌"], correct: 1 },
-      { cat: "Xobbi & Texno", q: "{ism}ning musiqa didi qanday?", options: ["Zamonaviy pop & xitlar 🎵", "Rep va hip-hop 🎤", "Sokin va lo-fi 🎧", "Milliy va retro 🎻"], correct: 0 },
-      { cat: "Shaxsiyat", q: "{ism} qaysi rangni afzal ko'radi?", options: ["Qora va to'q ranglar 🖤", "Ko'k va moviy 💙", "Yashil va zumrad 💚", "Oq va oltin 🤍"], correct: 1 },
-      { cat: "Shaxsiyat", q: "{ism} jahli chiqqanda nima qiladi?", options: ["Indamay jim bo'lib qoladi 🤐", "Darrov aytib tashlaydi 🗣️", "Hazilga burib yuboradi 😅", "Musiqa eshitib tinchlanadi 🎧"], correct: 0 },
-      { cat: "Do'stlik & Sirlar", q: "{ism} qaysi superqobiliyatni tanlagan bo'lardi?", options: ["Vaqtni to'xtatish ⏳", "Uchish 🦅", "Fikrlarni o'qish 🧠", "Teleportatsiya ✨"], correct: 3 },
-      { cat: "Did & Ovqat", q: "{ism}ning shirinliklarga munosabati qanday?", options: ["Shokolad jinnisi 🍫", "Tort va pishiriqlar 🍰", "Mevalarni afzal ko'radi 🍓", "Shirinlik uncha yemaydi 🙅"], correct: 0 },
-      { cat: "Xobbi & Texno", q: "{ism} telefonida eng ko'p qaysi ilovadan foydalanadi?", options: ["Telegram ✈️", "Instagram 📸", "YouTube ▶️", "O'yinlar 🎮"], correct: 0 },
-      { cat: "Xobbi & Texno", q: "{ism}ga sport yoki faollikdan qaysi biri yaqin?", options: ["Futbol ⚽", "Zal va workout 🏋️", "Kibersport 🖥️", "Shunchaki sayr qilish 🚶"], correct: 0 },
-      { cat: "Yangi yil", q: "Yangi yil dasturxonida {ism} eng yaxshi ko'radigan narsa?", options: ["Olivye salati 🥗", "Mandarinlar 🍊", "Shirin tort 🎂", "Issiq palov 🍛"], correct: 1 },
-      { cat: "Do'stlik & Sirlar", q: "{ism} do'stlikda eng qadrlaydigan sifat qaysi?", options: ["Sadoqat va ishonch 🤝", "Hazil tuyg'usi 😂", "Qiyin paytda yordam 🛡️", "Ochig'ini gapirish 💬"], correct: 0 },
-      { cat: "Shaxsiyat", q: "Kutilmagan vaziyatda {ism} odatda nima qiladi?", options: ["Sovuqqonlik bilan reja tuzadi 🧠", "Tavakkal qilib ketaveradi 🔥", "Do'stlardan maslahat so'raydi 📞", "Biroz sarosimaga tushadi 😮"], correct: 0 },
-      { cat: "Shaxsiyat", q: "{ism}ga qaysi hayvon ko'proq yoqadi?", options: ["Mushuk 🐱", "Kuchuk 🐶", "Ot yoki bo'ri 🐎", "Qushlar va baliqlar 🦜"], correct: 0 },
-      { cat: "Shaxsiyat", q: "{ism} ertalab qanday uyg'onadi?", options: ["Birinchi budilnikda turadi ⏰", "5 ta budilnik kerak 😴", "Kofe ichmasa uyg'onmaydi ☕", "Quvnoq va tetik ☀️"], correct: 1 },
-      { cat: "Do'stlik & Sirlar", q: "{ism}ning kelajakdagi eng katta orzusi nima?", options: ["Katta muvaffaqiyat va karyera 🚀", "Baxtli va tinch hayot 🏡", "Dunyoni kezish 🌍", "O'z sohasida eng zo'ri bo'lish 👑"], correct: 0 },
-      { cat: "Yangi yil", q: "{ism} Yangi yil kechasini kim bilan kutishni istaydi?", options: ["Oila davrasida ❤️", "Eng yaqin do'stlar bilan 🎉", "Sevimli insoni bilan ✨", "Katta bayramona ziyofatda 🥂"], correct: 0 }
-    ];
-
-    function formatQuestionText(template, ownerName) {
-      return String(template || "").replace(/\{ism\}/g, ownerName || "Do'stingiz");
-    }
-
-    const ORNAMENT_SHAPES = [
-      { id: "bauble", label: "Shar" },
-      { id: "star", label: "Yulduz" },
-      { id: "snowflake", label: "Qor" },
-      { id: "gift", label: "Sovg'a" },
-      { id: "heart", label: "Yurak" },
-      { id: "bell", label: "Qo'ng'iroq" },
-      { id: "diamond", label: "Olmos" },
-      { id: "hat", label: "Qalpoq" }
-    ];
-
-    const ORNAMENT_COLORS = [
-      { id: "#e11d48", name: "Yoqut qizil" },
-      { id: "#f59e0b", name: "Oltin" },
-      { id: "#38bdf8", name: "Muz moviy" },
-      { id: "#10b981", name: "Zumrad" },
-      { id: "#a855f7", name: "Binafsha" },
-      { id: "#ec4899", name: "Pushti" },
-      { id: "#f97316", name: "Mandarin" },
-      { id: "#e2e8f0", name: "Kumush" }
-    ];
-
-    const QUICK_WISHES = [
-      "Yangi yilingiz bilan! Baxt va omad yor bo'lsin! 🎄✨",
-      "Barcha orzularingiz ushalsin, do'stligimiz abadiy bo'lsin! 🤝",
-      "2027-yil eng zo'r va barakali yil bo'lsin! 🚀",
-      "Qordek oppoq baxt va cheksiz quvonch tilayman! ❄️❤️"
-    ];
-
-    // Archadagi 24 ta chiroyli joylashuv koordinatalari (440x560 SVG uchun)
-    const TREE_SLOTS = [
-      { x: 220, y: 132 },
-      { x: 196, y: 162 }, { x: 244, y: 162 },
-      { x: 178, y: 204 }, { x: 220, y: 208 }, { x: 262, y: 204 },
-      { x: 158, y: 254 }, { x: 200, y: 262 }, { x: 242, y: 262 }, { x: 282, y: 254 },
-      { x: 142, y: 312 }, { x: 184, y: 320 }, { x: 226, y: 322 }, { x: 268, y: 318 }, { x: 304, y: 310 },
-      { x: 124, y: 374 }, { x: 170, y: 382 }, { x: 220, y: 386 }, { x: 270, y: 382 }, { x: 316, y: 374 },
-      { x: 112, y: 434 }, { x: 166, y: 442 }, { x: 274, y: 442 }, { x: 328, y: 434 }
-    ];
-
-    const DEMO_ORNAMENTS = [
-      { id: "d1", name: "Aziza", score: 9, total: 10, shape: "star", color: "#f59e0b", wish: "Yangi yilda barcha orzularing ushalsin! ✨", likes: 4, slot: 1 },
-      { id: "d2", name: "Bekzod", score: 7, total: 10, shape: "diamond", color: "#38bdf8", wish: "Do'stligimiz abadiy bo'lsin, omad doim yor bo'lsin! 🚀", likes: 3, slot: 4 },
-      { id: "d3", name: "Madina", score: 10, total: 10, shape: "heart", color: "#e11d48", wish: "Eng zo'r do'stga eng zo'r yil tilayman! 🎄❤️", likes: 6, slot: 7 },
-      { id: "d4", name: "Doston", score: 5, total: 10, shape: "gift", color: "#10b981", wish: "Yangi yil dasturxonimiz to'kin bo'lsin! 🎁", likes: 2, slot: 12 },
-      { id: "d5", name: "Nilufar", score: 8, total: 10, shape: "snowflake", color: "#cbd5e1", wish: "Qordek oppoq baxt va quvonch tilayman! ❄️✨", likes: 5, slot: 18 }
-    ];
-
-    /* =========================================================================
-       2. APP STATE
-       ========================================================================= */
-    let appConfig = {
-      ownerName: "Sardor",
-      scene: "aurora",
-      lightMode: "gold",
-      topper: "star",
-      questions: QUESTION_BANK.slice(0, 10).map((q) => ({ ...q, options: [...q.options] }))
-    };
-
-    let ornaments = JSON.parse(JSON.stringify(DEMO_ORNAMENTS));
-    let newlyAddedId = null;
-
-    // Quiz session state (Blind / Suspenseful mode)
-    let quizPlayer = "";
-    let quizIdx = 0;
-    let quizScore = 0;
-    let quizAnswers = [];
-    let quizLocked = false;
-
-    // Studio state
-    let studioShape = "bauble";
-    let studioColor = "#e11d48";
-    let activeWishCardId = null;
-
-    // Tree Zoom/Pan state
-    let scale = 1, tx = 0, ty = 0;
-    let isDragging = false, dragStartX = 0, dragStartY = 0;
-    let lastTap = 0, pinchDist = 0, pinchScale = 1;
-
-    /* =========================================================================
-       FIREBASE CLOUD FIRESTORE INITIALIZATION & REAL-TIME DATASTORE
-       ========================================================================= */
-    const firebaseConfig = {
-      apiKey: "AIzaSyB3UCh0DFpskL69GhJU8BCjtov-Ii2nD3M",
-      authDomain: "qoryulduz.firebaseapp.com",
-      projectId: "qoryulduz",
-      storageBucket: "qoryulduz.firebasestorage.app",
-      messagingSenderId: "125409535833",
-      appId: "1:125409535833:web:eebfc1ab2b5025710b0e48"
-    };
-
-    let db = null;
-    try {
-      if (typeof firebase !== "undefined") {
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        db = firebase.firestore();
-      }
-    } catch (err) {
-      console.warn("Firebase ulanishida ogohlantirish (localStorage zaxira ishlaydi):", err);
-    }
-
-    function updateDbStatus(mode) {
-      const pill = document.getElementById("dbStatusPill");
-      const dot = document.getElementById("dbStatusDot");
-      const txt = document.getElementById("dbStatusText");
-      if (!pill) return;
-      pill.classList.remove("hidden");
-      pill.classList.add("flex");
-      if (mode === "live") {
-        dot.textContent = "🟢";
-        txt.textContent = "Jonli baza";
-        txt.className = "text-emerald-300";
-      } else if (mode === "loading") {
-        dot.textContent = "🟡";
-        txt.textContent = "Yuklanmoqda...";
-        txt.className = "text-amber-200";
-      } else {
-        dot.textContent = "⚪";
-        txt.textContent = "Demo rejim";
-        txt.className = "text-slate-300";
-      }
-    }
-
-    const DataStore = {
-      currentTreeId: "demo",
-      isLiveTree: false,
-      unsubscribe: null,
-
-      generateShortId(len = 7) {
-        const chars = "abcdefghjkmnpqrstuvwxyz23456789";
-        let out = "";
-        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
-        return out;
-      },
-
-      getMyTrees() {
-        try {
-          const raw = localStorage.getItem("qoryulduz_my_trees");
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
-      },
-
-      saveMyTree(treeId, ownerName) {
-        try {
-          const list = this.getMyTrees().filter((t) => t.id !== treeId);
-          list.unshift({ id: treeId, ownerName, createdAt: Date.now() });
-          localStorage.setItem("qoryulduz_my_trees", JSON.stringify(list.slice(0, 10)));
-          refreshMyTreeButton();
-        } catch (e) {}
-      },
-
-      saveOrnamentsLocal(treeId, list) {
-        try {
-          localStorage.setItem(`qoryulduz_ornaments_${treeId}`, JSON.stringify(list));
-        } catch (e) {}
-      },
-
-      loadOrnamentsLocal(treeId) {
-        try {
-          const raw = localStorage.getItem(`qoryulduz_ornaments_${treeId}`);
-          return raw ? JSON.parse(raw) : null;
-        } catch (e) {
-          return null;
-        }
-      },
-
-      async saveTree(treeId, cfg) {
-        if (db) {
-          await db.collection("trees").doc(treeId).set({
-            ownerName: cfg.ownerName,
-            theme: cfg.scene,
-            lightMode: cfg.lightMode,
-            topper: cfg.topper,
-            questions: cfg.questions,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-          this.isLiveTree = true;
-          updateDbStatus("live");
-        }
-        this.currentTreeId = treeId;
-        this.saveMyTree(treeId, cfg.ownerName);
-        this.subscribeAttempts(treeId);
-      },
-
-      async loadTreeFromFirestore(treeId) {
-        if (!db) return false;
-        updateDbStatus("loading");
-        try {
-          const snap = await db.collection("trees").doc(treeId).get();
-          if (!snap.exists) {
-            updateDbStatus("demo");
-            showToast("Bunday archa topilmadi, demo archa ochildi 🎄");
-            return false;
-          }
-          const data = snap.data();
-          appConfig = {
-            ownerName: data.ownerName || "Do'stingiz",
-            scene: data.theme || data.scene || "aurora",
-            lightMode: data.lightMode || "gold",
-            topper: data.topper || "star",
-            questions: Array.isArray(data.questions) && data.questions.length
-              ? data.questions
-              : QUESTION_BANK.slice(0, 10)
-          };
-          this.currentTreeId = treeId;
-          this.isLiveTree = true;
-          updateDbStatus("live");
-          applyConfigToUI();
-          this.subscribeAttempts(treeId);
-          return true;
-        } catch (err) {
-          console.error("Firestore yuklash xatosi:", err);
-          updateDbStatus("demo");
-          return false;
-        }
-      },
-
-      subscribeAttempts(treeId) {
-        if (this.unsubscribe) {
-          this.unsubscribe();
-          this.unsubscribe = null;
-        }
-        if (!db || !this.isLiveTree) return;
-
-        this.unsubscribe = db
-          .collection("trees")
-          .doc(treeId)
-          .collection("attempts")
-          .orderBy("createdAt", "asc")
-          .onSnapshot(
-            (snapshot) => {
-              const liveList = [];
-              let idx = 0;
-              snapshot.forEach((doc) => {
-                const d = doc.data();
-                liveList.push({
-                  id: doc.id,
-                  name: d.guestName || "Mehmon",
-                  score: typeof d.score === "number" ? d.score : 0,
-                  total: d.total || appConfig.questions.length,
-                  answers: Array.isArray(d.answers) ? d.answers : [],
-                  shape: d.ornamentShape || "bauble",
-                  color: d.ornamentColor || "#e11d48",
-                  wish: d.wish || "Yangi yilingiz bilan! 🎄✨",
-                  likes: typeof d.likes === "number" ? d.likes : 1,
-                  slot: typeof d.slotIndex === "number" ? d.slotIndex : idx
-                });
-                idx++;
-              });
-              ornaments = liveList;
-              renderOrnaments();
-              if (!document.getElementById("leaderboardModal").classList.contains("hidden")) {
-                renderLeaderboard();
-              }
-            },
-            (err) => {
-              console.warn("onSnapshot xatosi:", err);
-            }
-          );
-      },
-
-      async addAttempt(treeId, attemptObj) {
-        if (db && this.isLiveTree) {
-          try {
-            const docRef = await db.collection("trees").doc(treeId).collection("attempts").add({
-              guestName: attemptObj.name,
-              score: attemptObj.score,
-              total: attemptObj.total,
-              answers: attemptObj.answers || [],
-              ornamentShape: attemptObj.shape,
-              ornamentColor: attemptObj.color,
-              wish: attemptObj.wish,
-              slotIndex: attemptObj.slot,
-              likes: 1,
-              createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            });
-            newlyAddedId = docRef.id;
-            return;
-          } catch (err) {
-            console.error("Firestore saqlash xatosi:", err);
-          }
-        }
-        // Demo / Offline fallback
-        ornaments.push(attemptObj);
-        this.saveOrnamentsLocal(treeId, ornaments);
-        renderOrnaments();
-      },
-
-      async likeOrnament(treeId, ornId) {
-        const orn = ornaments.find((o) => o.id === ornId);
-        if (!orn) return null;
-        if (db && this.isLiveTree) {
-          try {
-            await db.collection("trees").doc(treeId).collection("attempts").doc(ornId).update({
-              likes: firebase.firestore.FieldValue.increment(1)
-            });
-            orn.likes = (orn.likes || 0) + 1;
-            return orn;
-          } catch (err) {
-            console.warn("Like xatosi:", err);
-          }
-        }
-        orn.likes = (orn.likes || 0) + 1;
-        this.saveOrnamentsLocal(treeId, ornaments);
-        return orn;
-      }
-    };
-
-    function refreshMyTreeButton() {
-      const btn = document.getElementById("myTreeBtn");
-      const myTrees = DataStore.getMyTrees();
-      if (!btn) return;
-      if (myTrees.length > 0 && myTrees[0].id !== DataStore.currentTreeId) {
-        btn.classList.remove("hidden");
-        btn.classList.add("flex");
-      } else {
-        btn.classList.add("hidden");
-        btn.classList.remove("flex");
-      }
-    }
-
-    /* =========================================================================
-       3. WEB AUDIO API MUSIC BOX & SOUND EFFECTS ENGINE
-       ========================================================================= */
-    let soundOn = false;
-    let audioCtx = null;
-    let lullabyTimer = null;
-    let lullabyStep = 0;
-    const LULLABY_NOTES = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99, 659.25, 523.25];
-
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-
-    function playTone(freq, duration = 0.25, type = "sine", vol = 0.05) {
-      if (!soundOn) return;
-      ensureAudio();
-      if (!audioCtx) return;
-      try {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    function playFx(name) {
-      if (!soundOn) return;
-      if (name === "click") {
-        playTone(720, 0.08, "triangle", 0.04);
-      } else if (name === "hang") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          setTimeout(() => playTone(f, 0.35, "sine", 0.055), i * 80);
-        });
-      } else if (name === "firework") {
-        playTone(180, 0.16, "sawtooth", 0.03);
-        setTimeout(() => playTone(880, 0.22, "sine", 0.035), 90);
-      }
-    }
-
-    function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById("soundIcon").textContent = soundOn ? "🔊" : "🔇";
-      if (soundOn) {
-        ensureAudio();
-        playFx("click");
-        if (!lullabyTimer) {
-          lullabyTimer = setInterval(() => {
-            if (!soundOn) return;
-            const note = LULLABY_NOTES[lullabyStep % LULLABY_NOTES.length];
-            playTone(note, 0.9, "sine", 0.028);
-            lullabyStep++;
-          }, 680);
-        }
-      }
-    }
-
-    /* =========================================================================
-       4. MULTI-LAYER CANVAS: SNOWFALL, STARS, SHOOTING STARS & FIREWORKS
-       ========================================================================= */
-    let fireworks = [];
-    let launchFireworkAt = () => {};
-
-    function initFxCanvas() {
-      const canvas = document.getElementById("fxCanvas");
-      const ctx = canvas.getContext("2d");
-      let w = 0, h = 0;
-      let stars = [], flakes = [], shootingStars = [];
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-        stars = Array.from({ length: 85 }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h * 0.78,
-          r: Math.random() * 1.5 + 0.3,
-          p: Math.random() * Math.PI * 2,
-          s: Math.random() * 0.025 + 0.008
-        }));
-        flakes = Array.from({ length: 75 }, (_, i) => {
-          const layer = i % 3; // 0: distant, 1: mid, 2: foreground
-          return {
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: layer === 0 ? 1.1 : layer === 1 ? 2.2 : 3.6,
-            vy: layer === 0 ? 0.35 : layer === 1 ? 0.75 : 1.35,
-            vx: (Math.random() - 0.5) * (layer === 2 ? 0.7 : 0.35),
-            a: layer === 0 ? 0.35 : layer === 1 ? 0.6 : 0.75,
-            wobble: Math.random() * Math.PI * 2
-          };
-        });
-      }
-
-      launchFireworkAt = (x, y) => {
-        const cx = x ?? (w * 0.2 + Math.random() * w * 0.6);
-        const cy = y ?? (h * 0.14 + Math.random() * h * 0.35);
-        const palette = ["#fde047", "#38bdf8", "#f43f5e", "#34d399", "#c084fc", "#fb923c"];
-        const color = palette[Math.floor(Math.random() * palette.length)];
-        const count = 34;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
-          const speed = 1.6 + Math.random() * 3.4;
-          fireworks.push({
-            x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            decay: 0.014 + Math.random() * 0.012,
-            color,
-            size: 1.8 + Math.random() * 1.6
-          });
-        }
-        playFx("firework");
-      };
-
-      function animate() {
-        ctx.clearRect(0, 0, w, h);
-        const scene = document.body.getAttribute("data-scene");
-
-        // Stars
-        for (const s of stars) {
-          s.p += s.s;
-          const alpha = 0.2 + 0.75 * (0.5 + 0.5 * Math.sin(s.p));
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = scene === "gold" ? `rgba(253, 224, 71, ${alpha * 0.85})` : `rgba(255, 255, 255, ${alpha})`;
-          ctx.fill();
-        }
-
-        // Occasional shooting star
-        if (Math.random() < (scene === "cosmos" ? 0.018 : 0.006)) {
-          shootingStars.push({
-            x: Math.random() * w * 0.8 + w * 0.1,
-            y: Math.random() * h * 0.35,
-            vx: 7 + Math.random() * 4,
-            vy: 3 + Math.random() * 2,
-            life: 1
-          });
-        }
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const st = shootingStars[i];
-          st.x += st.vx;
-          st.y += st.vy;
-          st.life -= 0.025;
-          if (st.life <= 0) { shootingStars.splice(i, 1); continue; }
-          const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
-          grad.addColorStop(0, `rgba(255,255,255,${st.life})`);
-          grad.addColorStop(1, "rgba(255,255,255,0)");
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(st.x, st.y);
-          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
-          ctx.stroke();
-        }
-
-        // Parallax Snow / Gold Embers
-        for (const f of flakes) {
-          f.wobble += 0.02;
-          f.y += scene === "gold" ? -f.vy * 0.65 : f.vy;
-          f.x += f.vx + Math.sin(f.wobble) * 0.25;
-          if (scene === "gold") {
-            if (f.y < -6) { f.y = h + 6; f.x = Math.random() * w; }
-          } else {
-            if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
-          }
-          if (f.x > w + 6) f.x = -6;
-          if (f.x < -6) f.x = w + 6;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = scene === "gold"
-            ? `rgba(251, 191, 36, ${f.a * 0.7})`
-            : `rgba(241, 245, 249, ${f.a})`;
-          ctx.fill();
-        }
-
-        // Fireworks
-        for (let i = fireworks.length - 1; i >= 0; i--) {
-          const p = fireworks[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.045; // gravity
-          p.vx *= 0.985;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) { fireworks.splice(i, 1); continue; }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = p.alpha;
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-
-        requestAnimationFrame(animate);
-      }
-
-      window.addEventListener("resize", resize);
-      resize();
-      animate();
-    }
-
-    function launchFireworkVolley(count = 3) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(() => launchFireworkAt(), i * 240);
-      }
-    }
-
-    /* =========================================================================
-       5. TREE LIGHTS, TOPPER & ORNAMENT SVG RENDERING
-       ========================================================================= */
-    const LIGHT_POSITIONS = [
-      [194, 166], [220, 176], [246, 166],
-      [168, 234], [198, 246], [238, 248], [272, 234],
-      [146, 304], [182, 320], [220, 326], [258, 320], [294, 304],
-      [124, 376], [164, 394], [202, 402], [240, 400], [278, 392], [316, 376],
-      [104, 444], [148, 460], [194, 468], [246, 468], [292, 460], [336, 444]
-    ];
-
-    function renderTreeLights() {
-      const layer = document.getElementById("fairyLightsLayer");
-      layer.innerHTML = "";
-      if (appConfig.lightMode === "off") return;
-
-      const palettes = {
-        gold: ["#fde047", "#fbbf24", "#fef08a"],
-        rainbow: ["#f43f5e", "#38bdf8", "#fde047", "#34d399", "#c084fc"],
-        aurora: ["#34d399", "#38bdf8", "#a855f7", "#67e8f9"]
-      };
-      const colors = palettes[appConfig.lightMode] || palettes.gold;
-
-      LIGHT_POSITIONS.forEach(([x, y], i) => {
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", x);
-        c.setAttribute("cy", y);
-        c.setAttribute("r", "4");
-        c.setAttribute("fill", colors[i % colors.length]);
-        c.setAttribute("class", `bulb-${(i % 3) + 1}`);
-        layer.appendChild(c);
-      });
-    }
-
-    function renderTreeTopper() {
-      const layer = document.getElementById("treeTopperLayer");
-      const t = appConfig.topper;
-      if (t === "crystal") {
-        layer.innerHTML = `
-          <g transform="translate(220, 62)" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round">
-            <line x1="0" y1="-26" x2="0" y2="26" />
-            <line x1="-26" y1="0" x2="26" y2="0" />
-            <line x1="-18" y1="-18" x2="18" y2="18" />
-            <line x1="18" y1="-18" x2="-18" y2="18" />
-            <circle cx="0" cy="0" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
-          </g>`;
-      } else if (t === "moon") {
-        layer.innerHTML = `
-          <g transform="translate(220, 62)">
-            <path d="M10 14 C-4 14 -14 4 -14 -10 C-14 -16 -11 -22 -6 -25 C-18 -23 -26 -12 -26 1 C-26 15 -15 26 -1 26 C9 26 17 20 21 12 C18 13.5 14 14 10 14 Z" fill="#fde047" stroke="#eab308" stroke-width="1.5" />
-            <polygon points="10,-16 13,-9 20,-9 14,-4 16,3 10,-1 4,3 6,-4 0,-9 7,-9" fill="#fef9c3" />
-          </g>`;
-      } else if (t === "diamond") {
-        layer.innerHTML = `
-          <g transform="translate(220, 62)">
-            <polygon points="0,-28 20,-4 0,24 -20,-4" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
-            <polygon points="0,-28 8,-4 0,24 -8,-4" fill="#bae6fd" opacity="0.6" />
-          </g>`;
-      } else {
-        layer.innerHTML = `
-          <g transform="translate(220, 62)">
-            <polygon points="0,-30 8,-9 30,-9 12,4 19,25 0,12 -19,25 -12,4 -30,-9 -8,-9" fill="#fde047" stroke="#d97706" stroke-width="1.8" stroke-linejoin="round" />
-            <polygon points="0,-18 5,-5 18,-5 7,3 11,15 0,7 -11,15 -7,3 -18,-5 -5,-5" fill="#fef9c3" opacity="0.85" />
-          </g>`;
-      }
-    }
-
-    function getOrnamentSvg(shape, color) {
-      switch (shape) {
-        case "star":
-          return `
-            <line x1="0" y1="-16" x2="0" y2="-11" stroke="#fde047" stroke-width="1.5" />
-            <polygon points="0,-13 4,-4 14,-4 6,2 9,12 0,6 -9,12 -6,2 -14,-4 -4,-4" fill="${color}" stroke="#ffffff" stroke-width="1" stroke-linejoin="round" />`;
-        case "snowflake":
-          return `
-            <g stroke="${color}" stroke-width="2.6" stroke-linecap="round">
-              <line x1="0" y1="-13" x2="0" y2="13" /><line x1="-13" y1="0" x2="13" y2="0" />
-              <line x1="-9" y1="-9" x2="9" y2="9" /><line x1="9" y1="-9" x2="-9" y2="9" />
-            </g>
-            <circle cx="0" cy="0" r="3.5" fill="#ffffff" />`;
-        case "gift":
-          return `
-            <rect x="-11" y="-9" width="22" height="20" rx="3" fill="${color}" stroke="#ffffff" stroke-width="1" />
-            <rect x="-2.5" y="-9" width="5" height="20" fill="#fde047" />
-            <rect x="-11" y="-1.5" width="22" height="5" fill="#fde047" />
-            <path d="M0 -9 C-6 -15 -10 -10 -2 -9 C6 -15 10 -10 2 -9" fill="none" stroke="#fde047" stroke-width="2" />`;
-        case "heart":
-          return `
-            <path d="M0 12 C-14 3 -15 -10 -6 -12 C-2 -13 0 -9 0 -7 C0 -9 2 -13 6 -12 C15 -10 14 3 0 12 Z" fill="${color}" stroke="#ffffff" stroke-width="1" />`;
-        case "bell":
-          return `
-            <path d="M0 -13 C-8 -13 -11 -6 -12 6 L12 6 C11 -6 8 -13 0 -13 Z" fill="${color}" stroke="#ffffff" stroke-width="1" />
-            <circle cx="0" cy="9" r="3" fill="#fde047" />`;
-        case "diamond":
-          return `
-            <polygon points="0,-14 12,0 0,14 -12,0" fill="${color}" stroke="#ffffff" stroke-width="1.2" />
-            <polygon points="0,-14 5,0 0,14 -5,0" fill="#ffffff" opacity="0.3" />`;
-        case "hat":
-          return `
-            <path d="M-12 7 C-8 -8 2 -14 10 -10 C5 -2 8 3 12 7 Z" fill="${color}" stroke="#ffffff" stroke-width="1" />
-            <rect x="-13" y="5" width="26" height="5" rx="2.5" fill="#ffffff" />
-            <circle cx="11" cy="-9" r="3.2" fill="#ffffff" />`;
-        case "bauble":
-        default:
-          return `
-            <rect x="-3.5" y="-15" width="7" height="4" rx="1.2" fill="#fde047" />
-            <circle cx="0" cy="0" r="12" fill="${color}" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
-            <ellipse cx="-4" cy="-4" rx="3.5" ry="2.2" fill="#ffffff" opacity="0.5" transform="rotate(-25 -4 -4)" />`;
-      }
-    }
-
-    function renderOrnaments() {
-      const layer = document.getElementById("ornamentsLayer");
-      layer.innerHTML = "";
-      document.getElementById("hudCountBadge").textContent = ornaments.length;
-
-      ornaments.forEach((orn, idx) => {
-        const slot = TREE_SLOTS[orn.slot % TREE_SLOTS.length] || TREE_SLOTS[idx % TREE_SLOTS.length];
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", `translate(${slot.x}, ${slot.y})`);
-        g.setAttribute("class", "ornament-node");
-
-        const swayG = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        swayG.setAttribute("class", orn.id === newlyAddedId ? "ornament-pop" : "ornament-sway");
-        swayG.style.animationDelay = `${(idx % 5) * 0.45}s`;
-        swayG.innerHTML = getOrnamentSvg(orn.shape, orn.color);
-        g.appendChild(swayG);
-
-        // Name Tag
-        const label = orn.name.length > 10 ? orn.name.slice(0, 9) + "…" : orn.name;
-        const tw = Math.max(40, label.length * 6 + 12);
-        const lg = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        lg.setAttribute("transform", "translate(0, 21)");
-        lg.innerHTML = `
-          <rect x="${-tw / 2}" y="-7" width="${tw}" height="14" rx="7" fill="rgba(6, 12, 26, 0.78)" stroke="rgba(255,255,255,0.28)" stroke-width="0.7" />
-          <text x="0" y="2.8" text-anchor="middle" fill="#f8fafc" font-size="8" font-weight="700">${escapeHtml(label)}</text>
-        `;
-        g.appendChild(lg);
-
-        g.addEventListener("click", (e) => {
-          e.stopPropagation();
-          playFx("click");
-          openWishCard(orn.id);
-        });
-
-        layer.appendChild(g);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    /* =========================================================================
-       6. FRIENDSHIP RANKING, PERSONALIZED VERDICT & UI HELPERS
-       ========================================================================= */
-    function getFriendshipRank(score, total, ownerName = appConfig.ownerName) {
-      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-      const ism = ownerName || "do'stingiz";
-      if (pct <= 30) {
-        return {
-          title: "Begona tanish 😅",
-          verdict: `Siz ${ism}ni umuman tanimas ekansiz — unga yaqin emassiz 😅`,
-          pct
-        };
-      }
-      if (pct <= 60) {
-        return {
-          title: "Yaxshi tanish 😉",
-          verdict: `Yaxshi tanishsiz, lekin hali bilmaydigan narsalaringiz ko'p 😉`,
-          pct
-        };
-      }
-      if (pct <= 85) {
-        return {
-          title: "Haqiqiy yaqin do'st 🤝",
-          verdict: `Haqiqiy yaqin do'st! 🤝`,
-          pct
-        };
-      }
-      return {
-        title: "Qiyomatli do'st 👑",
-        verdict: `Bir-biringizni ich-ichidan bilasiz — qiyomatli do'st! 👑`,
-        pct
-      };
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 2600);
-    }
-
-    function applyConfigToUI() {
-      document.body.setAttribute("data-scene", appConfig.scene);
-      document.getElementById("hudOwnerSubtitle").textContent = `${appConfig.ownerName} archasi`;
-      document.getElementById("dockTitle").textContent = `${appConfig.ownerName} sizni QorYulduz archasiga taklif qildi ✨`;
-      document.getElementById("dockSubtitle").textContent = `${appConfig.questions.length} ta savol — ${appConfig.ownerName}ni qanchalik yaxshi bilasiz?`;
-      document.title = `${appConfig.ownerName} — QorYulduz ✨`;
-      renderTreeLights();
-      renderTreeTopper();
-      renderOrnaments();
-      syncStylePopoverActive();
-    }
-
-    function syncStylePopoverActive() {
-      document.querySelectorAll(".scene-pick-btn").forEach((b) => {
-        const active = b.dataset.scenePick === appConfig.scene;
-        b.classList.toggle("border-amber-400", active);
-        b.classList.toggle("bg-amber-400/20", active);
-      });
-      document.querySelectorAll(".light-pick-btn").forEach((b) => {
-        const active = b.dataset.lightPick === appConfig.lightMode;
-        b.classList.toggle("border-amber-400", active);
-        b.classList.toggle("bg-amber-400/20", active);
-      });
-      document.querySelectorAll(".topper-pick-btn").forEach((b) => {
-        const active = b.dataset.topperPick === appConfig.topper;
-        b.classList.toggle("border-amber-400", active);
-        b.classList.toggle("bg-amber-400/20", active);
-      });
-    }
-
-    /* =========================================================================
-       7. BLIND / SUSPENSEFUL QUIZ ENGINE (SIRLI TEKSHIRUV)
-       ========================================================================= */
-    function startQuiz() {
-      const input = document.getElementById("guestNameInput");
-      const name = input.value.trim();
-      if (!name) {
-        showToast("Avval ismingizni kiriting! ✨");
-        input.focus();
-        return;
-      }
-      playFx("click");
-      quizPlayer = name;
-      quizIdx = 0;
-      quizScore = 0;
-      quizAnswers = [];
-      quizLocked = false;
-
-      document.getElementById("quizQuestionView").classList.remove("hidden");
-      document.getElementById("quizCalcView").classList.add("hidden");
-      document.getElementById("quizCalcView").classList.remove("flex");
-      document.getElementById("quizModal").classList.remove("hidden");
-      document.getElementById("quizModal").classList.add("flex");
-      renderQuestion();
-    }
-
+  <div id="toast" class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] text-center glass-strong text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border border-amber-400/40 shadow-xl"></div>
+<!-- ... existing code ... -->
     function renderQuestion() {
       const total = appConfig.questions.length;
       const item = appConfig.questions[quizIdx];
@@ -1681,799 +557,36 @@
       item.options.forEach((opt, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "w-full text-left bg-white/10 hover:bg-white/20 border border-white/15 hover:border-cyan-300/60 rounded-2xl px-4 py-3.5 text-sm sm:text-base font-semibold text-white transition active:scale-[0.98]";
+        btn.className = "touch-btn w-full text-left bg-white/10 hover:bg-white/20 border border-white/15 hover:border-cyan-300/60 rounded-2xl px-4 py-3.5 text-sm sm:text-base font-semibold text-white transition active:scale-[0.98] break-words";
         btn.textContent = opt;
         btn.addEventListener("click", () => handleAnswer(i, btn));
         wrap.appendChild(btn);
       });
     }
-
-    function handleAnswer(idx, btn) {
-      if (quizLocked) return;
-      quizLocked = true;
-      const item = appConfig.questions[quizIdx];
-      const isCorrect = idx === item.correct;
-
-      // Sirli tekshiruv: to'g'ri yoki noto'g'riligini ko'rsatmaymiz!
-      if (isCorrect) quizScore++;
-      quizAnswers.push({
-        q: formatQuestionText(item.q, appConfig.ownerName),
-        chosenIdx: idx,
-        correctIdx: item.correct,
-        chosenText: item.options[idx],
-        correctText: item.options[item.correct],
-        isCorrect
-      });
-
-      // Neytral muzli-moviy tanlov effekti
-      playFx("click");
-      btn.classList.remove("bg-white/10", "border-white/15");
-      btn.classList.add("bg-cyan-400/25", "border-cyan-300", "text-white", "shadow-[0_0_20px_rgba(56,189,248,0.3)]");
-
-      setTimeout(() => {
-        quizIdx++;
-        quizLocked = false;
-        if (quizIdx < appConfig.questions.length) {
-          renderQuestion();
-        } else {
-          // Yakuniy hisoblash animatsiyasi
-          document.getElementById("quizQuestionView").classList.add("hidden");
-          document.getElementById("quizCalcSub").textContent = `${appConfig.ownerName}ning javoblari bilan solishtirilmoqda...`;
-          document.getElementById("quizCalcView").classList.remove("hidden");
-          document.getElementById("quizCalcView").classList.add("flex");
-
-          setTimeout(() => {
-            document.getElementById("quizModal").classList.add("hidden");
-            document.getElementById("quizModal").classList.remove("flex");
-            openOrnamentStudio();
-          }, 1100);
-        }
-      }, 320);
-    }
-
-    /* =========================================================================
-       8. DRAMATIC VERDICT + REVIEW ANSWERS + CUSTOM ORNAMENT STUDIO
-       ========================================================================= */
-    function openOrnamentStudio() {
-      const total = appConfig.questions.length;
-      const { title, verdict, pct } = getFriendshipRank(quizScore, total, appConfig.ownerName);
-
-      if (pct >= 50) launchFireworkVolley(4);
-      document.getElementById("resultRankBadge").textContent = title;
-      document.getElementById("resultScoreTitle").textContent = `${quizScore} / ${total} to'g'ri javob`;
-      document.getElementById("resultVerdictText").textContent = verdict;
-      document.getElementById("scorePercentText").textContent = `${pct}%`;
-      document.getElementById("studioPreviewName").textContent = quizPlayer;
-      document.getElementById("wishTextarea").value = "";
-
-      // Reset & populate expandable review accordion
-      const revList = document.getElementById("reviewAnswersList");
-      revList.classList.add("hidden");
-      document.getElementById("reviewChevron").textContent = "▾";
-      revList.innerHTML = quizAnswers.map((a, i) => `
-        <div class="rounded-xl p-2.5 border ${a.isCorrect ? "bg-emerald-500/15 border-emerald-400/35" : "bg-rose-500/15 border-rose-400/35"} text-xs">
-          <div class="font-bold text-white mb-1">${i + 1}. ${escapeHtml(a.q)}</div>
-          <div class="text-slate-200">Sizning javobingiz: <span class="font-semibold ${a.isCorrect ? "text-emerald-300" : "text-rose-300"}">${escapeHtml(a.chosenText)} ${a.isCorrect ? "✅" : "❌"}</span></div>
-          ${!a.isCorrect ? `<div class="text-amber-200 mt-0.5">To'g'ri javob: <span class="font-semibold">${escapeHtml(a.correctText)}</span></div>` : ""}
-        </div>
-      `).join("");
-
-      const ring = document.getElementById("scoreRingCircle");
-      ring.style.strokeDashoffset = 169.6;
-      setTimeout(() => {
-        ring.style.strokeDashoffset = 169.6 - (169.6 * pct) / 100;
-      }, 80);
-
-      renderStudioControls();
-      updateStudioPreview();
-
-      document.getElementById("studioModal").classList.remove("hidden");
-      document.getElementById("studioModal").classList.add("flex");
-    }
-
-    function renderStudioControls() {
-      const sp = document.getElementById("shapePicker");
-      sp.innerHTML = "";
-      ORNAMENT_SHAPES.forEach((s) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        const active = s.id === studioShape;
-        b.className = `flex flex-col items-center p-1.5 rounded-xl border transition ${active ? "bg-amber-400/25 border-amber-400" : "bg-white/5 border-white/10 hover:bg-white/15"}`;
-        b.innerHTML = `<svg viewBox="-18 -18 36 36" class="w-7 h-7">${getOrnamentSvg(s.id, studioColor)}</svg><span class="text-[10px] text-slate-200 mt-0.5">${s.label}</span>`;
-        b.addEventListener("click", () => {
-          playFx("click");
-          studioShape = s.id;
-          renderStudioControls();
-          updateStudioPreview();
-        });
-        sp.appendChild(b);
-      });
-
-      const cp = document.getElementById("colorPicker");
-      cp.innerHTML = "";
-      ORNAMENT_COLORS.forEach((c) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.title = c.name;
-        const active = c.id === studioColor;
-        b.className = `w-7 h-7 rounded-full border-2 transition ${active ? "border-white scale-115 shadow-lg" : "border-white/25 hover:scale-110"}`;
-        b.style.backgroundColor = c.id;
-        b.addEventListener("click", () => {
-          playFx("click");
-          studioColor = c.id;
-          renderStudioControls();
-          updateStudioPreview();
-        });
-        cp.appendChild(b);
-      });
-
-      const wc = document.getElementById("wishChips");
-      wc.innerHTML = "";
-      QUICK_WISHES.forEach((w) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "text-[11px] bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 px-2.5 py-1 rounded-full transition";
-        b.textContent = w.length > 34 ? w.slice(0, 34) + "…" : w;
-        b.addEventListener("click", () => {
-          playFx("click");
-          document.getElementById("wishTextarea").value = w;
-        });
-        wc.appendChild(b);
-      });
-    }
-
-    function updateStudioPreview() {
-      document.getElementById("studioPreviewSvg").innerHTML = getOrnamentSvg(studioShape, studioColor);
-    }
-
-    async function hangNewOrnament() {
-      const btn = document.getElementById("hangOrnamentBtn");
-      btn.disabled = true;
-      btn.textContent = "Saqlanmoqda... ✨";
-
-      const used = new Set(ornaments.map((o) => o.slot));
-      let slot = 0;
-      for (let i = 0; i < TREE_SLOTS.length; i++) {
-        if (!used.has(i)) { slot = i; break; }
-      }
-      if (used.size >= TREE_SLOTS.length) slot = ornaments.length % TREE_SLOTS.length;
-
-      const id = "o" + Date.now();
-      newlyAddedId = id;
-      await DataStore.addAttempt(DataStore.currentTreeId, {
-        id,
-        name: quizPlayer,
-        score: quizScore,
-        total: appConfig.questions.length,
-        answers: quizAnswers,
-        shape: studioShape,
-        color: studioColor,
-        wish: document.getElementById("wishTextarea").value.trim() || "Yangi yilingiz bilan! 🎄✨",
-        likes: 1,
-        slot
-      });
-
-      btn.disabled = false;
-      btn.textContent = "Archaga osish! 🎄✨";
-
-      document.getElementById("studioModal").classList.add("hidden");
-      document.getElementById("studioModal").classList.remove("flex");
-      document.getElementById("guestNameInput").value = "";
-
-      if (!DataStore.isLiveTree) renderOrnaments();
-      playFx("hang");
-      launchFireworkVolley(5);
-      showToast(`${quizPlayer}, o'yinchog'ingiz archaga osildi! 🎄✨`);
-    }
-
-    /* =========================================================================
-       9. WISH CARD MODAL & LEADERBOARD DRAWER
-       ========================================================================= */
-    function openWishCard(ornId) {
-      const orn = ornaments.find((o) => o.id === ornId);
-      if (!orn) return;
-      activeWishCardId = ornId;
-      const { title } = getFriendshipRank(orn.score, orn.total);
-
-      document.getElementById("wishCardSvg").innerHTML = getOrnamentSvg(orn.shape, orn.color);
-      document.getElementById("wishCardName").textContent = orn.name;
-      document.getElementById("wishCardScore").textContent = `${orn.score}/${orn.total}`;
-      document.getElementById("wishCardRank").textContent = title;
-      document.getElementById("wishCardText").textContent = orn.wish;
-      document.getElementById("wishCardLikes").textContent = orn.likes || 0;
-
-      // Show friend's answers breakdown if available
-      const ansWrap = document.getElementById("wishCardAnswersWrap");
-      const ansList = document.getElementById("friendAnswersList");
-      ansList.classList.add("hidden");
-      document.getElementById("friendAnswersChevron").textContent = "▾";
-
-      if (Array.isArray(orn.answers) && orn.answers.length > 0) {
-        ansWrap.classList.remove("hidden");
-        ansList.innerHTML = orn.answers.map((a, i) => `
-          <div class="rounded-xl p-2 border ${a.isCorrect ? "bg-emerald-500/15 border-emerald-400/35" : "bg-rose-500/15 border-rose-400/35"} text-[11px]">
-            <div class="font-bold text-white mb-0.5">${i + 1}. ${escapeHtml(a.q)}</div>
-            <div class="text-slate-200">Javobi: <span class="font-semibold ${a.isCorrect ? "text-emerald-300" : "text-rose-300"}">${escapeHtml(a.chosenText)} ${a.isCorrect ? "✅" : "❌"}</span></div>
-            ${!a.isCorrect ? `<div class="text-amber-200">To'g'ri: <span class="font-semibold">${escapeHtml(a.correctText)}</span></div>` : ""}
-          </div>
-        `).join("");
-      } else {
-        ansWrap.classList.add("hidden");
-      }
-
-      document.getElementById("wishCardModal").classList.remove("hidden");
-      document.getElementById("wishCardModal").classList.add("flex");
-    }
-
-    function renderLeaderboard() {
-      const list = document.getElementById("leaderboardList");
-      list.innerHTML = "";
-      if (ornaments.length === 0) {
-        list.innerHTML = `<div class="text-center text-sm text-slate-400 py-10">Hali hech kim o'yinchoq osmadi. Birinchi bo'ling! 🎄</div>`;
-        return;
-      }
-
-      const sorted = [...ornaments].sort((a, b) => (b.score / b.total) - (a.score / a.total));
-      sorted.forEach((orn, idx) => {
-        const { title, pct } = getFriendshipRank(orn.score, orn.total);
-        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "w-full text-left bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 flex items-center gap-3 transition";
-        card.innerHTML = `
-          <div class="w-8 text-center font-display font-extrabold text-sm text-amber-300">${medal}</div>
-          <svg viewBox="-18 -18 36 36" class="w-9 h-9 flex-shrink-0">${getOrnamentSvg(orn.shape, orn.color)}</svg>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm text-white truncate">${escapeHtml(orn.name)}</span>
-              <span class="text-xs font-extrabold text-cyan-200">${orn.score}/${orn.total} (${pct}%)</span>
-            </div>
-            <div class="text-[11px] text-amber-200/90 font-semibold">${title}</div>
-            <div class="text-xs text-slate-300 truncate mt-0.5">"${escapeHtml(orn.wish)}"</div>
-          </div>
-        `;
-        card.addEventListener("click", () => {
-          playFx("click");
-          document.getElementById("leaderboardModal").classList.add("hidden");
-          document.getElementById("leaderboardModal").classList.remove("flex");
-          focusOrnament(orn);
-        });
-        list.appendChild(card);
-      });
-    }
-
-    function focusOrnament(orn) {
-      const slot = TREE_SLOTS[orn.slot % TREE_SLOTS.length];
-      scale = 1.9;
-      tx = (220 - slot.x) * 1.1;
-      ty = (280 - slot.y) * 1.1;
-      applyTreeTransform();
-      setTimeout(() => openWishCard(orn.id), 350);
-    }
-
-    /* =========================================================================
-       10. 3-STEP CREATOR STUDIO + UTF-8 SAFE URL HASH SHARING
-       ========================================================================= */
-    let creatorDraft = {
-      ownerName: "",
-      scene: "aurora",
-      lightMode: "gold",
-      topper: "star",
-      questions: []
-    };
-
-    function openCreatorStudio() {
-      playFx("click");
-      creatorDraft = {
-        ownerName: "",
-        scene: appConfig.scene,
-        lightMode: appConfig.lightMode,
-        topper: appConfig.topper,
-        questions: QUESTION_BANK.map((q, i) => ({ ...q, options: [...q.options], enabled: i < 10 }))
-      };
-      document.getElementById("creatorNameInput").value = "";
-      renderCreatorStep1();
-      setCreatorStep(1);
-      document.getElementById("creatorModal").classList.remove("hidden");
-      document.getElementById("creatorModal").classList.add("flex");
-    }
-
-    function setCreatorStep(step) {
-      [1, 2, 3].forEach((s) => {
-        document.getElementById(`creatorStep${s}`).classList.toggle("hidden", s !== step);
-        if (s === 2 || s === 3) document.getElementById(`creatorStep${s}`).classList.toggle("flex", s === step);
-        document.getElementById(`stepInd${s}`).className = `h-1.5 rounded-full ${s <= step ? "bg-amber-400" : "bg-white/15"}`;
-      });
-      const subs = {
-        1: "1-bosqich: Ism va sehrli muhitni tanla",
-        2: "2-bosqich: Savollarni tanla va o'z javoblaringni belgilab chiq",
-        3: "3-bosqich: Tayyor! Havolani do'stlaringga ulash"
-      };
-      document.getElementById("creatorStepSub").textContent = subs[step];
-    }
-
-    function renderCreatorStep1() {
-      const scenes = [
-        { id: "aurora", label: "🌌 Shimol yog'dusi" },
-        { id: "gold", label: "👑 Oltin saroy" },
-        { id: "cosmos", label: "❄️ Muzli koinot" },
-        { id: "forest", label: "🌲 Qishki o'rmon" }
-      ];
-      const lights = [
-        { id: "gold", label: "✨ Oltin nur" },
-        { id: "rainbow", label: "🌈 Kamalak" },
-        { id: "aurora", label: "💎 Shimol nuri" },
-        { id: "off", label: "🌑 O'chirilgan" }
-      ];
-      const toppers = [
-        { id: "star", label: "⭐ Oltin yulduz" },
-        { id: "crystal", label: "❄️ Kristall qor" },
-        { id: "moon", label: "🌙 Oy-yulduz" },
-        { id: "diamond", label: "💎 Olmos toj" }
-      ];
-
-      const renderGrid = (elId, items, key) => {
-        const el = document.getElementById(elId);
-        el.innerHTML = "";
-        items.forEach((it) => {
-          const active = creatorDraft[key] === it.id;
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `text-left text-xs px-3 py-2.5 rounded-xl border transition ${active ? "bg-amber-400/25 border-amber-400 text-amber-200 font-bold" : "bg-white/5 border-white/10 text-slate-200 hover:bg-white/15"}`;
-          b.textContent = it.label;
-          b.addEventListener("click", () => {
-            playFx("click");
-            creatorDraft[key] = it.id;
-            renderCreatorStep1();
-          });
-          el.appendChild(b);
-        });
-      };
-
-      renderGrid("creatorSceneGrid", scenes, "scene");
-      renderGrid("creatorLightGrid", lights, "lightMode");
-      renderGrid("creatorTopperGrid", toppers, "topper");
-    }
-
+<!-- ... existing code ... -->
     function renderCreatorQuestions() {
       const wrap = document.getElementById("creatorQuestionsContainer");
       wrap.innerHTML = "";
       creatorDraft.questions.forEach((qObj, qIdx) => {
         const displayQ = formatQuestionText(qObj.q, creatorDraft.ownerName);
         const card = document.createElement("div");
-        card.className = `rounded-2xl p-3 border transition ${qObj.enabled ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/5 opacity-55"}`;
+        card.className = `rounded-2xl p-3 border transition min-w-0 ${qObj.enabled ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/5 opacity-55"}`;
 
         card.innerHTML = `
-          <div class="flex items-center gap-2 mb-2">
-            <input type="checkbox" ${qObj.enabled ? "checked" : ""} class="q-toggle accent-amber-400 w-4 h-4 cursor-pointer" />
-            <span class="text-[11px] font-bold text-amber-300">#${qIdx + 1}</span>
-            <input type="text" value="${escapeHtml(displayQ)}" class="q-text flex-1 bg-black/25 border border-white/15 rounded-lg px-2.5 py-1 text-xs sm:text-sm font-semibold text-white outline-none focus:border-amber-300" />
+          <div class="flex items-center gap-2 mb-2.5 min-w-0">
+            <input type="checkbox" ${qObj.enabled ? "checked" : ""} class="q-toggle accent-amber-400 w-5 h-5 flex-shrink-0 cursor-pointer" />
+            <span class="text-xs font-bold text-amber-300 flex-shrink-0">#${qIdx + 1}</span>
+            <input type="text" value="${escapeHtml(displayQ)}" class="q-text flex-1 min-w-0 bg-black/25 border border-white/15 rounded-lg px-2.5 py-2 text-base font-semibold text-white outline-none focus:border-amber-300" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-6">
             ${qObj.options.map((opt, oIdx) => `
-              <label class="flex items-center gap-1.5 bg-black/20 border ${qObj.correct === oIdx ? "border-emerald-400/70 bg-emerald-500/15" : "border-white/10"} rounded-lg px-2 py-1.5 cursor-pointer">
-                <input type="radio" name="cq-${qIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="opt-radio accent-emerald-400" data-oidx="${oIdx}" />
-                <input type="text" value="${escapeHtml(opt)}" class="opt-text flex-1 bg-transparent text-xs text-slate-100 outline-none" data-oidx="${oIdx}" />
+              <label class="touch-btn flex items-center gap-2 bg-black/20 border ${qObj.correct === oIdx ? "border-emerald-400/70 bg-emerald-500/15" : "border-white/10"} rounded-xl px-3 py-2 cursor-pointer min-w-0">
+                <input type="radio" name="cq-${qIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="opt-radio accent-emerald-400 w-4 h-4 flex-shrink-0" data-oidx="${oIdx}" />
+                <input type="text" value="${escapeHtml(opt)}" class="opt-text flex-1 min-w-0 bg-transparent text-base text-slate-100 outline-none" data-oidx="${oIdx}" />
               </label>
             `).join("")}
           </div>
         `;
 
         card.querySelector(".q-toggle").addEventListener("change", (e) => {
-          creatorDraft.questions[qIdx].enabled = e.target.checked;
-          renderCreatorQuestions();
-        });
-        card.querySelector(".q-text").addEventListener("input", (e) => {
-          creatorDraft.questions[qIdx].q = e.target.value;
-        });
-        card.querySelectorAll(".opt-radio").forEach((r) => {
-          r.addEventListener("change", () => {
-            creatorDraft.questions[qIdx].correct = Number(r.dataset.oidx);
-            renderCreatorQuestions();
-          });
-        });
-        card.querySelectorAll(".opt-text").forEach((inp) => {
-          inp.addEventListener("input", (e) => {
-            creatorDraft.questions[qIdx].options[Number(inp.dataset.oidx)] = e.target.value;
-          });
-        });
-
-        wrap.appendChild(card);
-      });
-    }
-
-    function encodeConfigToHash(cfg) {
-      const compact = {
-        n: cfg.ownerName,
-        s: cfg.scene,
-        l: cfg.lightMode,
-        t: cfg.topper,
-        q: cfg.questions.map((x) => [x.q, x.options, x.correct, x.cat || "Shaxsiy"])
-      };
-      const json = JSON.stringify(compact);
-      const bytes = new TextEncoder().encode(json);
-      let bin = "";
-      bytes.forEach((b) => (bin += String.fromCharCode(b)));
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-
-    function decodeConfigFromHash(hashStr) {
-      try {
-        const b64 = hashStr.replace(/-/g, "+").replace(/_/g, "/");
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const json = new TextDecoder().decode(bytes);
-        const c = JSON.parse(json);
-        if (!c || !c.n || !Array.isArray(c.q) || c.q.length === 0) return null;
-        return {
-          ownerName: c.n,
-          scene: c.s || "aurora",
-          lightMode: c.l || "gold",
-          topper: c.t || "star",
-          questions: c.q.map((arr) => ({ q: arr[0], options: arr[1], correct: arr[2], cat: arr[3] || "Do'stlik" }))
-        };
-      } catch (e) {
-        return null;
-      }
-    }
-
-    /* =========================================================================
-       11. TREE ZOOM & PAN INTERACTIONS
-       ========================================================================= */
-    const treeViewport = document.getElementById("treeViewport");
-    const treeTransformLayer = document.getElementById("treeTransformLayer");
-
-    function applyTreeTransform() {
-      scale = Math.max(0.85, Math.min(2.6, scale));
-      if (scale <= 1) { tx = 0; ty = 0; }
-      else {
-        const maxPan = 170 * (scale - 1);
-        tx = Math.max(-maxPan, Math.min(maxPan, tx));
-        ty = Math.max(-maxPan, Math.min(maxPan, ty));
-      }
-      treeTransformLayer.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-    }
-
-    document.getElementById("zoomInBtn").addEventListener("click", () => { playFx("click"); scale += 0.35; applyTreeTransform(); });
-    document.getElementById("zoomOutBtn").addEventListener("click", () => { playFx("click"); scale -= 0.35; applyTreeTransform(); });
-    document.getElementById("resetViewBtn").addEventListener("click", () => { playFx("click"); scale = 1; tx = 0; ty = 0; applyTreeTransform(); });
-
-    treeViewport.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      scale += e.deltaY < 0 ? 0.14 : -0.14;
-      applyTreeTransform();
-    }, { passive: false });
-
-    treeViewport.addEventListener("dblclick", (e) => {
-      if (e.target.closest(".ornament-node")) return;
-      scale = scale > 1.25 ? 1 : 1.9;
-      applyTreeTransform();
-    });
-
-    treeViewport.addEventListener("mousedown", (e) => {
-      if (scale <= 1) return;
-      isDragging = true;
-      dragStartX = e.clientX - tx;
-      dragStartY = e.clientY - ty;
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!isDragging) return;
-      tx = e.clientX - dragStartX;
-      ty = e.clientY - dragStartY;
-      applyTreeTransform();
-    });
-    window.addEventListener("mouseup", () => { isDragging = false; });
-
-    treeViewport.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        pinchScale = scale;
-      } else if (e.touches.length === 1) {
-        const now = Date.now();
-        if (now - lastTap < 280) { scale = scale > 1.25 ? 1 : 1.9; applyTreeTransform(); }
-        lastTap = now;
-        if (scale > 1) {
-          isDragging = true;
-          dragStartX = e.touches[0].clientX - tx;
-          dragStartY = e.touches[0].clientY - ty;
-        }
-      }
-    }, { passive: true });
-    treeViewport.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2 && pinchDist > 0) {
-        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        scale = pinchScale * (d / pinchDist);
-        applyTreeTransform();
-      } else if (e.touches.length === 1 && isDragging) {
-        tx = e.touches[0].clientX - dragStartX;
-        ty = e.touches[0].clientY - dragStartY;
-        applyTreeTransform();
-      }
-    }, { passive: true });
-    treeViewport.addEventListener("touchend", () => { isDragging = false; pinchDist = 0; });
-
-    /* =========================================================================
-       12. EVENT LISTENERS & BOOTSTRAP
-       ========================================================================= */
-    document.getElementById("soundBtn").addEventListener("click", toggleSound);
-    document.getElementById("fireworksBtn").addEventListener("click", () => launchFireworkVolley(3));
-
-    // Style Popover
-    const stylePopover = document.getElementById("stylePopover");
-    document.getElementById("styleMenuBtn").addEventListener("click", () => {
-      playFx("click");
-      stylePopover.classList.toggle("hidden");
-    });
-    document.getElementById("closeStylePopover").addEventListener("click", () => stylePopover.classList.add("hidden"));
-
-    document.querySelectorAll(".scene-pick-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        playFx("click");
-        appConfig.scene = b.dataset.scenePick;
-        applyConfigToUI();
-      });
-    });
-    document.querySelectorAll(".light-pick-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        playFx("click");
-        appConfig.lightMode = b.dataset.lightPick;
-        applyConfigToUI();
-      });
-    });
-    document.querySelectorAll(".topper-pick-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        playFx("click");
-        appConfig.topper = b.dataset.topperPick;
-        applyConfigToUI();
-      });
-    });
-
-    // Quiz & Studio
-    document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
-    document.getElementById("guestNameInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") startQuiz();
-    });
-    document.getElementById("closeQuizBtn").addEventListener("click", () => {
-      document.getElementById("quizModal").classList.add("hidden");
-      document.getElementById("quizModal").classList.remove("flex");
-    });
-    document.getElementById("hangOrnamentBtn").addEventListener("click", hangNewOrnament);
-
-    // Wish Card Modal
-    document.getElementById("closeWishCardBtn").addEventListener("click", () => {
-      document.getElementById("wishCardModal").classList.add("hidden");
-      document.getElementById("wishCardModal").classList.remove("flex");
-    });
-    document.getElementById("wishCardModal").addEventListener("click", (e) => {
-      if (e.target.id === "wishCardModal") {
-        e.target.classList.add("hidden");
-        e.target.classList.remove("flex");
-      }
-    });
-    document.getElementById("likeWishBtn").addEventListener("click", async () => {
-      const orn = await DataStore.likeOrnament(DataStore.currentTreeId, activeWishCardId);
-      if (!orn) return;
-      document.getElementById("wishCardLikes").textContent = orn.likes;
-      playFx("click");
-      launchFireworkAt();
-    });
-
-    document.getElementById("toggleFriendAnswersBtn").addEventListener("click", () => {
-      playFx("click");
-      const list = document.getElementById("friendAnswersList");
-      const hidden = list.classList.toggle("hidden");
-      document.getElementById("friendAnswersChevron").textContent = hidden ? "▾" : "▴";
-    });
-
-    document.getElementById("myTreeBtn").addEventListener("click", async () => {
-      const myTrees = DataStore.getMyTrees();
-      if (!myTrees.length) return;
-      playFx("click");
-      const treeId = myTrees[0].id;
-      try { window.history.replaceState(null, "", `?t=${treeId}`); } catch (e) {}
-      await DataStore.loadTreeFromFirestore(treeId);
-      refreshMyTreeButton();
-      showToast("O'z archangizga o'tdingiz! 🎄");
-    });
-
-    document.getElementById("toggleReviewBtn").addEventListener("click", () => {
-      playFx("click");
-      const rev = document.getElementById("reviewAnswersList");
-      const hidden = rev.classList.toggle("hidden");
-      document.getElementById("reviewChevron").textContent = hidden ? "▾" : "▴";
-    });
-
-    // Leaderboard Drawer
-    document.getElementById("leaderboardBtn").addEventListener("click", () => {
-      playFx("click");
-      renderLeaderboard();
-      document.getElementById("leaderboardModal").classList.remove("hidden");
-      document.getElementById("leaderboardModal").classList.add("flex");
-    });
-    document.getElementById("closeLeaderboardBtn").addEventListener("click", () => {
-      document.getElementById("leaderboardModal").classList.add("hidden");
-      document.getElementById("leaderboardModal").classList.remove("flex");
-    });
-    document.getElementById("leaderboardModal").addEventListener("click", (e) => {
-      if (e.target.id === "leaderboardModal") {
-        e.target.classList.add("hidden");
-        e.target.classList.remove("flex");
-      }
-    });
-
-    // Creator Studio
-    document.getElementById("openCreatorBtn").addEventListener("click", openCreatorStudio);
-    document.getElementById("closeCreatorBtn").addEventListener("click", () => {
-      document.getElementById("creatorModal").classList.add("hidden");
-      document.getElementById("creatorModal").classList.remove("flex");
-    });
-    document.getElementById("creatorNextTo2").addEventListener("click", () => {
-      const name = document.getElementById("creatorNameInput").value.trim();
-      if (!name) {
-        showToast("Iltimos, ismingizni kiriting!");
-        document.getElementById("creatorNameInput").focus();
-        return;
-      }
-      playFx("click");
-      creatorDraft.ownerName = name;
-      renderCreatorQuestions();
-      setCreatorStep(2);
-    });
-    document.getElementById("creatorBackTo1").addEventListener("click", () => {
-      playFx("click");
-      setCreatorStep(1);
-    });
-
-    document.querySelectorAll(".qcount-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        playFx("click");
-        const count = Number(b.dataset.qcount);
-        creatorDraft.questions.forEach((q, i) => (q.enabled = i < count));
-        document.querySelectorAll(".qcount-btn").forEach((x) => {
-          const active = x === b;
-          x.className = `qcount-btn text-xs px-2.5 py-1 rounded-lg border ${active ? "bg-amber-400/25 border-amber-400 text-amber-200 font-bold" : "bg-white/10 border-white/15"}`;
-        });
-        renderCreatorQuestions();
-      });
-    });
-
-    document.getElementById("randomFillBtn").addEventListener("click", () => {
-      playFx("click");
-      creatorDraft.questions.forEach((q) => {
-        q.correct = Math.floor(Math.random() * q.options.length);
-      });
-      renderCreatorQuestions();
-      showToast("Javoblar tasodifiy belgilandi! 🎲");
-    });
-
-    document.getElementById("addCustomQBtn").addEventListener("click", () => {
-      playFx("click");
-      creatorDraft.questions.unshift({
-        cat: "Shaxsiy",
-        q: `${creatorDraft.ownerName || "{ism}"} haqida yangi savol?`,
-        options: ["1-variant", "2-variant", "3-variant", "4-variant"],
-        correct: 0,
-        enabled: true
-      });
-      renderCreatorQuestions();
-      showToast("Yangi shaxsiy savol qo'shildi! ✍️");
-    });
-
-    document.getElementById("creatorFinishBtn").addEventListener("click", async () => {
-      const selected = creatorDraft.questions.filter((q) => q.enabled && q.q.trim());
-      if (selected.length < 3) {
-        showToast("Kamida 3 ta savol tanlang!");
-        return;
-      }
-
-      const btn = document.getElementById("creatorFinishBtn");
-      btn.disabled = true;
-      btn.textContent = "Bazaga saqlanmoqda... ✨";
-
-      appConfig = {
-        ownerName: creatorDraft.ownerName,
-        scene: creatorDraft.scene,
-        lightMode: creatorDraft.lightMode,
-        topper: creatorDraft.topper,
-        questions: selected.map(({ q, options, correct, cat }) => ({
-          q: formatQuestionText(q, creatorDraft.ownerName),
-          options,
-          correct,
-          cat
-        }))
-      };
-
-      const treeId = DataStore.generateShortId(7);
-      ornaments = [];
-
-      let url = "";
-      try {
-        await DataStore.saveTree(treeId, appConfig);
-        url = `${window.location.origin}${window.location.pathname}?t=${treeId}`;
-        try { window.history.replaceState(null, "", `?t=${treeId}`); } catch (e) {}
-      } catch (err) {
-        console.error("Firestore yaratish xatosi, zaxira havola ishlatildi:", err);
-        const hash = encodeConfigToHash(appConfig);
-        DataStore.currentTreeId = hash.slice(0, 16);
-        DataStore.isLiveTree = false;
-        DataStore.saveOrnamentsLocal(DataStore.currentTreeId, ornaments);
-        url = `${window.location.origin}${window.location.pathname}#q=${hash}`;
-        try { window.history.replaceState(null, "", `#q=${hash}`); } catch (e) {}
-      }
-
-      btn.disabled = false;
-      btn.textContent = "QorYulduzni yaratish ✨";
-
-      applyConfigToUI();
-      refreshMyTreeButton();
-      launchFireworkVolley(5);
-      playFx("hang");
-
-      document.getElementById("shareUrlInput").value = url;
-      const tgText = encodeURIComponent(`✨ ${appConfig.ownerName} sizni QorYulduz archasiga taklif qildi! ${appConfig.questions.length} ta savolga javob bering va ${appConfig.ownerName}ni qanchalik bilishingizni tekshiring:`);
-      document.getElementById("telegramShareLink").href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${tgText}`;
-      setCreatorStep(3);
-    });
-
-    document.getElementById("testAsFriendBtn").addEventListener("click", () => {
-      playFx("click");
-      document.getElementById("creatorModal").classList.add("hidden");
-      document.getElementById("creatorModal").classList.remove("flex");
-      const inp = document.getElementById("guestNameInput");
-      inp.value = "";
-      inp.focus();
-      showToast("Ismingizni yozib 'Boshlash ✨' tugmasini bosing!");
-    });
-
-    document.getElementById("copyShareUrlBtn").addEventListener("click", () => {
-      const inp = document.getElementById("shareUrlInput");
-      inp.select();
-      inp.setSelectionRange(0, 99999);
-      try {
-        document.execCommand("copy");
-        playFx("click");
-        showToast("Havola nusxalandi! 📋");
-      } catch (e) {
-        showToast("Havolani qo'lda nusxalang.");
-      }
-    });
-
-    document.getElementById("viewMyNewTreeBtn").addEventListener("click", () => {
-      playFx("click");
-      document.getElementById("creatorModal").classList.add("hidden");
-      document.getElementById("creatorModal").classList.remove("flex");
-    });
-
-    // Startup
-    window.addEventListener("load", async () => {
-      initFxCanvas();
-      const params = new URLSearchParams(window.location.search);
-      const treeId = params.get("t");
-
-      if (treeId && db) {
-        const ok = await DataStore.loadTreeFromFirestore(treeId);
-        if (!ok) {
-          applyConfigToUI();
-        }
-      } else if (window.location.hash.startsWith("#q=")) {
-        const hash = window.location.hash.slice(3);
-        const decoded = decodeConfigFromHash(hash);
-        if (decoded) {
-          appConfig = decoded;
-          DataStore.currentTreeId = hash.slice(0, 16);
-          ornaments = DataStore.loadOrnamentsLocal(DataStore.currentTreeId) || [];
-        }
-        updateDbStatus("demo");
-        applyConfigToUI();
-      } else {
-        const saved = DataStore.loadOrnamentsLocal("demo");
-        if (saved && saved.length) ornaments = saved;
-        updateDbStatus("demo");
-        applyConfigToUI();
-      }
-      refreshMyTreeButton();
-    });
-  </script>
-</body>
-</html>
+<!-- ... existing code ... -->
