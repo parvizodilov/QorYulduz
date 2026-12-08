@@ -1,19 +1,17 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>QorYulduz ✨ — Sehrli Yangi Yil & Do'stlik Archasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-<!-- ... existing code ... -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Firebase Compat SDK v10.12.2 (Eng barqaror va bir faylda xatosiz ishlaydigan versiya) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
-    :root {
-      --glass-bg: rgba(12, 20, 38, 0.56);
-      --glass-bg-strong: rgba(10, 16, 32, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --gold: #fbbf24;
-      --cyan: #38bdf8;
-    }
-
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -24,515 +22,550 @@
       padding: 0;
       width: 100%;
       max-width: 100vw;
-      overflow-x: hidden;
-      font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
-      color: #f8fafc;
-      background-color: #050b18;
-      user-select: none;
-    }
-
-    body {
       min-height: 100dvh;
-    }
-
-    @media (min-width: 641px) {
-      html, body {
-        height: 100dvh;
-        overflow: hidden;
-      }
-    }
-
-    /* Prevent iOS Safari auto-zoom on input focus */
-    input, textarea, select {
-      font-size: 16px !important;
-      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f8fafc;
+      background: #060d1f;
     }
 
     .font-display {
       font-family: 'Outfit', sans-serif;
     }
 
-    /* ==================== 4 SWITCHABLE ANIMATED SCENES ==================== */
-<!-- ... existing code ... -->
-    /* ==================== TREE & ORNAMENT ANIMATIONS ==================== */
-    #treeViewport {
-      touch-action: none;
-      cursor: grab;
-      width: 100%;
-      max-width: 100vw;
-      overflow: hidden;
-    }
-    #treeViewport:active {
-      cursor: grabbing;
+    /* iOS Safari avtomatik kattalashtirishining oldini olish */
+    input, textarea, select {
+      font-size: 16px !important;
+      max-width: 100%;
     }
 
-    @media (max-width: 640px) {
-      #mobilePageShell {
-        position: relative;
-        z-index: 10;
-        min-height: 100dvh;
-        width: 100%;
-        max-width: 100vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
-        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
-      }
-
-      #treeViewport {
-        position: relative !important;
-        inset: auto !important;
-        height: 44dvh;
-        min-height: 270px;
-        max-height: 420px;
-        padding: 4px 0 !important;
-        flex-shrink: 0;
-      }
-
-      #treeSvg {
-        height: 100% !important;
-        min-height: 245px !important;
-        max-height: 400px !important;
-        width: auto;
-        max-width: 92vw;
-      }
-
-      #bottomDock {
-        position: relative !important;
-        inset: auto !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        width: 100%;
-        padding: 0 10px;
-        margin-top: auto;
-      }
-
-      #bottomDockCard {
-        width: 100% !important;
-        max-width: 560px !important;
-        padding: 16px 14px !important;
-      }
+    /* 4 xil Jonli Orqa Fon Muhitlari */
+    .theme-aurora {
+      background: radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.25), transparent 45%),
+                  radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.25), transparent 50%),
+                  linear-gradient(180deg, #040b1a 0%, #0b1936 55%, #071226 100%);
+    }
+    .theme-royal {
+      background: radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.26), transparent 50%),
+                  radial-gradient(circle at 15% 45%, rgba(225, 29, 72, 0.2), transparent 45%),
+                  linear-gradient(180deg, #16091c 0%, #271033 55%, #120718 100%);
+    }
+    .theme-cosmos {
+      background: radial-gradient(circle at 75% 15%, rgba(139, 92, 246, 0.28), transparent 48%),
+                  radial-gradient(circle at 20% 40%, rgba(14, 165, 233, 0.22), transparent 50%),
+                  linear-gradient(180deg, #030712 0%, #0f172a 55%, #050a18 100%);
+    }
+    .theme-forest {
+      background: radial-gradient(circle at 50% 15%, rgba(52, 211, 153, 0.22), transparent 50%),
+                  radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.14), transparent 45%),
+                  linear-gradient(180deg, #041311 0%, #0a2923 55%, #041411 100%);
     }
 
-    @media (min-width: 641px) {
-      #mobilePageShell {
-        position: fixed;
-        inset: 0;
-        z-index: 10;
-        pointer-events: none;
-      }
-      #treeViewport {
-        pointer-events: auto;
-      }
-      #bottomDock {
-        pointer-events: none;
-      }
+    /* Glassmorphism panellar */
+    .glass-pill {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Mobile Modal & Touch Target Standards */
-    .mobile-modal-card {
-      width: calc(100vw - 20px);
-      max-width: 540px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
-    @media (max-width: 640px) {
-      .mobile-modal-card {
-        padding: 16px !important;
-      }
+    .glass-card {
+      background: rgba(11, 18, 36, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .touch-btn {
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      color: #111827;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .touch-target {
       min-height: 44px;
     }
 
-    @keyframes twinkle {
-<!-- ... existing code ... -->
-  <!-- Multi-layer Snow, Stars & Fireworks Canvas -->
-  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full z-[3] pointer-events-none"></canvas>
+    /* Archa chiroqlari animatsiyasi */
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .bulb-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbGlow 1.6s infinite ease-in-out;
+    }
+    .bulb-fast {
+      animation-duration: 0.65s;
+    }
+    .bulb-calm {
+      animation-duration: 3s;
+    }
 
-  <!-- ==================== 2. TOP FLOATING HUD ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-30 px-2.5 sm:px-5 pt-2 sm:pt-3 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pointer-events-none max-w-[100vw]" style="padding-top: calc(env(safe-area-inset-top, 0px) + 8px);">
-    <!-- Brand & Owner Pill -->
-    <div class="pointer-events-auto flex items-center gap-1.5 min-w-0 max-w-full">
-      <div class="glass-pill rounded-2xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-        <span class="text-base sm:text-xl flex-shrink-0">✨</span>
-        <div class="leading-tight min-w-0">
-          <div class="font-display font-extrabold text-xs sm:text-base tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent truncate">
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.9)); }
+      50% { transform: scale(1.08) rotate(4deg); filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); }
+    }
+    .topper-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starPulse 2.8s infinite ease-in-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 99px;
+    }
+
+    #treeStage {
+      touch-action: none;
+      cursor: grab;
+    }
+    #treeStage:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body id="appBody" class="theme-aurora flex flex-col justify-between relative">
+
+  <!-- Qor va Mushakbozlik Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+  <!-- ==================== 1. YUQORI HEADER (MOBILGA 100% MOS) ==================== -->
+  <header class="relative z-20 w-full max-w-[100vw] px-3 pt-3 sm:px-6 sm:pt-4 flex flex-wrap items-center justify-between gap-2">
+    <!-- Brend va Baza Holati -->
+    <div class="flex items-center gap-1.5 min-w-0">
+      <div class="glass-pill rounded-2xl px-3 py-1.5 flex items-center gap-2 min-w-0">
+        <span class="text-lg flex-shrink-0">✨</span>
+        <div class="min-w-0 leading-tight">
+          <div class="font-display font-extrabold text-sm sm:text-base bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent truncate">
             QorYulduz
           </div>
-          <div id="hudOwnerSubtitle" class="text-[10px] sm:text-[11px] text-slate-300 font-medium truncate max-w-[115px] sm:max-w-[180px]">
-            Sardor archasi
+          <div id="hudOwnerLabel" class="text-[11px] text-slate-300 font-medium truncate max-w-[125px] sm:max-w-[200px]">
+            Parvizning archasi
           </div>
         </div>
       </div>
-      <!-- Live Database Status Pill -->
-      <div id="dbStatusPill" class="flex glass-pill rounded-full px-2 sm:px-2.5 py-1 text-[9px] sm:text-[10px] font-bold text-slate-300 items-center gap-1 flex-shrink-0">
-        <span id="dbStatusDot">⚪</span>
-        <span id="dbStatusText" class="hidden xs:inline sm:inline">Demo</span>
+
+      <!-- Jonli Firebase Holati -->
+      <div id="dbStatusBadge" class="glass-pill rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-bold text-slate-200 flex items-center gap-1 flex-shrink-0">
+        <span id="dbStatusDot">🟡</span>
+        <span id="dbStatusText">Ulanmoqda</span>
       </div>
     </div>
 
-    <!-- Right Quick Actions -->
-    <div class="pointer-events-auto flex items-center gap-1 sm:gap-2 flex-wrap justify-end">
-      <!-- Switch back to My Tree (shown if user created a tree) -->
-      <button id="myTreeBtn" type="button" title="O'zimning archamga o'tish" class="hidden glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-emerald-300 border-emerald-400/30 items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
+    <!-- Tezkor Tugmalar -->
+    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+      <button id="myTreeBtn" type="button" class="hidden glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-bold text-emerald-300 border-emerald-400/30 items-center gap-1">
         <span>🏡</span>
-        <span class="hidden md:inline">Mening archam</span>
+        <span>Mening archam</span>
       </button>
 
-      <!-- Fireworks Trigger -->
-      <button id="fireworksBtn" type="button" title="Mushakbozlik!" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-amber-200 flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
+      <button id="fireworksBtn" type="button" title="Mushakbozlik" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-semibold text-amber-200 flex items-center gap-1">
         <span>🎆</span>
         <span class="hidden md:inline">Mushakbozlik</span>
       </button>
 
-      <!-- Scene & Lights Customizer -->
-      <button id="styleMenuBtn" type="button" title="Fon va chiroqlar" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-cyan-200 flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
+      <button id="themeBtn" type="button" title="Muhit va chiroqlar" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-semibold text-cyan-200 flex items-center gap-1">
         <span>🌌</span>
         <span class="hidden md:inline">Muhit</span>
       </button>
 
-      <!-- Leaderboard Drawer -->
-      <button id="leaderboardBtn" type="button" title="Reyting va tilaklar" class="glass-pill rounded-xl px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-white flex items-center gap-1 active:scale-95 min-h-[36px] sm:min-h-[40px]">
+      <button id="leaderboardBtn" type="button" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-semibold text-white flex items-center gap-1.5">
         <span>🏆</span>
         <span class="hidden sm:inline">Reyting</span>
-        <span id="hudCountBadge" class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-1.5 py-0.5 rounded-full">5</span>
+        <span id="ornamentCountBadge" class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
       </button>
 
-      <!-- Create Own Tree -->
-      <button id="openCreatorBtn" type="button" class="btn-luxury rounded-xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 min-h-[36px] sm:min-h-[40px] whitespace-nowrap">
+      <button id="openCreatorBtn" type="button" class="btn-gold touch-target rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
         <span>🎄</span>
-        <span class="hidden sm:inline">O'z archangni yarat</span>
-        <span class="sm:hidden">Yaratish</span>
-      </button>
-
-      <!-- Sound Toggle -->
-      <button id="soundBtn" type="button" aria-label="Ovoz" class="glass-pill w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-white active:scale-95 flex-shrink-0">
-        <span id="soundIcon">🔇</span>
+        <span>O'z archangni yarat</span>
       </button>
     </div>
   </header>
 
-  <!-- Floating Scene & Lights Popover -->
-  <div id="stylePopover" class="fixed top-14 sm:top-16 right-2.5 left-2.5 sm:left-auto sm:right-5 z-40 hidden sm:w-72 max-w-[calc(100vw-20px)] glass-strong rounded-2xl p-3.5 sm:p-4 animate-modal">
+  <!-- Muhit va Chiroqlar Sozlamasi Popover -->
+  <div id="themePopover" class="fixed top-16 right-3 left-3 sm:left-auto sm:right-6 sm:w-72 z-40 hidden glass-card rounded-2xl p-4 animate-pop">
     <div class="flex items-center justify-between mb-3">
-      <h3 class="font-display font-bold text-sm text-white">🌌 Muhit va Chiroqlar</h3>
-      <button id="closeStylePopover" type="button" class="text-slate-400 hover:text-white text-sm w-8 h-8 flex items-center justify-center rounded-lg bg-white/5">✕</button>
+      <h3 class="font-display font-bold text-sm text-white">🌌 Muhit va Archa Chiroqlari</h3>
+      <button id="closeThemePopover" type="button" class="w-8 h-8 rounded-lg bg-white/10 text-slate-300 flex items-center justify-center text-xs">✕</button>
     </div>
-<!-- ... existing code ... -->
-  </div>
-
-  <!-- ==================== 3 & 4. RESPONSIVE TREE STAGE + BOTTOM DOCK SHELL ==================== -->
-  <div id="mobilePageShell">
-    <!-- Interactive Christmas Tree Centerpiece -->
-    <main id="treeViewport" class="fixed inset-0 z-10 flex items-center justify-center pb-28 sm:pb-24 pt-14 overflow-hidden relative">
-      <div id="treeTransformLayer" class="origin-center transition-transform duration-150 ease-out relative flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
-
-        <!-- Warm Radial Aura Behind Tree -->
-        <div class="absolute w-[260px] h-[260px] sm:w-[440px] sm:h-[440px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
-
-        <!-- Ultra-Detailed Illustrated SVG Christmas Tree -->
-        <svg id="treeSvg" viewBox="0 0 440 560" class="h-[62dvh] min-h-[260px] max-h-[590px] w-auto drop-shadow-[0_22px_35px_rgba(0,0,0,0.65)]">
-<!-- ... existing code ... -->
-          <!-- Dynamic Friend Ornaments Layer -->
-          <g id="ornamentsLayer"></g>
-        </svg>
-      </div>
-
-      <!-- Compact Zoom & Reset Controls (Safely inside Tree Stage) -->
-      <div class="absolute right-2.5 bottom-2.5 sm:fixed sm:right-5 sm:bottom-28 z-20 flex flex-col gap-1.5">
-        <button id="zoomInBtn" type="button" title="Kattalashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">+</button>
-        <button id="zoomOutBtn" type="button" title="Kichiklashtirish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg active:scale-95">−</button>
-        <button id="resetViewBtn" type="button" title="Asl holatga qaytarish" class="glass-pill w-9 h-9 rounded-xl flex items-center justify-center text-cyan-200 text-xs font-bold active:scale-95">↺</button>
-      </div>
-
-      <!-- Subtle Mobile Pinch/Tap Hint Pill -->
-      <div class="absolute left-2.5 bottom-2.5 sm:hidden pointer-events-none glass-pill rounded-full px-2.5 py-1 text-[10px] text-slate-300 max-w-[68vw] truncate">
-        👆 O'yinchoqni bosing yoki kattalashtiring
-      </div>
-    </main>
-
-    <!-- Bottom Floating Glass Action Dock -->
-    <section id="bottomDock" class="fixed bottom-3 sm:bottom-5 left-2.5 right-2.5 z-30 flex justify-center pointer-events-none">
-      <div id="bottomDockCard" class="pointer-events-auto w-full max-w-[560px] glass-strong rounded-3xl px-4 py-4 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-        <div class="flex-1 text-center sm:text-left min-w-0">
-          <h1 id="dockTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-snug break-words">
-            Sardor seni QorYulduz archasiga chaqirdi ✨
-          </h1>
-          <p id="dockSubtitle" class="text-xs text-slate-300 mt-1 leading-relaxed break-words">
-            15 ta savolga javob ber, darajangni bil va archaga o'yinchoq os!
-          </p>
-        </div>
-        <div class="w-full sm:w-auto flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-center gap-2">
-          <input
-            id="guestNameInput"
-            type="text"
-            maxlength="22"
-            placeholder="Ismingiz..."
-            autocomplete="off"
-            class="w-full sm:w-40 min-h-[46px] bg-white/10 border border-white/20 focus:border-amber-300 focus:bg-white/15 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400 transition"
-          />
-          <button id="startQuizBtn" type="button" class="touch-btn btn-luxury w-full sm:w-auto rounded-xl px-5 py-3 text-sm font-extrabold whitespace-nowrap flex items-center justify-center">
-            Boshlash ✨
-          </button>
+    <div class="space-y-3">
+      <div>
+        <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Orqa fon sahnasi</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-theme="theme-aurora" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/10 border border-amber-400 text-amber-200">🌌 Shimol yog'dusi</button>
+          <button type="button" data-theme="theme-royal" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">👑 Oltin saroy</button>
+          <button type="button" data-theme="theme-cosmos" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">🪐 Muzli koinot</button>
+          <button type="button" data-theme="theme-forest" class="theme-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">🌲 Qishki o'rmon</button>
         </div>
       </div>
-    </section>
+      <div>
+        <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Chiroqlar rejimi</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-light="classic" class="light-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/10 border border-cyan-400 text-cyan-200">✨ Klassik</button>
+          <button type="button" data-light="party" class="light-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">⚡ Tezkor</button>
+          <button type="button" data-light="calm" class="light-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">🕯️ Mayin</button>
+          <button type="button" data-light="gold" class="light-opt touch-target text-xs font-semibold rounded-xl px-2.5 py-2 bg-white/5 border border-white/10 text-slate-200">🌟 Oltin nur</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[11px] font-semibold text-slate-300 mb-1.5">Archa uchi bezagi</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-topper="star" class="topper-opt touch-target text-base rounded-xl py-1.5 bg-white/10 border border-amber-400">⭐</button>
+          <button type="button" data-topper="snow" class="topper-opt touch-target text-base rounded-xl py-1.5 bg-white/5 border border-white/10">❄️</button>
+          <button type="button" data-topper="crown" class="topper-opt touch-target text-base rounded-xl py-1.5 bg-white/5 border border-white/10">👑</button>
+          <button type="button" data-topper="heart" class="topper-opt touch-target text-base rounded-xl py-1.5 bg-white/5 border border-white/10">💖</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== 5. QUIZ MODAL ==================== -->
-  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-2.5 sm:p-5">
-    <div class="glass-strong mobile-modal-card rounded-3xl p-4 sm:p-6 animate-modal relative">
-      <!-- Active Question View -->
-      <div id="quizQuestionView">
-        <!-- Top Bar -->
+  <!-- ==================== 2. MARKAZIY INTERAKTIV ARCHA SAHNASI ==================== -->
+  <main id="treeStage" class="relative z-10 flex-1 w-full max-w-[100vw] flex items-center justify-center py-2 overflow-hidden min-h-[290px] sm:min-h-[420px]">
+    <!-- Orqadagi iliq nur -->
+    <div class="absolute w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+
+    <div id="treeTransformBox" class="origin-center transition-transform duration-150 ease-out flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
+      <svg id="treeSvg" viewBox="0 0 420 530" class="h-[44dvh] sm:h-[58dvh] min-h-[260px] max-h-[540px] w-auto max-w-[92vw] drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]">
+        <defs>
+          <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="55%" stop-color="#047857" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </linearGradient>
+          <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#059669" />
+            <stop offset="60%" stop-color="#065f46" />
+            <stop offset="100%" stop-color="#022c22" />
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#451a03" />
+            <stop offset="50%" stop-color="#78350f" />
+            <stop offset="100%" stop-color="#451a03" />
+          </linearGradient>
+          <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#991b1b" />
+            <stop offset="50%" stop-color="#dc2626" />
+            <stop offset="100%" stop-color="#7f1d1d" />
+          </linearGradient>
+        </defs>
+
+        <!-- Qorli yer soyasi -->
+        <ellipse cx="210" cy="498" rx="115" ry="16" fill="rgba(226, 232, 240, 0.16)" />
+        <ellipse cx="210" cy="496" rx="82" ry="10" fill="rgba(255, 255, 255, 0.25)" />
+
+        <!-- Tuvak va Tana -->
+        <rect x="192" y="415" width="36" height="44" rx="4" fill="url(#trunkGrad)" />
+        <path d="M168 450 L252 450 L242 496 L178 496 Z" fill="url(#potGrad)" />
+        <rect x="163" y="444" width="94" height="10" rx="5" fill="#fbbf24" />
+
+        <!-- Archa shoxlari (4 qavat) -->
+        <path d="M210 315 L82 432 Q210 452 338 432 Z" fill="url(#treeGrad2)" />
+        <path d="M210 230 L102 342 Q210 360 318 342 Z" fill="url(#treeGrad1)" />
+        <path d="M210 150 L124 252 Q210 268 296 252 Z" fill="url(#treeGrad2)" />
+        <path d="M210 76 L148 166 Q210 180 272 166 Z" fill="url(#treeGrad1)" />
+
+        <!-- Zarhal girlyanda lentalari -->
+        <path d="M158 156 Q210 182 262 156" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M134 240 Q210 274 286 240" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M112 328 Q210 366 308 328" fill="none" stroke="rgba(253, 224, 71, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+        <path d="M94 416 Q210 456 326 416" fill="none" stroke="rgba(244, 114, 182, 0.55)" stroke-width="3" stroke-dasharray="6 4" />
+
+        <!-- Jonli chiroqlar qatlami -->
+        <g id="treeLightsLayer"></g>
+
+        <!-- Archa uchi bezagi -->
+        <g id="treeTopperLayer" transform="translate(210, 62)" class="topper-anim"></g>
+
+        <!-- Do'stlar osgan o'yinchoqlar qatlami -->
+        <g id="ornamentsLayer"></g>
+      </svg>
+    </div>
+
+    <!-- Kattalashtirish tugmalari -->
+    <div class="absolute right-3 bottom-3 flex flex-col gap-1.5 z-20">
+      <button id="zoomInBtn" type="button" aria-label="Kattalashtirish" class="glass-pill w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg">+</button>
+      <button id="zoomOutBtn" type="button" aria-label="Kichiklashtirish" class="glass-pill w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg">−</button>
+      <button id="resetZoomBtn" type="button" aria-label="Asl holat" class="glass-pill w-10 h-10 rounded-xl flex items-center justify-center text-cyan-200 text-sm font-bold">↺</button>
+    </div>
+
+    <!-- Mobil yordamchi yozuv -->
+    <div class="absolute left-3 bottom-3 glass-pill rounded-full px-3 py-1 text-[11px] text-slate-300 pointer-events-none max-w-[70vw] truncate">
+      👆 O'yinchoqni bosing yoki archa ustiga ikki marta bosing
+    </div>
+  </main>
+
+  <!-- ==================== 3. PASTKI HARAKAT PANELI (DOIM KO'RINIB TURADI) ==================== -->
+  <section class="relative z-20 w-full max-w-[100vw] px-3 pb-4 sm:px-6 sm:pb-6 flex justify-center">
+    <div class="glass-card w-full max-w-[560px] rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <div class="flex-1 text-center sm:text-left min-w-0">
+        <h1 id="dockTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-snug break-words">
+          Parviz seni QorYulduz archasiga chaqirdi ✨
+        </h1>
+        <p id="dockSubtitle" class="text-xs text-slate-300 mt-1 leading-relaxed break-words">
+          Savollarga sirli tarzda javob ber, uni qanchalik bilishingni tekshir va archaga o'yinchoq os!
+        </p>
+      </div>
+      <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <input
+          id="guestNameInput"
+          type="text"
+          maxlength="24"
+          placeholder="Ismingiz..."
+          autocomplete="off"
+          class="touch-target w-full sm:w-40 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400"
+        />
+        <button id="startQuizBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-5 py-2.5 text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1">
+          <span>Boshladik</span>
+          <span>🚀</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SIRLI VIKTORINA MODALI ==================== -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3">
+    <div class="glass-card w-full max-w-[520px] max-h-[90dvh] overflow-y-auto custom-scroll rounded-3xl p-4 sm:p-6 animate-pop">
+      <div id="quizActiveView">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-            <span id="quizProgressBadge" class="text-xs font-bold bg-white/10 border border-white/15 text-cyan-200 px-2.5 py-1 rounded-full">1 / 10 savol</span>
-            <span id="quizCategoryBadge" class="text-[11px] font-semibold bg-amber-400/15 border border-amber-400/30 text-amber-200 px-2.5 py-1 rounded-full">Shaxsiyat</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="quizProgressBadge" class="text-xs font-bold bg-white/10 border border-white/15 text-cyan-200 px-2.5 py-1 rounded-full">1 / 10</span>
+            <span id="quizCatBadge" class="text-[11px] font-semibold bg-amber-400/15 border border-amber-400/30 text-amber-200 px-2.5 py-1 rounded-full">Do'stlik</span>
           </div>
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">🔒 Sirli tekshiruv</span>
-            <button id="closeQuizBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-slate-400">🔒 Sirli tekshiruv</span>
+            <button id="closeQuizBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-4 sm:mb-5">
-          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-300 to-amber-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-4">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-300 to-amber-500 transition-all duration-300" style="width: 10%;"></div>
         </div>
 
-        <!-- Question Text -->
-        <h2 id="quizQuestionText" class="font-display font-bold text-base sm:text-xl text-white leading-snug mb-4 sm:mb-5 break-words">
+        <h2 id="quizQuestionText" class="font-display font-bold text-base sm:text-xl text-white leading-snug mb-4 break-words">
           Savol matni...
         </h2>
 
-        <!-- Options -->
-        <div id="quizOptions" class="space-y-2.5"></div>
+        <div id="quizOptionsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Suspenseful Calculation View -->
-      <div id="quizCalcView" class="hidden py-10 flex-col items-center justify-center text-center">
+      <div id="quizLoadingView" class="hidden py-10 flex-col items-center justify-center text-center">
         <div class="w-14 h-14 rounded-full border-4 border-white/15 border-t-amber-400 animate-spin mb-4"></div>
-        <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Natija hisoblanmoqda... ✨</h3>
-        <p id="quizCalcSub" class="text-xs sm:text-sm text-slate-300 mt-1">Javoblaringiz tekshirilmoqda</p>
+        <h3 class="font-display font-extrabold text-lg text-white">Natija hisoblanmoqda... ✨</h3>
+        <p id="quizLoadingSub" class="text-xs text-slate-300 mt-1">Javoblaringiz tekshirilmoqda</p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 6. RESULT & CUSTOM ORNAMENT STUDIO MODAL ==================== -->
-  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-2.5 sm:p-5 overflow-y-auto">
-    <div class="glass-strong mobile-modal-card rounded-3xl p-4 sm:p-6 animate-modal my-auto custom-scroll">
-      <!-- Score & Verdict Header -->
+  <!-- ==================== 5. NATIJA VA O'YINCHOQ STUDIYASI MODALI ==================== -->
+  <div id="studioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-3">
+    <div class="glass-card w-full max-w-[540px] max-h-[90dvh] overflow-y-auto custom-scroll rounded-3xl p-4 sm:p-6 animate-pop">
+      <!-- Natija va Hukm -->
       <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 mb-4">
-        <div class="flex items-center gap-3 sm:gap-4">
-          <!-- Animated SVG Percentage Ring -->
-          <div class="relative w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div class="relative w-16 h-16 flex-shrink-0">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 64 64">
               <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5.5" />
-              <circle id="scoreRingCircle" cx="32" cy="32" r="27" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition: stroke-dashoffset 1s ease;" />
+              <circle id="scoreRingCircle" cx="32" cy="32" r="27" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" style="transition: stroke-dashoffset 0.9s ease;" />
             </svg>
-            <div id="scorePercentText" class="absolute inset-0 flex items-center justify-center font-display font-extrabold text-xs sm:text-sm text-amber-300">0%</div>
+            <div id="scorePercentLabel" class="absolute inset-0 flex items-center justify-center font-display font-extrabold text-sm text-amber-300">0%</div>
           </div>
           <div class="flex-1 min-w-0">
-            <div id="resultRankBadge" class="inline-block text-[11px] sm:text-xs font-extrabold bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">
-              Haqiqiy sirdosh 🔥
-            </div>
-            <h3 id="resultScoreTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight break-words">2 / 10 to'g'ri javob</h3>
+            <span id="resultRankPill" class="inline-block text-[11px] font-extrabold bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-full mb-1">Natija</span>
+            <h3 id="resultScoreHeading" class="font-display font-extrabold text-base sm:text-lg text-white leading-tight">0 / 10 to'g'ri javob</h3>
           </div>
         </div>
-        <!-- Dramatic Personalized Verdict -->
-        <p id="resultVerdictText" class="mt-3 text-xs sm:text-sm font-semibold text-amber-100 bg-black/25 border border-white/10 rounded-xl px-3 py-2.5 leading-snug break-words">
-          Natija xulosasi...
+
+        <p id="resultVerdictBox" class="mt-3 text-xs sm:text-sm font-semibold text-amber-100 bg-black/30 border border-white/10 rounded-xl px-3 py-2.5 leading-snug break-words">
+          Xulosa...
         </p>
 
-        <!-- Expandable Review Answers Accordion -->
         <div class="mt-3">
-          <button id="toggleReviewBtn" type="button" class="touch-btn w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 flex items-center justify-between transition">
+          <button id="toggleReviewBtn" type="button" class="touch-target w-full text-xs font-bold text-cyan-200 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 flex items-center justify-between">
             <span>🔍 Javoblarni tekshirish</span>
-            <span id="reviewChevron">▾</span>
+            <span id="reviewArrow">▾</span>
           </button>
-          <div id="reviewAnswersList" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
+          <div id="reviewAnswersBox" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </div>
 
-      <!-- Live Ornament Preview + Shape & Color Studio -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-center mb-4">
-        <div class="flex flex-col items-center justify-center bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-4">
-          <svg id="studioPreviewSvg" viewBox="-26 -26 52 52" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.35)]"></svg>
-          <span id="studioPreviewName" class="mt-1.5 text-xs font-bold text-white bg-slate-900/70 px-2.5 py-0.5 rounded-full border border-white/15 max-w-full truncate">Ism</span>
+      <!-- O'yinchoq Dizayneri -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center mb-4">
+        <div class="flex flex-col items-center justify-center bg-white/5 border border-white/10 rounded-2xl p-3">
+          <svg id="previewOrnamentSvg" viewBox="-26 -26 52 52" class="w-16 h-16 drop-shadow-[0_0_14px_rgba(255,255,255,0.35)]"></svg>
+          <span id="previewOrnamentName" class="mt-1.5 text-xs font-bold text-white bg-slate-900/80 px-2.5 py-0.5 rounded-full border border-white/15 max-w-full truncate">Ism</span>
         </div>
 
-        <div class="sm:col-span-2 space-y-3 min-w-0">
+        <div class="sm:col-span-2 space-y-3">
           <div>
             <div class="text-[11px] font-semibold text-slate-300 mb-1.5">1. O'yinchoq shakli (8 xil)</div>
-            <div id="shapePicker" class="grid grid-cols-4 gap-1.5"></div>
+            <div id="shapeGrid" class="grid grid-cols-4 gap-1.5"></div>
           </div>
           <div>
-            <div class="text-[11px] font-semibold text-slate-300 mb-1.5">2. Rangi (8 xil)</div>
-            <div id="colorPicker" class="grid grid-cols-4 sm:flex sm:flex-wrap gap-2 place-items-center sm:place-items-start"></div>
+            <div class="text-[11px] font-semibold text-slate-300 mb-1.5">2. O'yinchoq rangi (8 xil)</div>
+            <div id="colorGrid" class="grid grid-cols-4 sm:flex sm:flex-wrap gap-2 place-items-center sm:place-items-start"></div>
           </div>
         </div>
       </div>
 
-      <!-- Wish Input & Quick Chips -->
+      <!-- Tilak -->
       <div class="mb-4">
         <div class="text-[11px] font-semibold text-slate-300 mb-1.5">3. Yangi yil tilagingiz</div>
-        <textarea id="wishTextarea" rows="2" maxlength="140" placeholder="Samimiy Yangi yil tilagingizni yozing..." class="w-full bg-white/10 border border-white/15 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400 resize-none mb-2"></textarea>
-        <div id="wishChips" class="flex flex-wrap gap-1.5"></div>
+        <textarea id="wishInput" rows="2" maxlength="140" placeholder="Samimiy Yangi yil tilagingizni yozing..." class="w-full bg-white/10 border border-white/15 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400 resize-none mb-2"></textarea>
+        <div id="quickWishesBox" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <button id="hangOrnamentBtn" type="button" class="touch-btn btn-luxury w-full py-3.5 rounded-xl font-display font-extrabold text-base">
+      <button id="hangOrnamentBtn" type="button" class="btn-gold touch-target w-full py-3.5 rounded-xl font-display font-extrabold text-base">
         Archaga osish! 🎄✨
       </button>
     </div>
   </div>
 
-  <!-- ==================== 7. ORNAMENT WISH CARD MODAL ==================== -->
-  <div id="wishCardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-2.5 sm:p-4">
-    <div class="glass-strong mobile-modal-card max-w-sm rounded-3xl p-5 sm:p-6 text-center animate-modal relative">
-      <button id="closeWishCardBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">✕</button>
-      <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-2 flex items-center justify-center">
-        <svg id="wishCardSvg" viewBox="-26 -26 52 52" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_16px_rgba(255,255,255,0.4)]"></svg>
+  <!-- ==================== 6. DO'ST O'YINCHOG'I VA JAVOBLARI MODALI ==================== -->
+  <div id="ornamentDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
+    <div class="glass-card w-full max-w-sm max-h-[88dvh] overflow-y-auto custom-scroll rounded-3xl p-5 text-center animate-pop relative">
+      <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+      <div class="w-16 h-16 mx-auto mb-2 flex items-center justify-center">
+        <svg id="detailOrnamentSvg" viewBox="-26 -26 52 52" class="w-16 h-16"></svg>
       </div>
-      <h3 id="wishCardName" class="font-display font-extrabold text-lg sm:text-xl text-white break-words"></h3>
-      <div class="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-3.5">
-        <span id="wishCardScore" class="text-xs font-bold bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 px-2.5 py-0.5 rounded-full"></span>
-        <span id="wishCardRank" class="text-xs font-bold bg-amber-400/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full"></span>
+      <h3 id="detailFriendName" class="font-display font-extrabold text-lg text-white break-words"></h3>
+      <div class="flex items-center justify-center flex-wrap gap-1.5 mt-1.5 mb-3">
+        <span id="detailScoreBadge" class="text-xs font-bold bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 px-2.5 py-0.5 rounded-full"></span>
+        <span id="detailRankBadge" class="text-xs font-bold bg-amber-400/20 border border-amber-400/35 text-amber-200 px-2.5 py-0.5 rounded-full"></span>
       </div>
-      <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-100 italic leading-relaxed mb-3.5 break-words">
-        "<span id="wishCardText"></span>"
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-xs sm:text-sm text-slate-100 italic leading-relaxed mb-3 break-words">
+        "<span id="detailWishText"></span>"
       </div>
-      <!-- Owner Inspection: Friend's Quiz Answers Breakdown -->
-      <div id="wishCardAnswersWrap" class="hidden text-left mb-3.5">
-        <button id="toggleFriendAnswersBtn" type="button" class="touch-btn w-full text-xs font-bold text-cyan-200 hover:text-cyan-100 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between transition">
+
+      <div id="detailAnswersSection" class="hidden text-left mb-3">
+        <button id="toggleFriendAnswersBtn" type="button" class="touch-target w-full text-xs font-bold text-cyan-200 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between">
           <span>🔍 Javoblarini ko'rish</span>
-          <span id="friendAnswersChevron">▾</span>
+          <span id="friendAnswersArrow">▾</span>
         </button>
-        <div id="friendAnswersList" class="hidden mt-2 space-y-2 max-h-40 overflow-y-auto custom-scroll pr-1"></div>
+        <div id="friendAnswersBox" class="hidden mt-2 space-y-2 max-h-44 overflow-y-auto custom-scroll pr-1"></div>
       </div>
-      <button id="likeWishBtn" type="button" class="touch-btn glass-pill w-full py-2.5 rounded-xl text-sm font-bold text-rose-300 hover:text-rose-200 flex items-center justify-center gap-2 active:scale-95">
-        <span>❤️</span>
-        <span>Tabriklash</span>
-        <span id="wishCardLikes" class="bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs px-2 py-0.5 rounded-full">0</span>
+
+      <button id="likeOrnamentBtn" type="button" class="glass-pill touch-target w-full py-2.5 rounded-xl text-sm font-bold text-rose-300 flex items-center justify-center gap-2">
+        <span>❤️ Tabriklash</span>
+        <span id="detailLikesCount" class="bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs px-2 py-0.5 rounded-full">0</span>
       </button>
     </div>
   </div>
 
-  <!-- ==================== 8. LEADERBOARD & WISHES DRAWER ==================== -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center sm:justify-end bg-slate-950/65 backdrop-blur-sm p-2.5 sm:p-0">
-    <div class="glass-strong w-[calc(100vw-20px)] sm:w-full max-w-md h-[88dvh] sm:h-full rounded-3xl sm:rounded-none p-4 sm:p-5 flex flex-col animate-modal">
-      <div class="flex items-center justify-between mb-3.5">
-        <div class="min-w-0 pr-2">
+  <!-- ==================== 7. REYTING VA TILAKLAR DRAWER ==================== -->
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center sm:justify-end bg-slate-950/75 backdrop-blur-sm p-3 sm:p-0">
+    <div class="glass-card w-full sm:max-w-md h-[86dvh] sm:h-full rounded-3xl sm:rounded-none p-4 sm:p-5 flex flex-col animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <div>
           <h2 class="font-display font-extrabold text-base sm:text-lg text-white">🏆 Reyting & Tilaklar</h2>
-          <p class="text-[11px] sm:text-xs text-slate-400">Do'stni bossangiz, uning o'yinchog'i ko'rsatiladi</p>
+          <p class="text-[11px] text-slate-400">Do'stni bossangiz, uning javoblari va tilagi ochiladi</p>
         </div>
-        <button id="closeLeaderboardBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
+        <button id="closeLeaderboardBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
       </div>
       <div id="leaderboardList" class="flex-1 overflow-y-auto custom-scroll space-y-2.5 pr-1"></div>
     </div>
   </div>
 
-  <!-- ==================== 9. 3-STEP CREATOR STUDIO MODAL ==================== -->
-  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-2.5 sm:p-5 overflow-y-auto">
-    <div class="glass-strong mobile-modal-card max-w-2xl rounded-3xl p-4 sm:p-6 animate-modal my-auto flex flex-col">
-      <!-- Header -->
-      <div class="flex items-center justify-between gap-2 mb-3.5">
+  <!-- ==================== 8. 3 BOSQICHLI SHAXSIY ARCHA YARATISH STUDIYASI ==================== -->
+  <div id="creatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3">
+    <div class="glass-card w-full max-w-[600px] max-h-[90dvh] overflow-y-auto custom-scroll rounded-3xl p-4 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-3">
         <div class="min-w-0">
           <h2 class="font-display font-extrabold text-base sm:text-xl text-white truncate">🎄 O'z QorYulduzingni Yarat</h2>
-          <p id="creatorStepSub" class="text-[11px] sm:text-xs text-slate-300 truncate">1-bosqich: Ism va sehrli muhitni tanla</p>
+          <p id="creatorStepSubtitle" class="text-[11px] sm:text-xs text-slate-300">1-bosqich: Ismingni yoz</p>
         </div>
-        <button id="closeCreatorBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
+        <button id="closeCreatorBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm flex-shrink-0">✕</button>
       </div>
 
-      <!-- Step Indicators -->
+      <!-- Bosqich indikatori -->
       <div class="grid grid-cols-3 gap-2 mb-4">
-        <div id="stepInd1" class="h-1.5 rounded-full bg-amber-400"></div>
-        <div id="stepInd2" class="h-1.5 rounded-full bg-white/15"></div>
-        <div id="stepInd3" class="h-1.5 rounded-full bg-white/15"></div>
+        <div id="cBar1" class="h-1.5 rounded-full bg-amber-400"></div>
+        <div id="cBar2" class="h-1.5 rounded-full bg-white/15"></div>
+        <div id="cBar3" class="h-1.5 rounded-full bg-white/15"></div>
       </div>
 
-      <!-- STEP 1: Name & Aesthetics -->
-      <div id="creatorStep1" class="space-y-3.5 overflow-y-auto custom-scroll pr-0.5">
+      <!-- 1-BOSQICH: ISM -->
+      <div id="creatorStep1" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-200 mb-1.5">Sening isming</label>
-          <input id="creatorNameInput" type="text" maxlength="22" placeholder="Masalan: Jasur yoki Madina" class="w-full min-h-[46px] bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-base text-white placeholder-slate-400" />
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">Sening isming (savollar avtomatik senga moslashadi)</label>
+          <input id="creatorNameInput" type="text" maxlength="24" placeholder="Masalan: Dilsuz, Jasur yoki Madina" class="touch-target w-full bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400" />
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-200 mb-1.5">Orqa fon sahnasi</label>
-          <div id="creatorSceneGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3 text-xs text-slate-300 leading-relaxed">
+          💡 Masalan, ismingizni <b>Dilsuz</b> deb yozsangiz, do'stlaringizga savollar <i>"Dilsuzga nima ko'proq yoqadi?"</i> ko'rinishida chiqadi va ularning javoblari jonli tarzda archangizga kelib tushadi!
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-200 mb-1.5">Archa chiroqlari</label>
-            <div id="creatorLightGrid" class="grid grid-cols-2 gap-1.5"></div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-200 mb-1.5">Archa uchi bezagi</label>
-            <div id="creatorTopperGrid" class="grid grid-cols-2 gap-1.5"></div>
-          </div>
-        </div>
-
-        <button id="creatorNextTo2" type="button" class="touch-btn btn-luxury w-full py-3 rounded-xl font-display font-extrabold text-sm">
-          Keyingi bosqich: Savollar →
+        <button id="toStep2Btn" type="button" class="btn-gold touch-target w-full py-3 rounded-xl font-display font-extrabold text-sm">
+          Keyingi bosqich: Savollarni tanlash →
         </button>
       </div>
 
-      <!-- STEP 2: 25-Question Bank + Custom Questions -->
-      <div id="creatorStep2" class="hidden flex-col flex-1 overflow-hidden min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs text-slate-300 font-semibold">Savollar:</span>
-            <button data-qcount="5" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">5 ta</button>
-            <button data-qcount="10" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-amber-400/25 border border-amber-400 text-amber-200 font-bold">10 ta</button>
-            <button data-qcount="15" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">15 ta</button>
+      <!-- 2-BOSQICH: 25 TALIK SAVOLLAR BAZASI -->
+      <div id="creatorStep2" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs text-slate-300 font-semibold">Soni:</span>
+            <button type="button" data-qcount="5" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">5 ta</button>
+            <button type="button" data-qcount="10" class="qcount-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-amber-400/25 border border-amber-400 text-amber-200 font-bold">10 ta</button>
           </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button id="randomFillBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-400/30">🎲 Tasodifiy</button>
-            <button id="addCustomQBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/35 text-emerald-200 hover:bg-emerald-400/30">+ Savol</button>
+          <div class="flex items-center gap-1.5">
+            <button id="randomQuestionsBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-cyan-400/20 border border-cyan-400/35 text-cyan-200">🎲 Tasodifiy to'ldirish</button>
+            <button id="addCustomQuestionBtn" type="button" class="min-h-[36px] text-xs px-2.5 py-1 rounded-lg bg-emerald-400/20 border border-emerald-400/35 text-emerald-200">+ O'z savolingiz</button>
           </div>
         </div>
 
-        <div id="creatorQuestionsContainer" class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-0.5 mb-3.5 max-h-[44dvh]"></div>
+        <p class="text-[11px] text-slate-400">O'zingizga mos to'g'ri javobni belgilang (yashil ramka):</p>
 
-        <div class="flex gap-2">
-          <button id="creatorBackTo1" type="button" class="touch-btn glass-pill px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-200 flex-shrink-0">← Orqaga</button>
-          <button id="creatorFinishBtn" type="button" class="touch-btn btn-luxury flex-1 py-3 rounded-xl font-display font-extrabold text-xs sm:text-sm min-w-0">
-            QorYulduzni yaratish ✨
+        <div id="creatorQuestionsList" class="space-y-3 max-h-[46dvh] overflow-y-auto custom-scroll pr-1"></div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="backToStep1Btn" type="button" class="glass-pill touch-target px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-slate-200">← Orqaga</button>
+          <button id="saveTreeBtn" type="button" class="btn-gold touch-target flex-1 py-3 rounded-xl font-display font-extrabold text-xs sm:text-sm">
+            Archani yaratish va Silka olish ✨
           </button>
         </div>
       </div>
 
-      <!-- STEP 3: Share Created Tree -->
-      <div id="creatorStep3" class="hidden flex-col items-center text-center py-2 min-w-0">
-        <div class="text-4xl sm:text-5xl mb-2">✨🎄🎆</div>
-        <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Sening QorYulduzing tayyor!</h3>
-        <p class="text-xs sm:text-sm text-slate-300 mt-1 mb-4 max-w-md leading-relaxed">
-          Quyidagi havolani do'stlaringga yubor. Ular sening savollaringga sirli tarzda javob berib, yakunda seni qanchalik bilishini ko'rishadi va archangga o'yinchoq osishadi!
+      <!-- 3-BOSQICH: TAYYOR SILKA VA ULASHISH -->
+      <div id="creatorStep3" class="hidden flex-col items-center text-center py-2">
+        <div class="text-4xl mb-2">✨🎄🎆</div>
+        <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Sening QorYulduz archang tayyor!</h3>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1 mb-4 leading-relaxed">
+          Quyidagi havolani do'stlaringga tashla. Ular testni yechib archaga o'yinchoq osgan zahoti, natijasi sening archangda jonli ko'rinadi!
         </p>
 
-        <div class="w-full bg-white/10 border border-white/20 rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4 min-w-0">
-          <input id="shareUrlInput" type="text" readonly class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-cyan-200 px-2 py-1.5 outline-none break-all" />
-          <button id="copyShareUrlBtn" type="button" class="touch-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition whitespace-nowrap flex-shrink-0">
+        <div class="w-full bg-white/10 border border-white/20 rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mb-4">
+          <input id="shareLinkInput" type="text" readonly class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm text-cyan-200 px-2 py-1.5 outline-none" />
+          <button id="copyLinkBtn" type="button" class="touch-target bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap">
             Nusxalash 📋
           </button>
         </div>
 
         <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <a id="telegramShareLink" href="#" target="_blank" rel="noopener noreferrer" class="touch-btn bg-[#229ED9] hover:bg-[#1d8ec4] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition flex items-center justify-center gap-1.5">
+          <a id="tgShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="touch-target bg-[#229ED9] text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-1.5">
             <span>✈️</span>
             <span>Telegramda ulashish</span>
           </a>
-          <button id="testAsFriendBtn" type="button" class="touch-btn btn-luxury py-3 rounded-xl text-xs sm:text-sm font-extrabold">
+          <button id="testAsFriendBtn" type="button" class="btn-gold touch-target py-3 rounded-xl text-xs font-extrabold">
             Do'st sifatida sinash 👀
           </button>
-          <button id="viewMyNewTreeBtn" type="button" class="touch-btn glass-pill py-3 rounded-xl text-xs sm:text-sm font-bold text-white">
+          <button id="goToMyTreeBtn" type="button" class="glass-pill touch-target py-3 rounded-xl text-xs font-bold text-white">
             Archamni ko'rish 🎄
           </button>
         </div>
@@ -540,53 +573,1211 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] text-center glass-strong text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border border-amber-400/40 shadow-xl"></div>
-<!-- ... existing code ... -->
-    function renderQuestion() {
-      const total = appConfig.questions.length;
-      const item = appConfig.questions[quizIdx];
+  <!-- Toast xabarnoma -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] text-center glass-card text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border border-amber-400/40"></div>
 
-      document.getElementById("quizProgressBadge").textContent = `${quizIdx + 1} / ${total} savol`;
-      document.getElementById("quizCategoryBadge").textContent = item.cat || "Do'stlik";
-      document.getElementById("quizProgressBar").style.width = `${((quizIdx + 1) / total) * 100}%`;
-      document.getElementById("quizQuestionText").textContent = formatQuestionText(item.q, appConfig.ownerName);
+  <script>
+    (function () {
+      "use strict";
 
-      const wrap = document.getElementById("quizOptions");
-      wrap.innerHTML = "";
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "touch-btn w-full text-left bg-white/10 hover:bg-white/20 border border-white/15 hover:border-cyan-300/60 rounded-2xl px-4 py-3.5 text-sm sm:text-base font-semibold text-white transition active:scale-[0.98] break-words";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => handleAnswer(i, btn));
-        wrap.appendChild(btn);
+      /* ==================== 1. FIREBASE CONFIG & XAVFSIZ ULANISH ==================== */
+      const firebaseConfig = {
+        apiKey: "AIzaSyB3UCh0DFpskL69GhJU8BCjtov-Ii2nD3M",
+        authDomain: "qoryulduz.firebaseapp.com",
+        projectId: "qoryulduz",
+        storageBucket: "qoryulduz.firebasestorage.app",
+        messagingSenderId: "125409535833",
+        appId: "1:125409535833:web:eebfc1ab2b5025710b0e48"
+      };
+
+      let db = null;
+      let isFirebaseReady = false;
+
+      function updateDbStatus(online, label) {
+        const dot = document.getElementById("dbStatusDot");
+        const txt = document.getElementById("dbStatusText");
+        if (dot) dot.textContent = online ? "🟢" : "🟡";
+        if (txt) txt.textContent = label || (online ? "Jonli baza" : "Lokal rejim");
+      }
+
+      try {
+        if (window.firebase && !firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+          db = firebase.firestore();
+          isFirebaseReady = true;
+          updateDbStatus(true, "Jonli baza");
+        } else if (window.firebase && firebase.apps.length) {
+          db = firebase.firestore();
+          isFirebaseReady = true;
+          updateDbStatus(true, "Jonli baza");
+        } else {
+          updateDbStatus(false, "Lokal rejim");
+        }
+      } catch (err) {
+        console.warn("Firebase ulanish xatosi, lokal rejim yoqildi:", err);
+        isFirebaseReady = false;
+        updateDbStatus(false, "Lokal rejim");
+      }
+
+      /* ==================== 2. 25 TALIK O'ZBEKCHA SAVOLLAR BAZASI ==================== */
+      const QUESTION_BANK = [
+        { cat: "Sevimli", q: "{ism}ga qaysi taom ko'proq yoqadi?", options: ["Osh (Palov)", "Shashlik va kabob", "Somsa va manti", "Fast-food (Burger/Lavash)"], correct: 0 },
+        { cat: "Bo'sh vaqt", q: "{ism} bo'sh vaqtida ko'proq nima qiladi?", options: ["Telefon titkilaydi / Reels ko'radi", "Uxlaydi va dam oladi", "Do'stlar bilan aylanadi", "Sport yoki o'yin o'ynaydi"], correct: 0 },
+        { cat: "Xarakter", q: "{ism}ning eng kuchli jihati qaysi?", options: ["Hazilkashlik va quvnoqlik", "Sodiqlik va ishonchlilik", "Aqllilik va topqirlik", "Sabr-toqat va mehribonlik"], correct: 1 },
+        { cat: "Ichimlik", q: "{ism} qaysi ichimlikni ko'proq yaxshi ko'radi?", options: ["Issiq ko'k yoki qora choy", "Qahva (Coffee)", "Gazli salqin ichimliklar", "Tabiiy sharbatlar"], correct: 1 },
+        { cat: "Sayohat", q: "{ism} qayerga sayohat qilishni orzu qiladi?", options: ["Dubay yoki Turkiya", "Yevropa (Parij / Shveytsariya)", "Samarqand va Buxoro", "Tinch tog'li tabiat qo'yniga"], correct: 0 },
+        { cat: "Fasl", q: "{ism}ga yilning qaysi fasli ko'proq yoqadi?", options: ["Qish va Yangi yil", "Bahor", "Yoz", "Kuz"], correct: 0 },
+        { cat: "Odat", q: "{ism} uchrashuvga odatda qanday keladi?", options: ["Doim vaqtida yoki ertaroq", "5-10 daqiqa kechikib", "Eng oxirida shoshib", "Kayfiyatiga qarab"], correct: 1 },
+        { cat: "Kino", q: "{ism} qanday janrdagi filmlarni yoqtiradi?", options: ["Komediya (kulgili)", "Jangari va fantastika", "Detektiv va triller", "Hayotiy va romantik"], correct: 0 },
+        { cat: "Sovg'a", q: "{ism}ga Yangi yilda qaysi sovg'a ko'proq yoqadi?", options: ["Kutilmagan syurpriz", "Yangi gadjet yoki aksessuar", "Shirinliklar to'plami", "Naqd pul 🙂"], correct: 3 },
+        { cat: "Uyqu", q: "{ism} kechasi soat nechada uxlaydi?", options: ["22:00 – 23:00 da", "Yarim tunda (00:00 – 01:00)", "Soat 02:00 dan keyin", "Har kuni har xil"], correct: 1 },
+        { cat: "Rang", q: "{ism}ning eng sevimli rangi qaysi?", options: ["Qora", "Ko'k yoki moviy", "Oq yoki kulrang", "Yashil yoki qizil"], correct: 0 },
+        { cat: "Musiqa", q: "{ism} qanday musiqalarni ko'proq tinglaydi?", options: ["O'zbekcha zamonaviy xitlar", "Xorijiy rep va pop", "Sokin lirik qo'shiqlar", "Kayfiyatiga qarab hammasini"], correct: 3 },
+        { cat: "Jahli", q: "{ism}ning jahli chiqsa o'zini qanday tutadi?", options: ["Jim bo'lib qoladi", "Tez gapirib, tez tinchlanadi", "Hazilga burib yuboradi", "Yolg'iz qolishni xohlaydi"], correct: 1 },
+        { cat: "Sport", q: "{ism} qaysi sport turiga ko'proq qiziqadi?", options: ["Futbol", "Gym / Fitnes", "Voleybol yoki basketbol", "Sportdan ko'ra uxlash yaxshi 😄"], correct: 0 },
+        { cat: "Telefon", q: "{ism} telefonda eng ko'p qaysi ilovaga kiradi?", options: ["Telegram", "Instagram", "YouTube", "TikTok"], correct: 0 },
+        { cat: "Shirinlik", q: "{ism}ga qaysi shirinlik ko'proq yoqadi?", options: ["Shokolad va tort", "Muzqaymoq", "Milliy shirinliklar (pahlava)", "Shirinlik uncha yemaydi"], correct: 0 },
+        { cat: "Ob-havo", q: "{ism}ga qanday ob-havo yoqadi?", options: ["Laylak qor yog'ib turganda", "Quyoshli iliq kun", "Yomg'irli salqin havo", "Shabada esib turgan kecha"], correct: 0 },
+        { cat: "Do'stlik", q: "{ism} do'stlikda nimani eng ko'p qadrlaydi?", options: ["Rostgo'ylikni", "Og'ir kunda yonida turishni", "Hazilni tushunishni", "Sir saqlay olishni"], correct: 1 },
+        { cat: "Super kuch", q: "{ism}da super kuch bo'lsa, qaysi birini tanlardi?", options: ["Vaqt mashinasi", "Ko'rinmas bo'lib qolish", "Fikrlarni o'qish", "Istalgan joyga bir soniyada borish"], correct: 3 },
+        { cat: "Ertalab", q: "{ism} ertalab uyg'onganda birinchi nima qiladi?", options: ["Telefonini tekshiradi", "Yuz-qo'lini yuvib choy ichadi", "Yana 5 daqiqa uxlayman deydi", "Musiqa qo'yadi"], correct: 0 },
+        { cat: "Hayvon", q: "{ism}ga qaysi jonivor ko'proq yoqadi?", options: ["Mushukcha", "Kuchukcha", "Ot", "Qushlar"], correct: 0 },
+        { cat: "Pul", q: "{ism}da ko'p pul bo'lsa, birinchi nimaga sarflardi?", options: ["Ota-onasi va yaqinlariga", "Mashina yoki uy olishga", "Dunyo bo'ylab sayohatga", "Shaxsiy biznes ochishga"], correct: 0 },
+        { cat: "Qor", q: "{ism} qor yog'sa nima qilishni yaxshi ko'radi?", options: ["Qorbo'ron o'ynashni", "Issiq choy ichib derazadan qarashni", "Rasm va video olishni", "Qorbobo yasashni"], correct: 0 },
+        { cat: "Tilak", q: "{ism} 2027-yilda nimaga erishishni eng ko'p xohlaydi?", options: ["Katta muvaffaqiyat va daromadga", "Sayohat va yangi taassurotlarga", "O'qish yoki ishda yuqori pog'onaga", "Yaqinlari salomatligi va baxtiga"], correct: 3 },
+        { cat: "Sir", q: "{ism} ko'pchilikka bildirmaydigan odati qaysi?", options: ["O'z-o'zi bilan gaplashib qo'yadi", "Kechasi muzlatkichni ochadi", "Qo'shiq aytishni yaxshi ko'radi", "Hammaga yordam bergisi keladi"], correct: 1 }
+      ];
+
+      /* ==================== 3. O'YINCHOQLAR, SLOTLAR VA TILAKLAR ==================== */
+      const TREE_SLOTS = [
+        { x: 210, y: 132 },
+        { x: 175, y: 175 }, { x: 245, y: 175 },
+        { x: 155, y: 222 }, { x: 210, y: 218 }, { x: 265, y: 222 },
+        { x: 135, y: 274 }, { x: 185, y: 270 }, { x: 235, y: 270 }, { x: 285, y: 274 },
+        { x: 118, y: 326 }, { x: 165, y: 322 }, { x: 210, y: 326 }, { x: 255, y: 322 }, { x: 302, y: 326 },
+        { x: 102, y: 382 }, { x: 148, y: 378 }, { x: 192, y: 384 }, { x: 232, y: 384 }, { x: 274, y: 378 }, { x: 318, y: 382 },
+        { x: 125, y: 422 }, { x: 172, y: 424 }, { x: 248, y: 424 }, { x: 295, y: 422 }
+      ];
+
+      const ORNAMENT_SHAPES = [
+        { id: "bauble", label: "Shar", emoji: "🔮" },
+        { id: "star", label: "Yulduz", emoji: "⭐" },
+        { id: "heart", label: "Yurak", emoji: "❤️" },
+        { id: "gift", label: "Sovg'a", emoji: "🎁" },
+        { id: "bell", label: "Qo'ng'iroq", emoji: "🔔" },
+        { id: "snow", label: "Qor", emoji: "❄️" },
+        { id: "diamond", label: "Olmos", emoji: "💎" },
+        { id: "crown", label: "Toj", emoji: "👑" }
+      ];
+
+      const ORNAMENT_COLORS = [
+        "#ef4444", "#f59e0b", "#10b981", "#38bdf8",
+        "#a855f7", "#ec4899", "#eab308", "#f43f5e"
+      ];
+
+      const QUICK_WISHES = [
+        "Yangi yiling muborak! Doim baxtli bo'l ✨",
+        "2027-yilda barcha orzularing ushalsin! 🚀",
+        "Do'stligimiz abadiy bo'lsin, omad yor bo'lsin! 🎄",
+        "Sog'lik, quvonch va katta muvaffaqiyatlar tilayman! 👑"
+      ];
+
+      const DEMO_ORNAMENTS = [
+        { id: "d1", name: "Jasur", score: 9, total: 10, shape: "star", color: "#f59e0b", wish: "Yangi yilda barcha orzularing ushalsin do'stim!", likes: 4, answers: [] },
+        { id: "d2", name: "Madina", score: 8, total: 10, shape: "heart", color: "#ec4899", wish: "2027-yil eng baxtli yiling bo'lsin ✨", likes: 6, answers: [] },
+        { id: "d3", name: "Azizbek", score: 6, total: 10, shape: "gift", color: "#38bdf8", wish: "Omad va muvaffaqiyat doim hamrohing bo'lsin!", likes: 2, answers: [] }
+      ];
+
+      /* ==================== 4. ILOVA HOLATI (STATE) ==================== */
+      const urlParams = new URLSearchParams(window.location.search);
+      const treeIdFromUrl = urlParams.get("t");
+
+      let appState = {
+        treeId: treeIdFromUrl || "demo",
+        ownerName: "Parviz",
+        questions: QUESTION_BANK.slice(0, 10),
+        ornaments: [...DEMO_ORNAMENTS],
+        theme: "theme-aurora",
+        lightMode: "classic",
+        topper: "star"
+      };
+
+      let quizSession = {
+        guestName: "",
+        currentIndex: 0,
+        userAnswers: [],
+        score: 0,
+        selectedShape: "bauble",
+        selectedColor: "#ef4444"
+      };
+
+      let creatorDraft = {
+        ownerName: "",
+        questionCount: 10,
+        questions: []
+      };
+
+      let unsubscribeTree = null;
+      let unsubscribeOrnaments = null;
+
+      /* ==================== 5. YORDAMCHI FUNKSIYALAR ==================== */
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatQuestion(template, ownerName) {
+        const name = (ownerName || "Parviz").trim();
+        return String(template || "").replace(/\{ism\}/gi, name);
+      }
+
+      function generateShortId() {
+        const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+        let res = "";
+        for (let i = 0; i < 7; i++) {
+          res += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return res;
+      }
+
+      function getRankAndVerdict(score, total, ownerName) {
+        const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+        const name = ownerName || "do'stingiz";
+        if (pct <= 30) {
+          return {
+            pct,
+            rank: "Begona tanish 😅",
+            verdict: `Siz ${name}ni umuman tanimas ekansiz — unga yaqin emassiz 😅`
+          };
+        }
+        if (pct <= 60) {
+          return {
+            pct,
+            rank: "Yaxshi tanish 😉",
+            verdict: `Yaxshi tanishsiz, lekin ${name} haqida hali bilmaydigan narsalaringiz ko'p 😉`
+          };
+        }
+        if (pct <= 90) {
+          return {
+            pct,
+            rank: "Haqiqiy yaqin do'st 🔥",
+            verdict: `Zo'r natija! Siz ${name}ning haqiqiy yaqin do'stisiz 🔥`
+          };
+        }
+        return {
+          pct,
+          rank: "Qiyomatli do'st 👑",
+          verdict: `Dahshat! Siz ${name}ni ich-ichidan bilasiz — qiyomatli do'stsiz! 👑`
+        };
+      }
+
+      /* ==================== 6. FIRESTORE VA LOKAL XOTIRA BILAN ISHLASH ==================== */
+      function saveLocalTree(id, data) {
+        try {
+          localStorage.setItem("qy_tree_" + id, JSON.stringify(data));
+          localStorage.setItem("qy_my_tree_id", id);
+        } catch (e) {}
+      }
+
+      function getLocalTree(id) {
+        try {
+          const raw = localStorage.getItem("qy_tree_" + id);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function checkMyTreeButton() {
+        try {
+          const savedId = localStorage.getItem("qy_my_tree_id");
+          const btn = document.getElementById("myTreeBtn");
+          if (btn && savedId && savedId !== appState.treeId) {
+            btn.classList.remove("hidden");
+            btn.classList.add("flex");
+            btn.onclick = () => {
+              window.location.href = window.location.pathname + "?t=" + encodeURIComponent(savedId);
+            };
+          } else if (btn) {
+            btn.classList.add("hidden");
+            btn.classList.remove("flex");
+          }
+        } catch (e) {}
+      }
+
+      async function loadTreeData(treeId) {
+        if (unsubscribeTree) { try { unsubscribeTree(); } catch (e) {} }
+        if (unsubscribeOrnaments) { try { unsubscribeOrnaments(); } catch (e) {} }
+
+        if (!treeId || treeId === "demo") {
+          appState.treeId = "demo";
+          appState.ownerName = "Parviz";
+          appState.questions = QUESTION_BANK.slice(0, 10);
+          appState.ornaments = [...DEMO_ORNAMENTS];
+          renderAllUI();
+          checkMyTreeButton();
+          return;
+        }
+
+        appState.treeId = treeId;
+        const localCached = getLocalTree(treeId);
+        if (localCached) {
+          appState.ownerName = localCached.ownerName || "Do'stingiz";
+          appState.questions = localCached.questions || QUESTION_BANK.slice(0, 10);
+          appState.ornaments = localCached.ornaments || [];
+          renderAllUI();
+        }
+        checkMyTreeButton();
+
+        if (!isFirebaseReady || !db) {
+          updateDbStatus(false, "Lokal rejim");
+          return;
+        }
+
+        try {
+          const treeRef = db.collection("qoryulduz_trees").doc(treeId);
+
+          // Jonli listener: archa ma'lumotlari
+          unsubscribeTree = treeRef.onSnapshot(
+            (docSnap) => {
+              updateDbStatus(true, "Jonli baza");
+              if (docSnap.exists) {
+                const data = docSnap.data();
+                appState.ownerName = data.ownerName || "Do'stingiz";
+                if (Array.isArray(data.questions) && data.questions.length > 0) {
+                  appState.questions = data.questions;
+                }
+                renderAllUI();
+              } else if (!localCached) {
+                showToast("Bu havola topilmadi, yangi archa yaratishingiz mumkin!");
+              }
+            },
+            (err) => {
+              console.warn("Firestore tree snapshot xatosi:", err);
+              updateDbStatus(false, "Lokal rejim");
+            }
+          );
+
+          // Jonli listener: do'stlar osgan o'yinchoqlar (subcollection)
+          unsubscribeOrnaments = treeRef
+            .collection("ornaments")
+            .onSnapshot(
+              (querySnap) => {
+                updateDbStatus(true, "Jonli baza");
+                const list = [];
+                querySnap.forEach((doc) => {
+                  list.push({ id: doc.id, ...doc.data() });
+                });
+                list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                appState.ornaments = list;
+                renderAllUI();
+              },
+              (err) => {
+                console.warn("Firestore ornaments snapshot xatosi:", err);
+                updateDbStatus(false, "Lokal rejim");
+              }
+            );
+        } catch (err) {
+          console.warn("Firestore yuklashda xato:", err);
+          updateDbStatus(false, "Lokal rejim");
+        }
+      }
+
+      async function saveOrnamentToStore(ornamentObj) {
+        // Avval ekranda va lokal xotirada darhol ko'rsatamiz
+        appState.ornaments.push(ornamentObj);
+        renderAllUI();
+
+        if (appState.treeId !== "demo") {
+          const cached = getLocalTree(appState.treeId) || {
+            ownerName: appState.ownerName,
+            questions: appState.questions,
+            ornaments: []
+          };
+          cached.ornaments = [...appState.ornaments];
+          saveLocalTree(appState.treeId, cached);
+        }
+
+        if (isFirebaseReady && db && appState.treeId !== "demo") {
+          try {
+            await db
+              .collection("qoryulduz_trees")
+              .doc(appState.treeId)
+              .collection("ornaments")
+              .add(ornamentObj);
+            updateDbStatus(true, "Jonli baza");
+          } catch (err) {
+            console.warn("Firestore ornament saqlash xatosi:", err);
+            updateDbStatus(false, "Lokal rejim");
+          }
+        }
+      }
+
+      async function incrementOrnamentLike(ornament) {
+        ornament.likes = (ornament.likes || 0) + 1;
+        renderLeaderboard();
+        if (isFirebaseReady && db && appState.treeId !== "demo" && ornament.id) {
+          try {
+            await db
+              .collection("qoryulduz_trees")
+              .doc(appState.treeId)
+              .collection("ornaments")
+              .doc(ornament.id)
+              .update({ likes: ornament.likes });
+          } catch (e) {}
+        }
+      }
+
+      /* ==================== 7. SVG ARCHA VA CHIROQLAR CHIZISH ==================== */
+      function renderTreeLights() {
+        const layer = document.getElementById("treeLightsLayer");
+        if (!layer) return;
+        const points = [
+          [210, 110], [185, 145], [235, 145],
+          [160, 195], [210, 190], [260, 195],
+          [140, 248], [190, 245], [230, 245], [280, 248],
+          [120, 302], [170, 300], [210, 305], [250, 300], [300, 302],
+          [105, 360], [155, 355], [210, 362], [265, 355], [315, 360],
+          [120, 410], [180, 412], [240, 412], [300, 410]
+        ];
+        const palette = appState.lightMode === "gold"
+          ? ["#fde047", "#fbbf24", "#fef08a", "#f59e0b"]
+          : ["#ef4444", "#38bdf8", "#fde047", "#10b981", "#f472b6"];
+
+        const animClass = appState.lightMode === "party"
+          ? "bulb-anim bulb-fast"
+          : appState.lightMode === "calm"
+            ? "bulb-anim bulb-calm"
+            : "bulb-anim";
+
+        layer.innerHTML = points.map(([x, y], idx) => {
+          const c = palette[idx % palette.length];
+          const delay = ((idx % 5) * 0.3).toFixed(1);
+          return `<circle cx="${x}" cy="${y}" r="4.2" fill="${c}" class="${animClass}" style="animation-delay:${delay}s" />`;
+        }).join("");
+      }
+
+      function renderTreeTopper() {
+        const layer = document.getElementById("treeTopperLayer");
+        if (!layer) return;
+        if (appState.topper === "snow") {
+          layer.innerHTML = `<text x="0" y="8" text-anchor="middle" font-size="34">❄️</text>`;
+        } else if (appState.topper === "crown") {
+          layer.innerHTML = `<text x="0" y="8" text-anchor="middle" font-size="34">👑</text>`;
+        } else if (appState.topper === "heart") {
+          layer.innerHTML = `<text x="0" y="8" text-anchor="middle" font-size="34">💖</text>`;
+        } else {
+          layer.innerHTML = `
+            <polygon points="0,-24 7,-7 25,-7 10,4 16,22 0,11 -16,22 -10,4 -25,-7 -7,-7" fill="#fde047" stroke="#f59e0b" stroke-width="1.5" />
+          `;
+        }
+      }
+
+      function getOrnamentInnerSvg(shape, color) {
+        const c = color || "#ef4444";
+        switch (shape) {
+          case "star":
+            return `<polygon points="0,-16 4.5,-5 16,-5 7,2 10.5,14 0,7 -10.5,14 -7,2 -16,-5 -4.5,-5" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+          case "heart":
+            return `<path d="M0 13 C-16 2 -16 -12 -6 -12 C-2 -12 0 -8 0 -8 C0 -8 2 -12 6 -12 C16 -12 16 2 0 13 Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+          case "gift":
+            return `<rect x="-12" y="-11" width="24" height="22" rx="3" fill="${c}" stroke="#fff" stroke-width="1.5"/><line x1="0" y1="-11" x2="0" y2="11" stroke="#fde047" stroke-width="3"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#fde047" stroke-width="3"/>`;
+          case "bell":
+            return `<path d="M-11 9 L11 9 L8 -5 C8 -12 -8 -12 -8 -5 Z" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="0" cy="12" r="3" fill="#fde047"/>`;
+          case "snow":
+            return `<circle cx="0" cy="0" r="13" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="0" y="5" text-anchor="middle" font-size="15">❄️</text>`;
+          case "diamond":
+            return `<polygon points="0,-15 14,0 0,15 -14,0" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+          case "crown":
+            return `<polygon points="-13,10 -13,-6 -5,2 0,-10 5,2 13,-6 13,10" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+          default:
+            return `<rect x="-3" y="-17" width="6" height="4" rx="1" fill="#fde047"/><circle cx="0" cy="0" r="13" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="-4" cy="-4" r="3" fill="rgba(255,255,255,0.45)"/>`;
+        }
+      }
+
+      function renderHangingOrnaments() {
+        const layer = document.getElementById("ornamentsLayer");
+        if (!layer) return;
+        layer.innerHTML = "";
+
+        appState.ornaments.forEach((item, idx) => {
+          const slot = TREE_SLOTS[idx % TREE_SLOTS.length];
+          const offsetX = idx >= TREE_SLOTS.length ? ((idx % 3) - 1) * 12 : 0;
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("transform", `translate(${slot.x + offsetX}, ${slot.y})`);
+          g.style.cursor = "pointer";
+
+          const shortName = (item.name || "Do'st").slice(0, 10);
+          g.innerHTML = `
+            <line x1="0" y1="-22" x2="0" y2="-13" stroke="#fde047" stroke-width="1.5" />
+            ${getOrnamentInnerSvg(item.shape, item.color)}
+            <rect x="-26" y="15" width="52" height="14" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.25)" stroke-width="0.8" />
+            <text x="0" y="25" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-weight="700">${escapeHtml(shortName)}</text>
+          `;
+
+          g.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openOrnamentDetail(item);
+          });
+          layer.appendChild(g);
+        });
+      }
+
+      function renderAllUI() {
+        const owner = appState.ownerName || "Parviz";
+        const qCount = appState.questions.length || 10;
+
+        document.getElementById("hudOwnerLabel").textContent = `${owner}ning archasi`;
+        document.getElementById("ornamentCountBadge").textContent = String(appState.ornaments.length);
+        document.getElementById("dockTitle").textContent = `${owner} seni QorYulduz archasiga chaqirdi ✨`;
+        document.getElementById("dockSubtitle").textContent = `${qCount} ta savol. ${owner}ni qanchalik bilasan? Sirli testdan o'tib archaga o'yinchoq os!`;
+
+        renderTreeLights();
+        renderTreeTopper();
+        renderHangingOrnaments();
+        renderLeaderboard();
+      }
+
+      /* ==================== 8. SIRLI VIKTORINA (INTRIGALI REJIM) ==================== */
+      function startQuiz() {
+        const input = document.getElementById("guestNameInput");
+        const name = (input ? input.value : "").trim();
+        if (!name) {
+          showToast("Avval ismingizni kiriting! 😊");
+          if (input) input.focus();
+          return;
+        }
+
+        quizSession = {
+          guestName: name,
+          currentIndex: 0,
+          userAnswers: [],
+          score: 0,
+          selectedShape: "bauble",
+          selectedColor: "#ef4444"
+        };
+
+        document.getElementById("quizActiveView").classList.remove("hidden");
+        document.getElementById("quizLoadingView").classList.add("hidden");
+        document.getElementById("quizLoadingView").classList.remove("flex");
+
+        const modal = document.getElementById("quizModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        renderCurrentQuestion();
+      }
+
+      function renderCurrentQuestion() {
+        const total = appState.questions.length;
+        const qObj = appState.questions[quizSession.currentIndex];
+
+        document.getElementById("quizProgressBadge").textContent = `${quizSession.currentIndex + 1} / ${total}`;
+        document.getElementById("quizCatBadge").textContent = qObj.cat || "Do'stlik";
+        document.getElementById("quizProgressBar").style.width = `${((quizSession.currentIndex + 1) / total) * 100}%`;
+        document.getElementById("quizQuestionText").textContent = formatQuestion(qObj.q, appState.ownerName);
+
+        const list = document.getElementById("quizOptionsList");
+        list.innerHTML = "";
+
+        qObj.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "touch-target w-full text-left bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl px-4 py-3 text-sm sm:text-base font-semibold text-white transition break-words";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", () => {
+            // Barcha tugmalarni vaqtincha bloklaymiz va neytral tanlov rangini beramiz (to'g'ri/noto'g'riligini bildirmaymiz!)
+            Array.from(list.children).forEach((b) => (b.disabled = true));
+            btn.classList.remove("bg-white/10", "border-white/15");
+            btn.classList.add("bg-cyan-400/25", "border-cyan-300", "text-cyan-100");
+
+            const isCorrect = idx === qObj.correct;
+            if (isCorrect) quizSession.score += 1;
+
+            quizSession.userAnswers.push({
+              question: formatQuestion(qObj.q, appState.ownerName),
+              chosenText: optText,
+              correctText: qObj.options[qObj.correct] || "",
+              isCorrect
+            });
+
+            setTimeout(() => {
+              if (quizSession.currentIndex + 1 < total) {
+                quizSession.currentIndex += 1;
+                renderCurrentQuestion();
+              } else {
+                finishQuizWithSuspense();
+              }
+            }, 340);
+          });
+
+          list.appendChild(btn);
+        });
+      }
+
+      function finishQuizWithSuspense() {
+        document.getElementById("quizActiveView").classList.add("hidden");
+        const loading = document.getElementById("quizLoadingView");
+        loading.classList.remove("hidden");
+        loading.classList.add("flex");
+        document.getElementById("quizLoadingSub").textContent = `${quizSession.guestName}, javoblaringiz ${appState.ownerName}ning javoblari bilan solishtirilmoqda...`;
+
+        setTimeout(() => {
+          document.getElementById("quizModal").classList.add("hidden");
+          document.getElementById("quizModal").classList.remove("flex");
+          openResultAndStudio();
+        }, 1100);
+      }
+
+      /* ==================== 9. NATIJA VA O'YINCHOQ STUDIYASI ==================== */
+      function openResultAndStudio() {
+        const total = appState.questions.length;
+        const { pct, rank, verdict } = getRankAndVerdict(quizSession.score, total, appState.ownerName);
+
+        document.getElementById("resultRankPill").textContent = rank;
+        document.getElementById("resultScoreHeading").textContent = `${quizSession.score} / ${total} to'g'ri javob`;
+        document.getElementById("resultVerdictBox").textContent = verdict;
+        document.getElementById("scorePercentLabel").textContent = `${pct}%`;
+
+        const ring = document.getElementById("scoreRingCircle");
+        const circumference = 169.6;
+        ring.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
+
+        // Javoblarni tekshirish ro'yxati
+        const revBox = document.getElementById("reviewAnswersBox");
+        revBox.classList.add("hidden");
+        document.getElementById("reviewArrow").textContent = "▾";
+        revBox.innerHTML = quizSession.userAnswers.map((a, i) => `
+          <div class="bg-black/30 border ${a.isCorrect ? "border-emerald-400/35" : "border-rose-400/35"} rounded-xl p-2.5 text-xs">
+            <div class="font-bold text-slate-200 mb-1">${i + 1}. ${escapeHtml(a.question)}</div>
+            <div class="${a.isCorrect ? "text-emerald-300" : "text-rose-300"}">
+              ${a.isCorrect ? "✅" : "❌"} Sizning javob: <b>${escapeHtml(a.chosenText)}</b>
+            </div>
+            ${!a.isCorrect ? `<div class="text-cyan-200 mt-0.5">💡 To'g'ri javob: <b>${escapeHtml(a.correctText)}</b></div>` : ""}
+          </div>
+        `).join("");
+
+        // O'yinchoq dizayneri boshlang'ich holati
+        document.getElementById("previewOrnamentName").textContent = quizSession.guestName;
+        document.getElementById("wishInput").value = "";
+        renderStudioControls();
+        updateStudioPreview();
+
+        const modal = document.getElementById("studioModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        if (pct >= 70) launchFireworks();
+      }
+
+      function renderStudioControls() {
+        const shapeGrid = document.getElementById("shapeGrid");
+        shapeGrid.innerHTML = ORNAMENT_SHAPES.map((s) => `
+          <button type="button" data-shape="${s.id}" class="shape-choice touch-target rounded-xl py-2 px-1 flex flex-col items-center justify-center border text-xs ${quizSession.selectedShape === s.id ? "bg-amber-400/20 border-amber-400 text-amber-200 font-bold" : "bg-white/5 border-white/10 text-slate-300"}">
+            <span class="text-base">${s.emoji}</span>
+            <span class="text-[10px] mt-0.5">${s.label}</span>
+          </button>
+        `).join("");
+
+        shapeGrid.querySelectorAll(".shape-choice").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            quizSession.selectedShape = btn.dataset.shape;
+            renderStudioControls();
+            updateStudioPreview();
+          });
+        });
+
+        const colorGrid = document.getElementById("colorGrid");
+        colorGrid.innerHTML = ORNAMENT_COLORS.map((c) => `
+          <button type="button" data-color="${c}" class="color-choice w-9 h-9 rounded-full border-2 transition ${quizSession.selectedColor === c ? "border-white scale-110" : "border-transparent opacity-80"}" style="background:${c}"></button>
+        `).join("");
+
+        colorGrid.querySelectorAll(".color-choice").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            quizSession.selectedColor = btn.dataset.color;
+            renderStudioControls();
+            updateStudioPreview();
+          });
+        });
+
+        const wishChips = document.getElementById("quickWishesBox");
+        wishChips.innerHTML = QUICK_WISHES.map((w) => `
+          <button type="button" class="text-[11px] bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 px-2.5 py-1.5 rounded-xl text-left">${escapeHtml(w)}</button>
+        `).join("");
+
+        wishChips.querySelectorAll("button").forEach((btn, i) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("wishInput").value = QUICK_WISHES[i];
+          });
+        });
+      }
+
+      function updateStudioPreview() {
+        const svg = document.getElementById("previewOrnamentSvg");
+        if (svg) svg.innerHTML = getOrnamentInnerSvg(quizSession.selectedShape, quizSession.selectedColor);
+      }
+
+      async function hangOrnamentNow() {
+        const wishVal = (document.getElementById("wishInput").value || "").trim() || QUICK_WISHES[0];
+        const newOrnament = {
+          name: quizSession.guestName,
+          score: quizSession.score,
+          total: appState.questions.length,
+          shape: quizSession.selectedShape,
+          color: quizSession.selectedColor,
+          wish: wishVal,
+          likes: 0,
+          answers: quizSession.userAnswers,
+          createdAt: Date.now()
+        };
+
+        document.getElementById("studioModal").classList.add("hidden");
+        document.getElementById("studioModal").classList.remove("flex");
+        document.getElementById("guestNameInput").value = "";
+
+        await saveOrnamentToStore(newOrnament);
+        launchFireworks();
+        showToast(`🎄 ${quizSession.guestName}, o'yinchog'ingiz archaga osildi!`);
+      }
+
+      /* ==================== 10. O'YINCHOQ TAFSILOTLARI VA REYTING ==================== */
+      function openOrnamentDetail(item) {
+        const total = item.total || appState.questions.length || 10;
+        const { rank } = getRankAndVerdict(item.score || 0, total, appState.ownerName);
+
+        document.getElementById("detailOrnamentSvg").innerHTML = getOrnamentInnerSvg(item.shape, item.color);
+        document.getElementById("detailFriendName").textContent = item.name || "Do'st";
+        document.getElementById("detailScoreBadge").textContent = `${item.score || 0} / ${total} ball`;
+        document.getElementById("detailRankBadge").textContent = rank;
+        document.getElementById("detailWishText").textContent = item.wish || "Yangi yilingiz muborak!";
+        document.getElementById("detailLikesCount").textContent = String(item.likes || 0);
+
+        const ansSection = document.getElementById("detailAnswersSection");
+        const ansBox = document.getElementById("friendAnswersBox");
+        ansBox.classList.add("hidden");
+        document.getElementById("friendAnswersArrow").textContent = "▾";
+
+        if (Array.isArray(item.answers) && item.answers.length > 0) {
+          ansSection.classList.remove("hidden");
+          ansBox.innerHTML = item.answers.map((a, i) => `
+            <div class="bg-black/30 border ${a.isCorrect ? "border-emerald-400/30" : "border-rose-400/30"} rounded-xl p-2 text-[11px]">
+              <div class="font-semibold text-slate-200">${i + 1}. ${escapeHtml(a.question)}</div>
+              <div class="${a.isCorrect ? "text-emerald-300" : "text-rose-300"} mt-0.5">
+                ${a.isCorrect ? "✅" : "❌"} Tanlagan javobi: <b>${escapeHtml(a.chosenText)}</b>
+              </div>
+              ${!a.isCorrect ? `<div class="text-cyan-200">💡 To'g'ri javob: <b>${escapeHtml(a.correctText)}</b></div>` : ""}
+            </div>
+          `).join("");
+        } else {
+          ansSection.classList.add("hidden");
+        }
+
+        const likeBtn = document.getElementById("likeOrnamentBtn");
+        likeBtn.onclick = () => {
+          incrementOrnamentLike(item);
+          document.getElementById("detailLikesCount").textContent = String(item.likes);
+          showToast("❤️ Tabrik yuborildi!");
+        };
+
+        const modal = document.getElementById("ornamentDetailModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function renderLeaderboard() {
+        const list = document.getElementById("leaderboardList");
+        if (!list) return;
+
+        if (!appState.ornaments.length) {
+          list.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">Hali hech kim o'yinchoq osmagan. Birinchi bo'ling! 🎄</div>`;
+          return;
+        }
+
+        const sorted = [...appState.ornaments].sort((a, b) => (b.score || 0) - (a.score || 0));
+        list.innerHTML = sorted.map((item, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          const total = item.total || appState.questions.length || 10;
+          return `
+            <div data-idx="${idx}" class="lb-row touch-target bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-display font-extrabold text-sm text-amber-300 w-7 text-center flex-shrink-0">${medal}</span>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-white truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">"${escapeHtml(item.wish)}"</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="text-xs font-extrabold bg-cyan-400/20 text-cyan-200 px-2.5 py-1 rounded-full">${item.score || 0}/${total}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll(".lb-row").forEach((row, i) => {
+          row.addEventListener("click", () => {
+            document.getElementById("leaderboardModal").classList.add("hidden");
+            document.getElementById("leaderboardModal").classList.remove("flex");
+            openOrnamentDetail(sorted[i]);
+          });
+        });
+      }
+
+      /* ==================== 11. 3 BOSQICHLI ARCHA YARATISH STUDIYASI ==================== */
+      function openCreatorModal() {
+        creatorDraft = {
+          ownerName: "",
+          questionCount: 10,
+          questions: JSON.parse(JSON.stringify(QUESTION_BANK.slice(0, 10))).map((q) => ({ ...q, enabled: true }))
+        };
+
+        document.getElementById("creatorNameInput").value = "";
+        showCreatorStep(1);
+
+        const modal = document.getElementById("creatorModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function showCreatorStep(step) {
+        document.getElementById("creatorStep1").classList.toggle("hidden", step !== 1);
+        document.getElementById("creatorStep2").classList.toggle("hidden", step !== 2);
+        const s3 = document.getElementById("creatorStep3");
+        if (step === 3) {
+          s3.classList.remove("hidden");
+          s3.classList.add("flex");
+        } else {
+          s3.classList.add("hidden");
+          s3.classList.remove("flex");
+        }
+
+        document.getElementById("cBar1").className = `h-1.5 rounded-full ${step >= 1 ? "bg-amber-400" : "bg-white/15"}`;
+        document.getElementById("cBar2").className = `h-1.5 rounded-full ${step >= 2 ? "bg-amber-400" : "bg-white/15"}`;
+        document.getElementById("cBar3").className = `h-1.5 rounded-full ${step >= 3 ? "bg-amber-400" : "bg-white/15"}`;
+
+        const subs = {
+          1: "1-bosqich: Ismingni kiriting",
+          2: "2-bosqich: Savollar va to'g'ri javoblarni belgilang",
+          3: "3-bosqich: Tayyor havolani do'stlaringizga ulashing!"
+        };
+        document.getElementById("creatorStepSubtitle").textContent = subs[step];
+      }
+
+      function renderCreatorQuestions() {
+        const container = document.getElementById("creatorQuestionsList");
+        container.innerHTML = "";
+
+        creatorDraft.questions.forEach((qObj, qIdx) => {
+          const card = document.createElement("div");
+          card.className = `rounded-2xl p-3 border ${qObj.enabled ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/10 opacity-50"}`;
+
+          const displayQ = formatQuestion(qObj.q, creatorDraft.ownerName);
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2 mb-2.5">
+              <input type="checkbox" ${qObj.enabled ? "checked" : ""} class="q-enable accent-amber-400 w-5 h-5 flex-shrink-0" />
+              <span class="text-xs font-extrabold text-amber-300">#${qIdx + 1}</span>
+              <input type="text" value="${escapeHtml(displayQ)}" class="q-title flex-1 min-w-0 bg-black/30 border border-white/15 rounded-xl px-2.5 py-2 text-white font-semibold outline-none focus:border-amber-300" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${qObj.options.map((opt, oIdx) => `
+                <label class="touch-target flex items-center gap-2 bg-black/25 border ${qObj.correct === oIdx ? "border-emerald-400 bg-emerald-500/15" : "border-white/10"} rounded-xl px-3 py-2 cursor-pointer">
+                  <input type="radio" name="qradio_${qIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="q-radio accent-emerald-400 w-4 h-4 flex-shrink-0" data-oidx="${oIdx}" />
+                  <input type="text" value="${escapeHtml(opt)}" class="q-opt flex-1 min-w-0 bg-transparent text-slate-100 outline-none" data-oidx="${oIdx}" />
+                </label>
+              `).join("")}
+            </div>
+          `;
+
+          card.querySelector(".q-enable").addEventListener("change", (e) => {
+            qObj.enabled = e.target.checked;
+            renderCreatorQuestions();
+          });
+
+          card.querySelector(".q-title").addEventListener("input", (e) => {
+            qObj.q = e.target.value;
+          });
+
+          card.querySelectorAll(".q-radio").forEach((r) => {
+            r.addEventListener("change", () => {
+              qObj.correct = Number(r.dataset.oidx);
+              renderCreatorQuestions();
+            });
+          });
+
+          card.querySelectorAll(".q-opt").forEach((inp) => {
+            inp.addEventListener("input", (e) => {
+              qObj.options[Number(inp.dataset.oidx)] = e.target.value;
+            });
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      async function finalizeAndCreateTree() {
+        const activeQs = creatorDraft.questions
+          .filter((q) => q.enabled && q.q.trim())
+          .map((q) => ({
+            cat: q.cat || "Do'stlik",
+            q: formatQuestion(q.q.trim(), creatorDraft.ownerName),
+            options: q.options.map((o) => o.trim() || "Variant"),
+            correct: q.correct
+          }));
+
+        if (activeQs.length < 3) {
+          showToast("Kamida 3 ta savol tanlang!");
+          return;
+        }
+
+        const newId = generateShortId();
+        const treePayload = {
+          ownerName: creatorDraft.ownerName,
+          questions: activeQs,
+          createdAt: Date.now()
+        };
+
+        // Lokal xotiraga saqlash
+        saveLocalTree(newId, { ...treePayload, ornaments: [] });
+
+        // Firebase Firestore ga saqlash
+        if (isFirebaseReady && db) {
+          try {
+            await db.collection("qoryulduz_trees").doc(newId).set(treePayload);
+            updateDbStatus(true, "Jonli baza");
+          } catch (err) {
+            console.warn("Firestore archa saqlash xatosi:", err);
+            updateDbStatus(false, "Lokal rejim");
+          }
+        }
+
+        const shareUrl = `${window.location.origin}${window.location.pathname}?t=${newId}`;
+        document.getElementById("shareLinkInput").value = shareUrl;
+
+        const tgText = encodeURIComponent(`🎄 ${creatorDraft.ownerName} seni QorYulduz archasiga chaqirdi! Meni qanchalik bilishingni tekshir va archamga o'yinchoq os ✨`);
+        document.getElementById("tgShareBtn").href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${tgText}`;
+
+        // Joriy sahifani ham shu archaga o'tkazamiz
+        window.history.replaceState({}, "", `?t=${newId}`);
+        loadTreeData(newId);
+
+        showCreatorStep(3);
+        launchFireworks();
+      }
+
+      /* ==================== 12. QOR YOG'ISHI VA MUSHAKBOZLIK CANVAS ==================== */
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+      let snowflakes = [];
+      let sparks = [];
+
+      function resizeFxCanvas() {
+        if (!fxCanvas) return;
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+
+      function initSnowflakes() {
+        snowflakes = Array.from({ length: 65 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2.4 + 0.8,
+          vy: Math.random() * 1.1 + 0.4,
+          vx: (Math.random() - 0.5) * 0.4
+        }));
+      }
+
+      function launchFireworks() {
+        const colors = ["#fde047", "#38bdf8", "#f43f5e", "#34d399", "#c084fc"];
+        for (let b = 0; b < 3; b++) {
+          const cx = window.innerWidth * (0.25 + Math.random() * 0.5);
+          const cy = window.innerHeight * (0.18 + Math.random() * 0.25);
+          const col = colors[b % colors.length];
+          for (let i = 0; i < 36; i++) {
+            const angle = (Math.PI * 2 * i) / 36;
+            const speed = 1.5 + Math.random() * 3.5;
+            sparks.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: col
+            });
+          }
+        }
+      }
+
+      function animateFx() {
+        if (!fxCtx || !fxCanvas) return;
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        fxCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        snowflakes.forEach((s) => {
+          s.y += s.vy;
+          s.x += s.vx;
+          if (s.y > fxCanvas.height) { s.y = -5; s.x = Math.random() * fxCanvas.width; }
+          if (s.x > fxCanvas.width) s.x = 0;
+          if (s.x < 0) s.x = fxCanvas.width;
+          fxCtx.beginPath();
+          fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          fxCtx.fill();
+        });
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.alpha -= 0.018;
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.globalAlpha = 1;
+        requestAnimationFrame(animateFx);
+      }
+
+      /* ==================== 13. ARCHA ZOOM VA SURISH (DRAG) ==================== */
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+
+      function applyTreeTransform() {
+        const box = document.getElementById("treeTransformBox");
+        if (box) {
+          box.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+        }
+      }
+
+      function setupTreeGestures() {
+        const stage = document.getElementById("treeStage");
+        if (!stage) return;
+
+        stage.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          isDragging = true;
+          dragStartX = e.clientX - panX;
+          dragStartY = e.clientY - panY;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          panX = Math.max(-140, Math.min(140, e.clientX - dragStartX));
+          panY = Math.max(-140, Math.min(140, e.clientY - dragStartY));
+          applyTreeTransform();
+        });
+
+        window.addEventListener("pointerup", () => {
+          isDragging = false;
+        });
+
+        stage.addEventListener("dblclick", () => {
+          zoomScale = zoomScale > 1.2 ? 1 : 1.55;
+          if (zoomScale === 1) { panX = 0; panY = 0; }
+          applyTreeTransform();
+        });
+
+        document.getElementById("zoomInBtn").onclick = () => {
+          zoomScale = Math.min(2.2, +(zoomScale + 0.25).toFixed(2));
+          applyTreeTransform();
+        };
+        document.getElementById("zoomOutBtn").onclick = () => {
+          zoomScale = Math.max(0.8, +(zoomScale - 0.25).toFixed(2));
+          applyTreeTransform();
+        };
+        document.getElementById("resetZoomBtn").onclick = () => {
+          zoomScale = 1; panX = 0; panY = 0;
+          applyTreeTransform();
+        };
+      }
+
+      /* ==================== 14. TUGMALAR VA EVENTLARNI ULASH ==================== */
+      function bindAllEvents() {
+        // Viktorina boshlash
+        document.getElementById("startQuizBtn").onclick = startQuiz;
+        document.getElementById("guestNameInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") startQuiz();
+        });
+        document.getElementById("closeQuizBtn").onclick = () => {
+          document.getElementById("quizModal").classList.add("hidden");
+          document.getElementById("quizModal").classList.remove("flex");
+        };
+
+        // Javoblarni tekshirish accordion
+        document.getElementById("toggleReviewBtn").onclick = () => {
+          const box = document.getElementById("reviewAnswersBox");
+          const hidden = box.classList.toggle("hidden");
+          document.getElementById("reviewArrow").textContent = hidden ? "▾" : "▴";
+        };
+
+        // O'yinchoq osish
+        document.getElementById("hangOrnamentBtn").onclick = hangOrnamentNow;
+
+        // O'yinchoq detallari yopish
+        document.getElementById("closeDetailBtn").onclick = () => {
+          document.getElementById("ornamentDetailModal").classList.add("hidden");
+          document.getElementById("ornamentDetailModal").classList.remove("flex");
+        };
+        document.getElementById("toggleFriendAnswersBtn").onclick = () => {
+          const box = document.getElementById("friendAnswersBox");
+          const hidden = box.classList.toggle("hidden");
+          document.getElementById("friendAnswersArrow").textContent = hidden ? "▾" : "▴";
+        };
+
+        // Reyting
+        document.getElementById("leaderboardBtn").onclick = () => {
+          renderLeaderboard();
+          const m = document.getElementById("leaderboardModal");
+          m.classList.remove("hidden");
+          m.classList.add("flex");
+        };
+        document.getElementById("closeLeaderboardBtn").onclick = () => {
+          document.getElementById("leaderboardModal").classList.add("hidden");
+          document.getElementById("leaderboardModal").classList.remove("flex");
+        };
+
+        // Mushakbozlik va Muhit popover
+        document.getElementById("fireworksBtn").onclick = launchFireworks;
+        document.getElementById("themeBtn").onclick = () => {
+          document.getElementById("themePopover").classList.toggle("hidden");
+        };
+        document.getElementById("closeThemePopover").onclick = () => {
+          document.getElementById("themePopover").classList.add("hidden");
+        };
+
+        document.querySelectorAll(".theme-opt").forEach((btn) => {
+          btn.onclick = () => {
+            appState.theme = btn.dataset.theme;
+            document.getElementById("appBody").className = `${appState.theme} flex flex-col justify-between relative`;
+          };
+        });
+        document.querySelectorAll(".light-opt").forEach((btn) => {
+          btn.onclick = () => {
+            appState.lightMode = btn.dataset.light;
+            renderTreeLights();
+          };
+        });
+        document.querySelectorAll(".topper-opt").forEach((btn) => {
+          btn.onclick = () => {
+            appState.topper = btn.dataset.topper;
+            renderTreeTopper();
+          };
+        });
+
+        // Creator Studio (3 bosqich)
+        document.getElementById("openCreatorBtn").onclick = openCreatorModal;
+        document.getElementById("closeCreatorBtn").onclick = () => {
+          document.getElementById("creatorModal").classList.add("hidden");
+          document.getElementById("creatorModal").classList.remove("flex");
+        };
+
+        document.getElementById("toStep2Btn").onclick = () => {
+          const nm = (document.getElementById("creatorNameInput").value || "").trim();
+          if (!nm) {
+            showToast("Ismingizni kiriting! 😊");
+            return;
+          }
+          creatorDraft.ownerName = nm;
+          renderCreatorQuestions();
+          showCreatorStep(2);
+        };
+
+        document.getElementById("backToStep1Btn").onclick = () => showCreatorStep(1);
+
+        document.querySelectorAll(".qcount-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const cnt = Number(btn.dataset.qcount);
+            creatorDraft.questionCount = cnt;
+            creatorDraft.questions = JSON.parse(JSON.stringify(QUESTION_BANK.slice(0, cnt))).map((q) => ({ ...q, enabled: true }));
+            renderCreatorQuestions();
+          };
+        });
+
+        document.getElementById("randomQuestionsBtn").onclick = () => {
+          const shuffled = [...QUESTION_BANK].sort(() => Math.random() - 0.5).slice(0, creatorDraft.questionCount);
+          creatorDraft.questions = JSON.parse(JSON.stringify(shuffled)).map((q) => ({ ...q, enabled: true }));
+          renderCreatorQuestions();
+          showToast("🎲 Yangi savollar tanlandi!");
+        };
+
+        document.getElementById("addCustomQuestionBtn").onclick = () => {
+          creatorDraft.questions.unshift({
+            cat: "Maxsus",
+            q: `${creatorDraft.ownerName}ning eng sevimli mashg'uloti nima?`,
+            options: ["1-variant", "2-variant", "3-variant", "4-variant"],
+            correct: 0,
+            enabled: true
+          });
+          renderCreatorQuestions();
+        };
+
+        document.getElementById("saveTreeBtn").onclick = finalizeAndCreateTree;
+
+        document.getElementById("copyLinkBtn").onclick = () => {
+          const inp = document.getElementById("shareLinkInput");
+          inp.select();
+          inp.setSelectionRange(0, 9999);
+          try {
+            document.execCommand("copy");
+            showToast("📋 Silka nusxalandi! Endi do'stlaringizga yuboring");
+          } catch (e) {
+            showToast("Silkani qo'lda nusxalab oling");
+          }
+        };
+
+        document.getElementById("testAsFriendBtn").onclick = () => {
+          document.getElementById("creatorModal").classList.add("hidden");
+          document.getElementById("creatorModal").classList.remove("flex");
+          document.getElementById("guestNameInput").focus();
+          showToast("Ismingizni yozib do'stingiz o'rnida sinab ko'ring 👀");
+        };
+
+        document.getElementById("goToMyTreeBtn").onclick = () => {
+          document.getElementById("creatorModal").classList.add("hidden");
+          document.getElementById("creatorModal").classList.remove("flex");
+          showToast("🎄 Siz o'zingizning archangizdasiz!");
+        };
+      }
+
+      /* ==================== 15. ISHGA TUSHIRISH ==================== */
+      window.addEventListener("DOMContentLoaded", () => {
+        try {
+          resizeFxCanvas();
+          initSnowflakes();
+          animateFx();
+          window.addEventListener("resize", resizeFxCanvas);
+
+          bindAllEvents();
+          setupTreeGestures();
+          renderAllUI();
+          loadTreeData(treeIdFromUrl || "demo");
+        } catch (err) {
+          console.error("Ishga tushirishda xato:", err);
+        }
       });
-    }
-<!-- ... existing code ... -->
-    function renderCreatorQuestions() {
-      const wrap = document.getElementById("creatorQuestionsContainer");
-      wrap.innerHTML = "";
-      creatorDraft.questions.forEach((qObj, qIdx) => {
-        const displayQ = formatQuestionText(qObj.q, creatorDraft.ownerName);
-        const card = document.createElement("div");
-        card.className = `rounded-2xl p-3 border transition min-w-0 ${qObj.enabled ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/5 opacity-55"}`;
-
-        card.innerHTML = `
-          <div class="flex items-center gap-2 mb-2.5 min-w-0">
-            <input type="checkbox" ${qObj.enabled ? "checked" : ""} class="q-toggle accent-amber-400 w-5 h-5 flex-shrink-0 cursor-pointer" />
-            <span class="text-xs font-bold text-amber-300 flex-shrink-0">#${qIdx + 1}</span>
-            <input type="text" value="${escapeHtml(displayQ)}" class="q-text flex-1 min-w-0 bg-black/25 border border-white/15 rounded-lg px-2.5 py-2 text-base font-semibold text-white outline-none focus:border-amber-300" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-6">
-            ${qObj.options.map((opt, oIdx) => `
-              <label class="touch-btn flex items-center gap-2 bg-black/20 border ${qObj.correct === oIdx ? "border-emerald-400/70 bg-emerald-500/15" : "border-white/10"} rounded-xl px-3 py-2 cursor-pointer min-w-0">
-                <input type="radio" name="cq-${qIdx}" ${qObj.correct === oIdx ? "checked" : ""} class="opt-radio accent-emerald-400 w-4 h-4 flex-shrink-0" data-oidx="${oIdx}" />
-                <input type="text" value="${escapeHtml(opt)}" class="opt-text flex-1 min-w-0 bg-transparent text-base text-slate-100 outline-none" data-oidx="${oIdx}" />
-              </label>
-            `).join("")}
-          </div>
-        `;
-
-        card.querySelector(".q-toggle").addEventListener("change", (e) => {
-<!-- ... existing code ... -->
+    })();
+  </script>
+</body>
+</html>
