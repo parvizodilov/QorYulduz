@@ -915,6 +915,7 @@
     const TELEGRAM_BOT_USERNAME = "qoryulduz_bot";
     let tgWebApp = null;
     let currentTelegramUserId = "";
+    let startParamTreeId = "";
 
     function initTelegramWebApp() {
       try {
@@ -922,9 +923,13 @@
           tgWebApp = window.Telegram.WebApp;
           tgWebApp.ready();
           tgWebApp.expand();
-          const tgUser = tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user;
+          const unsafe = tgWebApp.initDataUnsafe || {};
+          const tgUser = unsafe.user;
           if (tgUser && tgUser.id) {
             currentTelegramUserId = String(tgUser.id);
+          }
+          if (unsafe.start_param && String(unsafe.start_param).startsWith("t_")) {
+            startParamTreeId = String(unsafe.start_param).slice(2).trim();
           }
           if (tgUser && tgUser.first_name) {
             const guestInp = document.getElementById("guestNameInput");
@@ -940,6 +945,10 @@
 
     function getTelegramConnectUrl(treeId) {
       return `https://t.me/${TELEGRAM_BOT_USERNAME}?start=connect_${encodeURIComponent(treeId)}`;
+    }
+
+    function getTelegramShareUrl(treeId) {
+      return `https://t.me/${TELEGRAM_BOT_USERNAME}?start=t_${encodeURIComponent(treeId)}`;
     }
 
     /* ==================== 2. FIREBASE MODULAR v10.12.2 SOZLAMALARI ==================== */
@@ -1647,6 +1656,16 @@
           if (data.bgTheme) appState.bgTheme = data.bgTheme;
           if (data.lightMode) appState.lightMode = data.lightMode;
           if (data.topper) appState.topper = data.topper;
+
+          // Agar egasi Telegram ichidan kirgan bo'lsa va telegramChatId hali yozilmagan bo'lsa, avtomatik biriktirish
+          if (currentTelegramUserId && isCurrentUserTreeOwner() && !appState.telegramChatId) {
+            appState.telegramChatId = currentTelegramUserId;
+            setDoc(treeDocRef, {
+              telegramChatId: currentTelegramUserId,
+              ownerTgId: currentTelegramUserId
+            }, { merge: true }).catch(() => {});
+          }
+
           updateHeaderAndDock();
           applyThemeAndLights();
           syncTelegramAdminUI();
@@ -2260,6 +2279,7 @@
       const treePayload = {
         creatorName: creatorDraft.ownerName,
         ownerTgId: currentTelegramUserId || "",
+        telegramChatId: currentTelegramUserId || "",
         welcomeText: DEFAULT_WELCOME_TEXT,
         pin,
         quizOpen: true,
@@ -2285,12 +2305,26 @@
         localStorage.setItem("qy_local_tree_" + newId, JSON.stringify({ ...treePayload, ornaments: [] }));
       } catch (e) {}
 
-      const shareUrl = `${window.location.origin}${window.location.pathname}?t=${newId}`;
+      const shareUrl = getTelegramShareUrl(newId);
       document.getElementById("shareLinkInput").value = shareUrl;
-      document.getElementById("creatorConnectTelegramBtn").href = getTelegramConnectUrl(newId);
+      const connectBtn = document.getElementById("creatorConnectTelegramBtn");
+      connectBtn.href = getTelegramConnectUrl(newId);
+      if (currentTelegramUserId) {
+        connectBtn.innerHTML = `<span>✅ Telegramingiz avtomatik ulandi! Javoblar shu akkauntga keladi</span>`;
+      } else {
+        connectBtn.innerHTML = `<span>📲 Telegram botga ulash (@qoryulduz_bot)</span>`;
+      }
 
       const tgText = encodeURIComponent(`🎄 ${creatorDraft.ownerName} seni QorYulduz archasiga chaqirdi! Meni qanchalik bilishingni tekshir va archamga o'yinchoq os ✨`);
-      document.getElementById("shareTelegramBtn").href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${tgText}`;
+      const shareIntentUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${tgText}`;
+      const shareBtn = document.getElementById("shareTelegramBtn");
+      shareBtn.href = shareIntentUrl;
+      shareBtn.onclick = (e) => {
+        if (tgWebApp && typeof tgWebApp.openTelegramLink === "function") {
+          e.preventDefault();
+          tgWebApp.openTelegramLink(shareIntentUrl);
+        }
+      };
 
       document.getElementById("goToCreatedTreeBtn").onclick = () => {
         window.history.pushState({}, "", `?t=${newId}`);
@@ -2407,7 +2441,7 @@
         showPinPlain: false
       };
 
-      const shareUrl = `${window.location.origin}${window.location.pathname}?t=${appState.treeId}`;
+      const shareUrl = getTelegramShareUrl(appState.treeId);
       document.getElementById("manageShareLinkInput").value = shareUrl;
 
       syncTelegramAdminUI();
@@ -3114,7 +3148,7 @@
       document.getElementById("openCreatorBtn").onclick = openCreatorModal;
       document.getElementById("landingCreateBtn").onclick = openCreatorModal;
       document.getElementById("shareCurrentTreeBtn").onclick = () => {
-        const currentUrl = `${window.location.origin}${window.location.pathname}?t=${appState.treeId}`;
+        const currentUrl = getTelegramShareUrl(appState.treeId);
         copyTextSafe(currentUrl);
       };
       document.getElementById("closeCreatorBtn").onclick = () => {
@@ -3179,8 +3213,9 @@
       initCanvasFX();
       initZoomAndPan();
       bindAllEvents();
-      if (treeIdFromUrl) {
-        subscribeToTree(treeIdFromUrl);
+      const initialTreeId = treeIdFromUrl || startParamTreeId;
+      if (initialTreeId) {
+        subscribeToTree(initialTreeId);
       } else {
         subscribeToTree("demo");
       }
