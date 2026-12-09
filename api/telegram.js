@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     const host = req.headers.host;
     const webhookUrl = `https://${host}/api/telegram`;
     const tgRes = await fetch(
-      `https://api.telegram.org/bot${token}/setWebhook?url=${encodeURIComponent(webhookUrl)}`
+      `https://api.telegram.org/bot${token}/setWebhook?url=${encodeURIComponent(webhookUrl)}&drop_pending_updates=true`
     );
     await fetch(`https://api.telegram.org/bot${token}/setMyCommands`, {
       method: 'POST',
@@ -26,7 +26,9 @@ module.exports = async function handler(req, res) {
       })
     });
     const data = await tgRes.json();
-    return res.status(200).json({ ok: true, webhookUrl, telegram: data });
+    const infoRes = await fetch(`https://api.telegram.org/bot${token}/getWebhookInfo`);
+    const webhookInfo = await infoRes.json();
+    return res.status(200).json({ ok: true, webhookUrl, telegram: data, webhookInfo });
   }
 
   if (req.method !== 'POST') {
@@ -71,10 +73,21 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // 1.65 Mini App ichidan ochilganda referalni zaxira tarzda qayd etish
+  if (body.action === 'track_referral') {
+    const refUid = String(body.refUid || '').trim();
+    const friendId = String(body.friendId || '').trim();
+    if (!refUid || !friendId || refUid === friendId) {
+      return res.status(200).json({ ok: false });
+    }
+    const result = await registerReferralInvite(projectId, token, refUid, friendId);
+    return res.status(200).json({ ok: true, ...result });
+  }
+
   // 1.7 3 ta referral mukofotini (15 Stars yoki 3 000 so'm) talab qilish
   if (body.action === 'claim_referral_reward') {
     const userId = String(body.userId || '').trim();
-    const userName = String(body.userName || "Foydalanuvchi").trim();
+    const userName = String(body.userName || 'Foydalanuvchi').trim();
     const rewardType = String(body.rewardType || 'stars').trim();
     const payoutDetails = String(body.payoutDetails || '').trim();
     const clientRefCount = Number(body.refCount || 0);
@@ -105,7 +118,6 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: false, error: `Hozircha ${realRefCount}/3 ta do'st qo'shilgan.` });
     }
 
-    // Bazada mukofot olinganini belgilash
     await fetch(`${userDocUrl}?updateMask.fieldPaths=rewardClaimed&updateMask.fieldPaths=rewardChoice&updateMask.fieldPaths=payoutDetails`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -310,20 +322,6 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-  // 5. Oddiy matnli buyruqlar (/start, /admin, /id)
-  if (body.message && body.message.chat) {
-    const chatId = String(body.message.chat.id);
-    const text = (body.message.text || '').trim();
-
-    if (text === '/id') {
-      await tgApi(token, 'sendMessage', {
-        chat_id: chatId,
-        text: `🆔 <b>Sizning Telegram ID raqamingiz:</b>\n<code>${chatId}</code>`,
-        parse_mode: 'HTML'
-      });
-      return res.status(200).json({ ok: true });
-    }
-
     if (text.startsWith('/admin')) {
       if (!adminId || chatId !== adminId) {
         await tgApi(token, 'sendMessage', {
@@ -376,35 +374,7 @@ module.exports = async function handler(req, res) {
     if (text.startsWith('/start ref_')) {
       const refUid = text.replace('/start ref_', '').trim();
       if (refUid && refUid !== chatId) {
-        const userDocUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(refUid)}`;
-        try {
-          const uRes = await fetch(userDocUrl);
-          let existingList = [];
-          if (uRes.ok) {
-            const uData = await uRes.json();
-            existingList = (uData.fields?.invitedUsers?.arrayValue?.values || []).map((v) => v.stringValue);
-          }
-          if (!existingList.includes(chatId)) {
-            const updatedValues = [...existingList, chatId].map((idStr) => ({ stringValue: idStr }));
-            await fetch(`${userDocUrl}?updateMask.fieldPaths=invitedUsers`, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                fields: {
-                  invitedUsers: { arrayValue: { values: updatedValues } }
-                }
-              })
-            });
-            const newCount = updatedValues.length;
-            await tgApi(token, 'sendMessage', {
-              chat_id: refUid,
-              text: newCount >= 3
-                ? `🎉 <b>Tabriklaymiz! 3-do'stingiz ham qo'shildi (${newCount}/3)!</b>\n\nEndi ilovadagi <b>Missiyalar</b> bo'limiga kirib <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> mukofotingizni olishingiz mumkin!`
-                : `👥 <b>Yangi do'stingiz taklifingiz orqali qo'shildi!</b> (${newCount}/3)\n\nYana ${3 - newCount} ta do'st taklif qilsangiz <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> olasiz!`,
-              parse_mode: 'HTML'
-            });
-          }
-        } catch (e) {}
+        await registerReferralInvite(projectId, token, refUid, chatId);
       }
 
       await tgApi(token, 'sendMessage', {
@@ -593,6 +563,49 @@ async function patchTreeFields(baseDocUrl, treeId, fieldsObj) {
     body: JSON.stringify({ fields: fieldsObj })
   });
   return res.ok;
+}
+
+async function registerReferralInvite(projectId, token, refUid, friendChatId) {
+  const userDocUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(refUid)}`;
+  try {
+    const uRes = await fetch(userDocUrl);
+    let existingList = [];
+    if (uRes.ok) {
+      const uData = await uRes.json();
+      existingList = (uData.fields?.invitedUsers?.arrayValue?.values || []).map((v) => v.stringValue);
+    }
+    if (existingList.includes(friendChatId)) {
+      return { added: false, count: existingList.length };
+    }
+
+    const updatedValues = [...existingList, friendChatId].map((idStr) => ({ stringValue: idStr }));
+    const patchRes = await fetch(`${userDocUrl}?updateMask.fieldPaths=invitedUsers`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          invitedUsers: { arrayValue: { values: updatedValues } }
+        }
+      })
+    });
+    if (!patchRes.ok) {
+      return { added: false, count: existingList.length };
+    }
+
+    const newCount = updatedValues.length;
+    if (/^\d+$/.test(refUid)) {
+      await tgApi(token, 'sendMessage', {
+        chat_id: refUid,
+        text: newCount >= 3
+          ? `🎉 <b>Tabriklaymiz! 3-do'stingiz ham qo'shildi (${newCount}/3)!</b>\n\nEndi ilovadagi <b>Missiyalar</b> bo'limiga kirib <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> mukofotingizni olishingiz mumkin!`
+          : `👥 <b>Yangi do'stingiz shaxsiy referalkangiz orqali qo'shildi!</b> (${newCount}/3)\n\nYana ${3 - newCount} ta do'st taklif qilsangiz <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> olasiz!`,
+        parse_mode: 'HTML'
+      });
+    }
+    return { added: true, count: newCount };
+  } catch (e) {
+    return { added: false, count: 0 };
+  }
 }
 
 async function tgApi(token, method, payload) {
