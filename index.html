@@ -914,6 +914,7 @@
     /* ==================== 1. TELEGRAM WEBAPP SDK INITSIALIZATSIYASI ==================== */
     const TELEGRAM_BOT_USERNAME = "qoryulduz_bot";
     let tgWebApp = null;
+    let currentTelegramUserId = "";
 
     function initTelegramWebApp() {
       try {
@@ -922,6 +923,9 @@
           tgWebApp.ready();
           tgWebApp.expand();
           const tgUser = tgWebApp.initDataUnsafe && tgWebApp.initDataUnsafe.user;
+          if (tgUser && tgUser.id) {
+            currentTelegramUserId = String(tgUser.id);
+          }
           if (tgUser && tgUser.first_name) {
             const guestInp = document.getElementById("guestNameInput");
             const creatorInp = document.getElementById("creatorNameInput");
@@ -1100,6 +1104,7 @@
     let appState = {
       treeId: treeIdFromUrl || "demo",
       ownerName: "",
+      ownerTgId: "",
       welcomeText: LANDING_SUBTITLE,
       telegramChatId: "",
       pin: "",
@@ -1213,21 +1218,87 @@
       }
     }
 
-    function markTreeAsOwned(treeId, pin) {
+    function markTreeAsOwned(treeId, pin, tgId = currentTelegramUserId) {
       try {
         localStorage.setItem("qy_my_tree_id", treeId);
+        if (tgId) {
+          localStorage.setItem("qy_my_tree_owner_tg", String(tgId));
+        }
         const map = getOwnedTreePinsMap();
-        map[treeId] = String(pin || getActiveSecretPin());
+        map[treeId] = {
+          pin: String(pin || getActiveSecretPin()),
+          tgId: tgId ? String(tgId) : ""
+        };
         localStorage.setItem("qy_owned_tree_pins", JSON.stringify(map));
       } catch (e) {}
     }
 
-    function isBrowserCreatorOfTree(treeId) {
+    function isCurrentUserTreeOwner() {
+      const treeId = appState.treeId;
       if (!treeId || treeId === "demo") return false;
+
+      const treeOwnerTg = String(appState.ownerTgId || appState.telegramChatId || "");
+
+      // Telegram ichida ochilganda: faqat egasining Telegram ID si mos kelsa ruxsat beriladi
+      if (currentTelegramUserId) {
+        if (treeOwnerTg) {
+          const matched = treeOwnerTg === currentTelegramUserId;
+          if (matched) markTreeAsOwned(treeId, getActiveSecretPin(), currentTelegramUserId);
+          return matched;
+        }
+        try {
+          const map = getOwnedTreePinsMap();
+          const entry = map[treeId];
+          if (entry && typeof entry === "object" && entry.tgId) {
+            return String(entry.tgId) === currentTelegramUserId;
+          }
+          const savedOwnerTg = localStorage.getItem("qy_my_tree_owner_tg");
+          if (savedOwnerTg) {
+            return savedOwnerTg === currentTelegramUserId && localStorage.getItem("qy_my_tree_id") === treeId;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      // Telegramdan tashqaridagi brauzerda ochilganda: Telegram egasi biriktirilgan bo'lsa yashiriladi
+      if (treeOwnerTg) return false;
       try {
         const map = getOwnedTreePinsMap();
-        if (map[treeId]) return true;
-        return localStorage.getItem("qy_my_tree_id") === treeId;
+        if (map[treeId]) {
+          if (typeof map[treeId] === "object" && map[treeId].tgId) return false;
+          return true;
+        }
+        return localStorage.getItem("qy_my_tree_id") === treeId && !localStorage.getItem("qy_my_tree_owner_tg");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isBrowserCreatorOfTree(treeId) {
+      if (!treeId || treeId === "demo") return false;
+      if (treeId === appState.treeId) return isCurrentUserTreeOwner();
+      try {
+        const map = getOwnedTreePinsMap();
+        const entry = map[treeId];
+        if (!entry) return false;
+        if (currentTelegramUserId) {
+          return typeof entry === "object" && String(entry.tgId || "") === currentTelegramUserId;
+        }
+        return !(typeof entry === "object" && entry.tgId);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function canShowMyTreeShortcut(currentTreeId) {
+      try {
+        const savedMyId = localStorage.getItem("qy_my_tree_id");
+        if (!savedMyId || savedMyId === currentTreeId) return false;
+        const savedOwnerTg = localStorage.getItem("qy_my_tree_owner_tg") || "";
+        if (currentTelegramUserId) {
+          return Boolean(savedOwnerTg) && savedOwnerTg === currentTelegramUserId;
+        }
+        return !savedOwnerTg;
       } catch (e) {
         return false;
       }
@@ -1480,7 +1551,7 @@
     function syncTopManageButtonVisibility() {
       const manageBtn = document.getElementById("manageTreeBtn");
       if (!manageBtn) return;
-      const canShow = Boolean(appState.treeId) && isBrowserCreatorOfTree(appState.treeId);
+      const canShow = isCurrentUserTreeOwner();
       manageBtn.style.display = canShow ? "inline-flex" : "none";
     }
 
@@ -1522,23 +1593,21 @@
       if (unsubscribeTree) { unsubscribeTree(); unsubscribeTree = null; }
       if (unsubscribeOrnaments) { unsubscribeOrnaments(); unsubscribeOrnaments = null; }
 
-      try {
-        const savedMyId = localStorage.getItem("qy_my_tree_id");
-        const myTreeBtn = document.getElementById("myTreeBtn");
-        if (savedMyId && savedMyId !== treeId) {
-          myTreeBtn.classList.remove("hidden");
-          myTreeBtn.classList.add("flex");
-        } else {
-          myTreeBtn.classList.add("hidden");
-          myTreeBtn.classList.remove("flex");
-        }
-      } catch (e) {}
+      const myTreeBtn = document.getElementById("myTreeBtn");
+      if (canShowMyTreeShortcut(treeId)) {
+        myTreeBtn.classList.remove("hidden");
+        myTreeBtn.classList.add("flex");
+      } else {
+        myTreeBtn.classList.add("hidden");
+        myTreeBtn.classList.remove("flex");
+      }
 
       syncTopManageButtonVisibility();
 
       if (!treeId || treeId === "demo") {
         appState.treeId = "demo";
         appState.ownerName = "";
+        appState.ownerTgId = "";
         appState.welcomeText = LANDING_SUBTITLE;
         appState.telegramChatId = "";
         appState.quizOpen = true;
@@ -1565,6 +1634,7 @@
           const data = snap.data();
           appState.treeId = treeId;
           appState.ownerName = data.creatorName || "Do'stingiz";
+          appState.ownerTgId = data.ownerTgId ? String(data.ownerTgId) : "";
           appState.welcomeText = data.welcomeText || DEFAULT_WELCOME_TEXT;
           appState.telegramChatId = data.telegramChatId ? String(data.telegramChatId) : "";
           appState.pin = data.pin ? String(data.pin) : "";
@@ -1617,7 +1687,8 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           appState.treeId = treeId;
-          appState.ownerName = parsed.creatorName || "Parviz";
+          appState.ownerName = parsed.creatorName || "Do'stingiz";
+          appState.ownerTgId = parsed.ownerTgId ? String(parsed.ownerTgId) : "";
           appState.welcomeText = parsed.welcomeText || DEFAULT_WELCOME_TEXT;
           appState.telegramChatId = parsed.telegramChatId || "";
           appState.pin = parsed.pin ? String(parsed.pin) : "";
@@ -1643,6 +1714,7 @@
       try {
         localStorage.setItem("qy_local_tree_" + appState.treeId, JSON.stringify({
           creatorName: appState.ownerName,
+          ownerTgId: appState.ownerTgId,
           welcomeText: appState.welcomeText,
           telegramChatId: appState.telegramChatId,
           pin: appState.pin,
@@ -2187,6 +2259,7 @@
       const pin = getActiveSecretPin();
       const treePayload = {
         creatorName: creatorDraft.ownerName,
+        ownerTgId: currentTelegramUserId || "",
         welcomeText: DEFAULT_WELCOME_TEXT,
         pin,
         quizOpen: true,
@@ -2208,7 +2281,7 @@
       }
 
       try {
-        markTreeAsOwned(newId, pin);
+        markTreeAsOwned(newId, pin, currentTelegramUserId);
         localStorage.setItem("qy_local_tree_" + newId, JSON.stringify({ ...treePayload, ornaments: [] }));
       } catch (e) {}
 
@@ -2806,11 +2879,11 @@
         } catch (e) {}
       };
 
-      // Yashirin kirish: yuqori chapdagi QorYulduz yozuvini 3 marta bosganda PIN oynasi ochiladi
+      // Yashirin kirish: faqat archaning haqiqiy egasi QorYulduz yozuvini 3 marta bosganda ochiladi
       let logoTapCount = 0;
       let logoTapTimer = null;
       document.getElementById("brandLogoTrigger").onclick = () => {
-        if (!appState.treeId) return;
+        if (!isCurrentUserTreeOwner()) return;
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
