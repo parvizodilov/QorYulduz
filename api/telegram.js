@@ -21,7 +21,6 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         commands: [
           { command: 'start', description: '🎄 QorYulduz botini ishga tushirish' },
-          { command: 'magazin', description: '⭐ QorYulduz Stars & Premium Magazin' },
           { command: 'admin', description: '🛠 Shaxsiy boshqaruv paneli (faqat egasi)' }
         ]
       })
@@ -50,39 +49,113 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true, isAdmin });
   }
 
-  // 2. @qoryulduz kanaliga obuna bo'lganini haqiqiy tekshirish (getChatMember)
+  // 1.6 Foydalanuvchining haqiqiy referral soni va mukofot holatini olish
+  if (body.action === 'get_user_stats') {
+    const userId = String(body.userId || '').trim();
+    if (!userId) {
+      return res.status(200).json({ ok: true, refCount: 0, rewardClaimed: false });
+    }
+    const userDocUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(userId)}`;
+    try {
+      const uRes = await fetch(userDocUrl);
+      if (!uRes.ok) {
+        return res.status(200).json({ ok: true, refCount: 0, rewardClaimed: false });
+      }
+      const uData = await uRes.json();
+      const uf = uData.fields || {};
+      const invited = uf.invitedUsers?.arrayValue?.values || [];
+      const rewardClaimed = Boolean(uf.rewardClaimed?.booleanValue);
+      return res.status(200).json({ ok: true, refCount: invited.length, rewardClaimed });
+    } catch (e) {
+      return res.status(200).json({ ok: true, refCount: 0, rewardClaimed: false });
+    }
+  }
+
+  // 1.7 3 ta referral mukofotini (15 Stars yoki 3 000 so'm) talab qilish
+  if (body.action === 'claim_referral_reward') {
+    const userId = String(body.userId || '').trim();
+    const userName = String(body.userName || "Foydalanuvchi").trim();
+    const rewardType = String(body.rewardType || 'stars').trim();
+    const payoutDetails = String(body.payoutDetails || '').trim();
+    const clientRefCount = Number(body.refCount || 0);
+
+    if (!userId || !payoutDetails) {
+      return res.status(400).json({ ok: false, error: "Ma'lumotlar to'liq emas" });
+    }
+
+    const userDocUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(userId)}`;
+    let realRefCount = clientRefCount;
+    let alreadyClaimed = false;
+
+    try {
+      const uRes = await fetch(userDocUrl);
+      if (uRes.ok) {
+        const uData = await uRes.json();
+        const uf = uData.fields || {};
+        const invited = uf.invitedUsers?.arrayValue?.values || [];
+        if (invited.length > realRefCount) realRefCount = invited.length;
+        alreadyClaimed = Boolean(uf.rewardClaimed?.booleanValue);
+      }
+    } catch (e) {}
+
+    if (alreadyClaimed) {
+      return res.status(200).json({ ok: false, error: 'Siz ushbu mukofotni allaqachon olgansiz!' });
+    }
+    if (realRefCount < 3) {
+      return res.status(200).json({ ok: false, error: `Hozircha ${realRefCount}/3 ta do'st qo'shilgan.` });
+    }
+
+    // Bazada mukofot olinganini belgilash
+    await fetch(`${userDocUrl}?updateMask.fieldPaths=rewardClaimed&updateMask.fieldPaths=rewardChoice&updateMask.fieldPaths=payoutDetails`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fields: {
+          rewardClaimed: { booleanValue: true },
+          rewardChoice: { stringValue: rewardType },
+          payoutDetails: { stringValue: payoutDetails }
+        }
+      })
+    });
+
+    const rewardLabel = rewardType === 'money' ? "💵 3 000 so'm pul" : '⭐ 15 Telegram Stars';
+    if (adminId) {
+      const adminMsg = `🎁 <b>Yangi Referral Mukofot So'rovi!</b>\n\n` +
+        `👤 <b>Foydalanuvchi:</b> ${escapeHtml(userName)} (<code>${escapeHtml(userId)}</code>)\n` +
+        `👥 <b>Taklif qilgan do'stlari:</b> ${realRefCount} ta\n` +
+        `🏆 <b>Tanlagan mukofoti:</b> ${rewardLabel}\n` +
+        `💳 <b>Qabul qilish manzili:</b> <code>${escapeHtml(payoutDetails)}</code>`;
+      await tgApi(token, 'sendMessage', {
+        chat_id: adminId,
+        text: adminMsg,
+        parse_mode: 'HTML'
+      });
+    }
+
+    return res.status(200).json({ ok: true });
+  }
+
+  // 1.8 @qoryulduz kanaliga obuna bo'lganlikni tekshirish
   if (body.action === 'check_sub') {
     const userId = String(body.userId || '').trim();
     const channel = String(body.channel || '@qoryulduz').trim();
     if (!userId) {
-      return res.status(400).json({ ok: false, subscribed: false, error: 'userId kerak' });
+      return res.status(200).json({ ok: true, subscribed: false });
     }
-
     try {
-      const checkUrl = `https://api.telegram.org/bot${token}/getChatMember?chat_id=${encodeURIComponent(channel)}&user_id=${encodeURIComponent(userId)}`;
-      const tgRes = await fetch(checkUrl);
-      const tgData = await tgRes.json();
-
-      if (!tgData.ok) {
-        const desc = String(tgData.description || '');
-        const botNotAdmin = desc.toLowerCase().includes('inaccessible') || desc.toLowerCase().includes('chat not found') || desc.toLowerCase().includes('administrator');
-        return res.status(200).json({
-          ok: true,
-          subscribed: false,
-          botNotAdmin,
-          error: desc
-        });
-      }
-
-      const status = tgData.result?.status || 'left';
-      const subscribed = ['member', 'administrator', 'creator'].includes(status);
+      const mRes = await fetch(
+        `https://api.telegram.org/bot${token}/getChatMember?chat_id=${encodeURIComponent(channel)}&user_id=${encodeURIComponent(userId)}`
+      );
+      const mData = await mRes.json();
+      const status = mData?.result?.status || '';
+      const subscribed = ['creator', 'administrator', 'member', 'restricted'].includes(status);
       return res.status(200).json({ ok: true, subscribed, status });
     } catch (e) {
-      return res.status(200).json({ ok: false, subscribed: false, error: 'Tarmoq xatoligi' });
+      return res.status(200).json({ ok: true, subscribed: false });
     }
   }
 
-  // 3. Do'st testni tugatganda FAQAT savol tuzgan egasining Telegramiga yuborish
+  // 2. Do'st testni tugatganda FAQAT savol tuzgan egasining Telegramiga yuborish
   if (body.action === 'notify') {
     const { treeId, friendName, score, total, wish, details } = body;
     if (!treeId) return res.status(400).json({ ok: false, error: 'treeId kerak' });
@@ -117,7 +190,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 4. Inline tugmalar bosilganda (Faqat ADMIN_CHAT_ID uchun)
+  // 3. Inline tugmalar bosilganda (Faqat ADMIN_CHAT_ID uchun)
   if (body.callback_query) {
     const cb = body.callback_query;
     const chatId = String(cb.message?.chat?.id || '');
@@ -223,7 +296,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 5. Oddiy matnli buyruqlar (/start, /magazin, /admin, /id)
+  // 4. Oddiy matnli buyruqlar (/start, /admin, /id)
   if (body.message && body.message.chat) {
     const chatId = String(body.message.chat.id);
     const text = (body.message.text || '').trim();
@@ -237,16 +310,16 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    if (text.startsWith('/magazin')) {
+  // 5. Oddiy matnli buyruqlar (/start, /admin, /id)
+  if (body.message && body.message.chat) {
+    const chatId = String(body.message.chat.id);
+    const text = (body.message.text || '').trim();
+
+    if (text === '/id') {
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
-        text: `🛍️ <b>QorYulduz Online Magazin (@qoryulduz)</b>\n\n⭐ <b>Telegram Stars</b> (50 ⭐ — 10 000 ⭐)\n💎 <b>Telegram Premium</b> (1 / 3 / 6 / 12 oy)\n🎁 <b>Eksklyuziv Sovg'alar</b>\n\nRasmiy kanalimizga o'tib narxlar va aksiyalar bilan tanishing:`,
-        parse_mode: 'HTML',
-        reply_markup: {
-          inline_keyboard: [
-            [{ text: '📢 @qoryulduz Magazin kanaliga kirish', url: 'https://t.me/qoryulduz' }]
-          ]
-        }
+        text: `🆔 <b>Sizning Telegram ID raqamingiz:</b>\n<code>${chatId}</code>`,
+        parse_mode: 'HTML'
       });
       return res.status(200).json({ ok: true });
     }
@@ -302,15 +375,47 @@ module.exports = async function handler(req, res) {
 
     if (text.startsWith('/start ref_')) {
       const refUid = text.replace('/start ref_', '').trim();
+      if (refUid && refUid !== chatId) {
+        const userDocUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/users/${encodeURIComponent(refUid)}`;
+        try {
+          const uRes = await fetch(userDocUrl);
+          let existingList = [];
+          if (uRes.ok) {
+            const uData = await uRes.json();
+            existingList = (uData.fields?.invitedUsers?.arrayValue?.values || []).map((v) => v.stringValue);
+          }
+          if (!existingList.includes(chatId)) {
+            const updatedValues = [...existingList, chatId].map((idStr) => ({ stringValue: idStr }));
+            await fetch(`${userDocUrl}?updateMask.fieldPaths=invitedUsers`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                fields: {
+                  invitedUsers: { arrayValue: { values: updatedValues } }
+                }
+              })
+            });
+            const newCount = updatedValues.length;
+            await tgApi(token, 'sendMessage', {
+              chat_id: refUid,
+              text: newCount >= 3
+                ? `🎉 <b>Tabriklaymiz! 3-do'stingiz ham qo'shildi (${newCount}/3)!</b>\n\nEndi ilovadagi <b>Missiyalar</b> bo'limiga kirib <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> mukofotingizni olishingiz mumkin!`
+                : `👥 <b>Yangi do'stingiz taklifingiz orqali qo'shildi!</b> (${newCount}/3)\n\nYana ${3 - newCount} ta do'st taklif qilsangiz <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> olasiz!`,
+              parse_mode: 'HTML'
+            });
+          }
+        } catch (e) {}
+      }
+
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
-        text: `🎁 <b>Do'stingiz sizni QorYulduzga taklif qildi!</b>\n\nIlovani oching va <b>+30 ❄️</b> boshlang'ich bonus tangalarni qo'lga kiriting:`,
+        text: `🎁 <b>Do'stingiz sizni QorYulduzga taklif qildi!</b>\n\nIlovani oching, o'z archangizni yarating va missiyalarni bajarib mukofotlar yutib oling:`,
         parse_mode: 'HTML',
         reply_markup: {
           inline_keyboard: [
             [
               {
-                text: `🎄 Bonusni olish va archa yaratish`,
+                text: `🎄 QorYulduzni ochish`,
                 web_app: { url: `https://qoryulduz.vercel.app/?ref=${encodeURIComponent(refUid)}` }
               }
             ]
@@ -337,7 +442,7 @@ module.exports = async function handler(req, res) {
     } else if (text.startsWith('/start')) {
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
-        text: `🎄 <b>QorYulduz botiga xush kelibsiz!</b>\n\nO'z archangizni yarating, missiyalarni bajarib ❄️ tangalar yig'ing va <b>@qoryulduz</b> magazinimizda Telegram Stars & Premium xizmatlaridan foydalaning!`,
+        text: `🎄 <b>QorYulduz botiga xush kelibsiz!</b>\n\nO'z archangizni yarating, do'stlaringizni sinab ko'ring va <b>Missiyalar</b> bo'limida 3 ta do'st taklif qilib <b>15 ⭐ Stars</b> yoki <b>3 000 so'm</b> mukofot yutib oling!`,
         parse_mode: 'HTML',
         reply_markup: {
           inline_keyboard: [
@@ -345,12 +450,6 @@ module.exports = async function handler(req, res) {
               {
                 text: `🎄 O'z archamni yaratish`,
                 web_app: { url: `https://qoryulduz.vercel.app/` }
-              }
-            ],
-            [
-              {
-                text: `⭐ QorYulduz Magazin (@qoryulduz)`,
-                url: `https://t.me/qoryulduz`
               }
             ]
           ]
