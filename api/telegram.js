@@ -43,6 +43,13 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  // 1.5 Faqat asosiy egasining Telegram ID sini tasdiqlash (Boshqaruv paneli uchun)
+  if (body.action === 'verify_admin') {
+    const userId = String(body.userId || '').trim();
+    const isAdmin = Boolean(adminId && userId && userId === adminId);
+    return res.status(200).json({ ok: true, isAdmin });
+  }
+
   // 2. @qoryulduz kanaliga obuna bo'lganini haqiqiy tekshirish (getChatMember)
   if (body.action === 'check_sub') {
     const userId = String(body.userId || '').trim();
