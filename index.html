@@ -175,18 +175,12 @@
         <span class="text-lg flex-shrink-0">✨</span>
         <div class="min-w-0 leading-tight">
           <div class="font-display font-extrabold text-sm sm:text-base bg-gradient-to-r from-amber-200 via-yellow-300 to-cyan-200 bg-clip-text text-transparent truncate">
-            QorYulduz
+            QorYulduz ✨
           </div>
-          <div id="hudOwnerLabel" class="text-[11px] text-slate-300 font-medium truncate max-w-[120px] sm:max-w-[200px]">
-            Parvizning archasi
+          <div id="hudOwnerLabel" class="text-[11px] text-slate-300 font-medium truncate max-w-[140px] sm:max-w-[220px]">
+            Sehrli Yangi Yil Archasi
           </div>
         </div>
-      </div>
-
-      <!-- Jonli Baza Holati -->
-      <div id="dbStatusBadge" class="glass-pill rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-bold text-slate-200 flex items-center gap-1 flex-shrink-0">
-        <span id="dbStatusDot">🟡</span>
-        <span id="dbStatusText">Ulanmoqda</span>
       </div>
     </div>
 
@@ -224,7 +218,7 @@
 
       <button id="openCreatorBtn" type="button" class="btn-gold touch-target rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
         <span>🎄</span>
-        <span>O'z archangni yarat</span>
+        <span>O'z archamni yaratish</span>
       </button>
     </div>
   </header>
@@ -343,31 +337,43 @@
 
   <!-- ==================== 3. PASTKI HARAKAT PANELI ==================== -->
   <section class="relative z-20 w-full max-w-[100vw] px-3 pb-4 sm:px-6 sm:pb-6 flex justify-center">
-    <div class="glass-card w-full max-w-[560px] rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+    <div class="glass-card w-full max-w-[580px] rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
       <div class="flex-1 text-center sm:text-left min-w-0">
         <h1 id="dockTitle" class="font-display font-extrabold text-base sm:text-lg text-white leading-snug break-words">
-          Parviz seni QorYulduz archasiga chaqirdi ✨
+          Do'stlaringiz sizni qanchalik yaxshi biladi? 🎄
         </h1>
         <p id="dockSubtitle" class="text-xs text-slate-300 mt-1 leading-relaxed break-words">
-          Savollarga sirli tarzda javob ber, uni qanchalik bilishingni tekshir va archaga o'yinchoq os!
+          Savollar tuzing, sehrli archangizni yarating va do'stlaringiz qoldirgan o'yinchoq hamda tilaklarni tomosha qiling! 🎁
         </p>
       </div>
-      <div id="dockStartForm" class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+
+      <!-- 1-HOLAT: ASOSIY SAHIFA (?t= yo'q) — Archani ko'rgach savol tuzish tugmasi -->
+      <div id="dockLandingActions" class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <button id="landingCreateBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-5 py-3 text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1.5">
+          <span>🎄 Savol tuzish va do'stni sinash</span>
+        </button>
+      </div>
+
+      <!-- 2-HOLAT: ULASHILGAN ARCHA (?t=<treeId>) — Do'st ism kiritib javob beradi -->
+      <div id="dockStartForm" class="hidden w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2">
         <input
           id="guestNameInput"
           type="text"
           maxlength="24"
           placeholder="Ismingiz..."
           autocomplete="off"
-          class="touch-target w-full sm:w-40 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400"
+          class="touch-target w-full sm:w-36 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400"
         />
-        <button id="startQuizBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-5 py-2.5 text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1">
-          <span>Boshladik</span>
-          <span>🚀</span>
+        <button id="startQuizBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1">
+          <span>🎁 Javob berish</span>
+        </button>
+        <button id="shareCurrentTreeBtn" type="button" title="Havolani ulashish" class="glass-pill touch-target rounded-xl px-3 py-2.5 text-xs font-bold text-cyan-200 whitespace-nowrap flex items-center justify-center gap-1">
+          <span>🔗 Ulashish</span>
         </button>
       </div>
+
       <div id="dockClosedBanner" class="hidden w-full sm:w-auto bg-rose-500/15 border border-rose-400/35 rounded-2xl px-4 py-2.5 text-xs font-bold text-rose-200 text-center">
-        🔒 Test hozircha egasi tomonidan yopilgan
+        🔒 Test vaqtincha yopilgan
       </div>
     </div>
   </section>
@@ -683,6 +689,15 @@
 
       <!-- TASDIQLANGAN 3 BO'LIMLI ADMIN PANELI -->
       <div id="manageDashboard" class="hidden space-y-4">
+        <!-- Jonli Baza Holati (Faqat Admin Panel ichida ko'rinadi) -->
+        <div class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-2xl px-3 py-2">
+          <span class="text-[11px] font-semibold text-slate-300">Tizim va ma'lumotlar bazasi holati</span>
+          <div id="dbStatusBadge" class="glass-pill rounded-full px-2.5 py-1 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 flex-shrink-0">
+            <span id="dbStatusDot">🟡</span>
+            <span id="dbStatusText">Ulanmoqda</span>
+          </div>
+        </div>
+
         <div class="grid grid-cols-3 gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10">
           <button type="button" data-mtab="responses" class="admin-tab-btn touch-target rounded-xl px-2 py-2 text-[11px] sm:text-xs font-extrabold bg-amber-400 text-slate-950">
             📋 Javoblar
@@ -1067,27 +1082,31 @@
     ];
 
     const DEMO_ORNAMENTS = [
-      { id: "d1", guestName: "Jasur", score: 9, total: 10, shape: "star", color: "#f59e0b", wish: "Yangi yilda barcha orzularing ushalsin do'stim!", likes: 4, answers: [] },
-      { id: "d2", guestName: "Madina", score: 8, total: 10, shape: "heart", color: "#ec4899", wish: "2027-yil eng baxtli yiling bo'lsin ✨", likes: 6, answers: [] },
-      { id: "d3", guestName: "Azizbek", score: 6, total: 10, shape: "gift", color: "#38bdf8", wish: "Omad va muvaffaqiyat doim hamrohing bo'lsin!", likes: 2, answers: [] }
+      { id: "d1", isPreview: true, guestName: "Yulduzcha", score: 10, total: 10, shape: "star", color: "#f59e0b", wish: "Do'stlaringizning javoblari shunday yulduz bo'lib osiladi ✨", likes: 5, answers: [] },
+      { id: "d2", isPreview: true, guestName: "Tilak", score: 9, total: 10, shape: "heart", color: "#ec4899", wish: "Har bir do'stingiz sizga samimiy tilak yozib qoldiradi ❤️", likes: 8, answers: [] },
+      { id: "d3", isPreview: true, guestName: "Sovg'a", score: 8, total: 10, shape: "gift", color: "#38bdf8", wish: "Savollar tuzing va do'stlaringizni sinab ko'ring! 🎁", likes: 4, answers: [] },
+      { id: "d4", isPreview: true, guestName: "Qor", score: 9, total: 10, shape: "snow", color: "#10b981", wish: "Archangizda 200+ o'yinchoq sig'adigan joy bor ❄️", likes: 6, answers: [] },
+      { id: "d5", isPreview: true, guestName: "Toj", score: 10, total: 10, shape: "crown", color: "#a855f7", wish: "Eng yaqin do'stingizni reytingda aniqlang! 👑", likes: 7, answers: [] }
     ];
 
     /* ==================== 6. ILOVA HOLATI (STATE) ==================== */
     const urlParams = new URLSearchParams(window.location.search);
     const treeIdFromUrl = urlParams.get("t");
 
+    const LANDING_TITLE = "Do'stlaringiz sizni qanchalik yaxshi biladi? 🎄";
+    const LANDING_SUBTITLE = "Savollar tuzing, sehrli archangizni yarating va do'stlaringiz qoldirgan o'yinchoq hamda tilaklarni tomosha qiling! 🎁";
     const DEFAULT_WELCOME_TEXT = "Savollarga sirli tarzda javob ber, uni qanchalik bilishingni tekshir va archaga o'yinchoq os!";
 
     let appState = {
       treeId: treeIdFromUrl || "demo",
-      ownerName: "Parviz",
-      welcomeText: DEFAULT_WELCOME_TEXT,
+      ownerName: "",
+      welcomeText: LANDING_SUBTITLE,
       telegramChatId: "",
       pin: "",
       quizOpen: true,
       showLeaderboard: true,
       snowIntensity: "normal",
-      questions: QUESTION_BANK.slice(0, 10),
+      questions: QUESTION_BANK.slice(0, 5),
       ornaments: [...DEMO_ORNAMENTS],
       bgTheme: "theme-aurora",
       lightMode: "colorful",
@@ -1417,7 +1436,13 @@
         el.addEventListener("click", (e) => {
           e.stopPropagation();
           const found = appState.ornaments.find((o) => o.id === el.dataset.oid);
-          if (found) openOrnamentDetail(found);
+          if (!found) return;
+          if (found.isPreview || appState.treeId === "demo") {
+            playChime("tap");
+            showToast("✨ O'z archangizni yarating — do'stlaringizning javoblari va tilaklari shunday o'yinchoq bo'lib osiladi!");
+            return;
+          }
+          openOrnamentDetail(found);
         });
       });
 
@@ -1455,21 +1480,38 @@
     function syncTopManageButtonVisibility() {
       const manageBtn = document.getElementById("manageTreeBtn");
       if (!manageBtn) return;
-      const canShow = appState.treeId !== "demo" && isBrowserCreatorOfTree(appState.treeId);
+      const canShow = Boolean(appState.treeId) && isBrowserCreatorOfTree(appState.treeId);
       manageBtn.style.display = canShow ? "inline-flex" : "none";
     }
 
     function syncDockUI() {
+      const landingActions = document.getElementById("dockLandingActions");
       const startForm = document.getElementById("dockStartForm");
       const closedBanner = document.getElementById("dockClosedBanner");
       const subtitleEl = document.getElementById("dockSubtitle");
+
+      if (appState.treeId === "demo") {
+        if (subtitleEl) subtitleEl.textContent = LANDING_SUBTITLE;
+        landingActions.classList.remove("hidden");
+        landingActions.classList.add("flex");
+        startForm.classList.add("hidden");
+        startForm.classList.remove("flex");
+        closedBanner.classList.add("hidden");
+        syncTopManageButtonVisibility();
+        return;
+      }
+
+      landingActions.classList.add("hidden");
+      landingActions.classList.remove("flex");
       if (subtitleEl) subtitleEl.textContent = appState.welcomeText || DEFAULT_WELCOME_TEXT;
 
       if (appState.quizOpen === false) {
         startForm.classList.add("hidden");
+        startForm.classList.remove("flex");
         closedBanner.classList.remove("hidden");
       } else {
         startForm.classList.remove("hidden");
+        startForm.classList.add("flex");
         closedBanner.classList.add("hidden");
       }
       syncTopManageButtonVisibility();
@@ -1496,13 +1538,13 @@
 
       if (!treeId || treeId === "demo") {
         appState.treeId = "demo";
-        appState.ownerName = "Parviz";
-        appState.welcomeText = DEFAULT_WELCOME_TEXT;
+        appState.ownerName = "";
+        appState.welcomeText = LANDING_SUBTITLE;
         appState.telegramChatId = "";
         appState.quizOpen = true;
         appState.showLeaderboard = true;
         appState.snowIntensity = "normal";
-        appState.questions = QUESTION_BANK.slice(0, 10);
+        appState.questions = QUESTION_BANK.slice(0, 5);
         appState.ornaments = [...DEMO_ORNAMENTS];
         updateHeaderAndDock();
         applyThemeAndLights();
@@ -1617,8 +1659,13 @@
     }
 
     function updateHeaderAndDock() {
-      document.getElementById("hudOwnerLabel").textContent = `${appState.ownerName}ning archasi`;
-      document.getElementById("dockTitle").textContent = `${appState.ownerName} seni QorYulduz archasiga chaqirdi ✨`;
+      if (appState.treeId === "demo" || !appState.ownerName) {
+        document.getElementById("hudOwnerLabel").textContent = "Sehrli Yangi Yil Archasi";
+        document.getElementById("dockTitle").textContent = LANDING_TITLE;
+      } else {
+        document.getElementById("hudOwnerLabel").textContent = `${appState.ownerName}ning archasi`;
+        document.getElementById("dockTitle").textContent = `${appState.ownerName} seni QorYulduz archasiga chaqirdi ✨`;
+      }
       syncDockUI();
     }
 
@@ -2763,7 +2810,7 @@
       let logoTapCount = 0;
       let logoTapTimer = null;
       document.getElementById("brandLogoTrigger").onclick = () => {
-        if (appState.treeId === "demo") return;
+        if (!appState.treeId) return;
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
@@ -2992,6 +3039,11 @@
 
       // Archa yaratish studiyasi
       document.getElementById("openCreatorBtn").onclick = openCreatorModal;
+      document.getElementById("landingCreateBtn").onclick = openCreatorModal;
+      document.getElementById("shareCurrentTreeBtn").onclick = () => {
+        const currentUrl = `${window.location.origin}${window.location.pathname}?t=${appState.treeId}`;
+        copyTextSafe(currentUrl);
+      };
       document.getElementById("closeCreatorBtn").onclick = () => {
         document.getElementById("creatorModal").classList.add("hidden");
         document.getElementById("creatorModal").classList.remove("flex");
@@ -3054,7 +3106,11 @@
       initCanvasFX();
       initZoomAndPan();
       bindAllEvents();
-      subscribeToTree(treeIdFromUrl || "demo");
+      if (treeIdFromUrl) {
+        subscribeToTree(treeIdFromUrl);
+      } else {
+        subscribeToTree("demo");
+      }
     });
   </script>
 </body>
