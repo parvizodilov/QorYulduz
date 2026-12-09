@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // 2. Saytdan keladigan yangi test natijasini egasiga yuborish
+  // 2. Do'st testni tugatganda FAQAT savol tuzgan egasining Telegramiga yuborish
   if (body.action === 'notify') {
     const { treeId, friendName, score, total, wish, details } = body;
     if (!treeId) return res.status(400).json({ ok: false, error: 'treeId kerak' });
@@ -51,9 +51,11 @@ module.exports = async function handler(req, res) {
     if (!docRes.ok) return res.status(404).json({ ok: false, error: 'Archa topilmadi' });
 
     const docData = await docRes.json();
-    const chatId = docData.fields?.telegramChatId?.stringValue || adminId;
-    if (!chatId) {
-      return res.status(200).json({ ok: false, reason: 'Telegram ulanmagan' });
+    const f = docData.fields || {};
+    const targetChatId = f.telegramChatId?.stringValue || f.ownerTgId?.stringValue || '';
+
+    if (!targetChatId) {
+      return res.status(200).json({ ok: false, reason: 'Archa egasining Telegram ID si topilmadi' });
     }
 
     const percent = total > 0 ? Math.round((score / total) * 100) : 0;
@@ -68,7 +70,7 @@ module.exports = async function handler(req, res) {
     }
 
     await tgApi(token, 'sendMessage', {
-      chat_id: chatId,
+      chat_id: targetChatId,
       text,
       parse_mode: 'HTML'
     });
@@ -117,14 +119,17 @@ module.exports = async function handler(req, res) {
           const f = doc.fields || {};
           if (action === 'open') {
             const nextVal = !(f.isOpen?.booleanValue !== false);
-            await patchTreeField(baseDocUrl, treeId, 'isOpen', { booleanValue: nextVal });
+            await patchTreeFields(baseDocUrl, treeId, { isOpen: { booleanValue: nextVal } });
           } else {
             const nextVal = !(f.showLeaderboard?.booleanValue !== false);
-            await patchTreeField(baseDocUrl, treeId, 'showLeaderboard', { booleanValue: nextVal });
+            await patchTreeFields(baseDocUrl, treeId, { showLeaderboard: { booleanValue: nextVal } });
           }
         }
       } else if (action === 'tg') {
-        await patchTreeField(baseDocUrl, treeId, 'telegramChatId', { stringValue: chatId });
+        await patchTreeFields(baseDocUrl, treeId, {
+          telegramChatId: { stringValue: chatId },
+          ownerTgId: { stringValue: chatId }
+        });
       } else if (action === 'top') {
         const toppers = ['star', 'snowflake', 'crown', 'crystal'];
         const docRes = await fetch(`${baseDocUrl}/${encodeURIComponent(treeId)}`);
@@ -132,7 +137,7 @@ module.exports = async function handler(req, res) {
           const doc = await docRes.json();
           const cur = doc.fields?.topper?.stringValue || 'star';
           const next = toppers[(toppers.indexOf(cur) + 1) % toppers.length];
-          await patchTreeField(baseDocUrl, treeId, 'topper', { stringValue: next });
+          await patchTreeFields(baseDocUrl, treeId, { topper: { stringValue: next } });
         }
       } else if (action === 'clr1') {
         await tgApi(token, 'editMessageText', {
@@ -151,7 +156,7 @@ module.exports = async function handler(req, res) {
         });
         return res.status(200).json({ ok: true });
       } else if (action === 'clr2') {
-        await patchTreeField(baseDocUrl, treeId, 'ornaments', { arrayValue: { values: [] } });
+        await patchTreeFields(baseDocUrl, treeId, { ornaments: { arrayValue: { values: [] } } });
       } else if (action === 'res') {
         const resView = await buildResultsView(baseDocUrl, treeId);
         await tgApi(token, 'editMessageText', {
@@ -178,7 +183,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 4. Oddiy matnli buyruqlar (/start, /admin, /id)
+  // 4. Oddiy matnli buyruqlar (/start t_..., /start connect_..., /admin, /id)
   if (body.message && body.message.chat) {
     const chatId = String(body.message.chat.id);
     const text = (body.message.text || '').trim();
@@ -186,23 +191,14 @@ module.exports = async function handler(req, res) {
     if (text === '/id') {
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
-        text: `🆔 <b>Sizning Telegram ID raqamingiz:</b>\n<code>${chatId}</code>\n\nShuni nusxalab Vercel → Environment Variables bo'limiga <b>ADMIN_CHAT_ID</b> nomi bilan qo'shing.`,
+        text: `🆔 <b>Sizning Telegram ID raqamingiz:</b>\n<code>${chatId}</code>`,
         parse_mode: 'HTML'
       });
       return res.status(200).json({ ok: true });
     }
 
     if (text.startsWith('/admin')) {
-      if (!adminId) {
-        await tgApi(token, 'sendMessage', {
-          chat_id: chatId,
-          text: `🔐 <b>Boshqaruv panelini faqat o'zingizga ulash uchun:</b>\n\n1. Sizning Telegram ID raqamingiz: <code>${chatId}</code>\n2. Vercel → <b>Settings → Environment Variables</b> ga kiring.\n3. Key: <code>ADMIN_CHAT_ID</code> | Value: <code>${chatId}</code> qilib saqlang.\n\nShundan so'ng <b>/admin</b> paneli faqat sizda ochiladi!`,
-          parse_mode: 'HTML'
-        });
-        return res.status(200).json({ ok: true });
-      }
-
-      if (chatId !== adminId) {
+      if (!adminId || chatId !== adminId) {
         await tgApi(token, 'sendMessage', {
           chat_id: chatId,
           text: `⛔ <b>Ruxsat yo'q!</b>\n\nBoshqaruv paneli faqat bot egasi uchun ochiladi.`,
@@ -221,9 +217,42 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    // Do'st ulashilgan archa silkasi orqali botga kirganda (?start=t_<treeId>)
+    if (text.startsWith('/start t_')) {
+      const treeId = text.replace('/start t_', '').trim();
+      let ownerName = "Do'stingiz";
+      try {
+        const docRes = await fetch(`${baseDocUrl}/${encodeURIComponent(treeId)}`);
+        if (docRes.ok) {
+          const doc = await docRes.json();
+          ownerName = doc.fields?.creatorName?.stringValue || ownerName;
+        }
+      } catch (e) {}
+
+      await tgApi(token, 'sendMessage', {
+        chat_id: chatId,
+        text: `🎄 <b>${escapeHtml(ownerName)} seni QorYulduz archasiga chaqirdi!</b>\n\nPastdagi tugmani bosib Telegramning o'zida savollarga javob ber va archaga o'z o'yinchog'ingni os ✨`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              {
+                text: `🎄 ${ownerName}ning archasini ochish`,
+                web_app: { url: `https://qoryulduz.vercel.app/?t=${encodeURIComponent(treeId)}` }
+              }
+            ]
+          ]
+        }
+      });
+      return res.status(200).json({ ok: true });
+    }
+
     if (text.startsWith('/start connect_')) {
       const treeId = text.replace('/start connect_', '').trim();
-      const ok = await patchTreeField(baseDocUrl, treeId, 'telegramChatId', { stringValue: chatId });
+      const ok = await patchTreeFields(baseDocUrl, treeId, {
+        telegramChatId: { stringValue: chatId },
+        ownerTgId: { stringValue: chatId }
+      });
 
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
@@ -236,7 +265,17 @@ module.exports = async function handler(req, res) {
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
         text: `🎄 <b>QorYulduz botiga xush kelibsiz!</b>\n\nPastdagi <b>🎄 QorYulduz</b> tugmasini bosib o'z archangizni yarating. Do'stlaringiz savollarga javob berishi bilanoq natijalari shu yerga keladi!`,
-        parse_mode: 'HTML'
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              {
+                text: `🎄 O'z archamni yaratish`,
+                web_app: { url: `https://qoryulduz.vercel.app/` }
+              }
+            ]
+          ]
+        }
       });
     }
   }
@@ -257,7 +296,7 @@ async function buildTreesListView(baseDocUrl) {
 
   if (docs.length === 0) {
     return {
-      text: `🛠 <b>QorYulduz — Shaxsiy Boshqaruv Paneli</b>\n\nHozircha bazada archa topilmadi. Saytga kirib birinchi archangizni yarating!`,
+      text: `🛠 <b>QorYulduz — Shaxsiy Boshqaruv Paneli</b>\n\nHozircha bazada archa topilmadi.`,
       keyboard: [[{ text: '🔄 Yangilash', callback_data: 'adm:list' }]]
     };
   }
@@ -266,7 +305,7 @@ async function buildTreesListView(baseDocUrl) {
   docs.forEach((doc) => {
     const id = doc.name.split('/').pop();
     const f = doc.fields || {};
-    const owner = f.ownerName?.stringValue || 'Archa';
+    const owner = f.creatorName?.stringValue || f.ownerName?.stringValue || 'Archa';
     const count = (f.ornaments?.arrayValue?.values || []).length;
     const statusIcon = f.isOpen?.booleanValue !== false ? '🟢' : '🔴';
     keyboard.push([
@@ -292,23 +331,23 @@ async function buildTreeDetailView(baseDocUrl, treeId) {
 
   const doc = await res.json();
   const f = doc.fields || {};
-  const owner = f.ownerName?.stringValue || "Noma'lum";
+  const owner = f.creatorName?.stringValue || f.ownerName?.stringValue || "Noma'lum";
   const isOpen = f.isOpen?.booleanValue !== false;
   const showLb = f.showLeaderboard?.booleanValue !== false;
-  const tgConnected = Boolean(f.telegramChatId?.stringValue);
-  const topperMap = { star: '⭐ Yulduz', snowflake: '❄️ Qor parchasi', crown: '👑 Oltin toj', crystal: '💎 Kristall' };
+  const tgConnected = Boolean(f.telegramChatId?.stringValue || f.ownerTgId?.stringValue);
+  const topperMap = { star: '⭐ Yulduz', snow: '❄️ Qor parchasi', crown: '👑 Oltin toj', crystal: '💎 Kristall' };
   const topperLabel = topperMap[f.topper?.stringValue || 'star'] || '⭐ Yulduz';
   const ornaments = f.ornaments?.arrayValue?.values || [];
   const qCount = (f.questions?.arrayValue?.values || []).length;
 
   let text = `🎄 <b>${escapeHtml(owner)} — Archa sozlamalari</b>\n\n`;
-  text += `🔗 <b>Silka:</b> https://qoryulduz.vercel.app/?t=${escapeHtml(treeId)}\n`;
+  text += `🔗 <b>Telegram silka:</b> https://t.me/qoryulduz_bot?start=t_${escapeHtml(treeId)}\n`;
   text += `❓ <b>Savollar soni:</b> ${qCount} ta\n`;
   text += `👥 <b>Javob berganlar:</b> ${ornaments.length} ta do'st\n`;
   text += `🚦 <b>Test holati:</b> ${isOpen ? '🟢 Ochiq' : '🔴 Yopiq'}\n`;
   text += `🏆 <b>Reyting:</b> ${showLb ? '👁️ Hammaga ko‘rinadi' : '🙈 Yashirin'}\n`;
   text += `✨ <b>Archa uchi:</b> ${topperLabel}\n`;
-  text += `📲 <b>Xabarnoma:</b> ${tgConnected ? '✅ Ulangan' : '❌ Ulanmagan'}`;
+  text += `📲 <b>Egasi Telegrami:</b> ${tgConnected ? '✅ Ulangan' : '❌ Ulanmagan'}`;
 
   const keyboard = [
     [{ text: `📋 Javoblarni ko'rish (${ornaments.length})`, callback_data: `adm:res:${treeId}` }],
@@ -322,7 +361,7 @@ async function buildTreeDetailView(baseDocUrl, treeId) {
     ],
     [{ text: '🧹 Archani tozalash (0 qilish)', callback_data: `adm:clr1:${treeId}` }],
     [
-      { text: '🌐 Saytda ochish', web_app: { url: `https://qoryulduz.vercel.app/?t=${treeId}` } },
+      { text: '🌐 Telegramda ochish', web_app: { url: `https://qoryulduz.vercel.app/?t=${treeId}` } },
       { text: '⬅️ Orqaga', callback_data: 'adm:list' }
     ]
   ];
@@ -341,7 +380,7 @@ async function buildResultsView(baseDocUrl, treeId) {
 
   const doc = await res.json();
   const f = doc.fields || {};
-  const owner = f.ownerName?.stringValue || 'Archa';
+  const owner = f.creatorName?.stringValue || f.ownerName?.stringValue || 'Archa';
   const ornaments = f.ornaments?.arrayValue?.values || [];
 
   let text = `📋 <b>${escapeHtml(owner)} — Do'stlar natijalari</b>\n\n`;
@@ -350,7 +389,7 @@ async function buildResultsView(baseDocUrl, treeId) {
   } else {
     ornaments.slice(-20).reverse().forEach((item, idx) => {
       const of = item.mapValue?.fields || {};
-      const name = of.name?.stringValue || "Noma'lum";
+      const name = of.guestName?.stringValue || of.name?.stringValue || "Noma'lum";
       const score = Number(of.score?.integerValue ?? of.score?.doubleValue ?? 0);
       const total = Number(of.total?.integerValue ?? of.total?.doubleValue ?? 0);
       const wish = of.wish?.stringValue || '';
@@ -365,16 +404,15 @@ async function buildResultsView(baseDocUrl, treeId) {
   };
 }
 
-async function patchTreeField(baseDocUrl, treeId, fieldName, fieldValueObj) {
-  const patchUrl = `${baseDocUrl}/${encodeURIComponent(treeId)}?updateMask.fieldPaths=${encodeURIComponent(fieldName)}`;
+async function patchTreeFields(baseDocUrl, treeId, fieldsObj) {
+  const queryParams = Object.keys(fieldsObj)
+    .map((k) => `updateMask.fieldPaths=${encodeURIComponent(k)}`)
+    .join('&');
+  const patchUrl = `${baseDocUrl}/${encodeURIComponent(treeId)}?${queryParams}`;
   const res = await fetch(patchUrl, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      fields: {
-        [fieldName]: fieldValueObj
-      }
-    })
+    body: JSON.stringify({ fields: fieldsObj })
   });
   return res.ok;
 }
