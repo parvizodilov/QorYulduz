@@ -21,6 +21,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         commands: [
           { command: 'start', description: '🎄 QorYulduz botini ishga tushirish' },
+          { command: 'magazin', description: '⭐ QorYulduz Stars & Premium Magazin' },
           { command: 'admin', description: '🛠 Shaxsiy boshqaruv paneli (faqat egasi)' }
         ]
       })
@@ -42,7 +43,39 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  // 2. Do'st testni tugatganda FAQAT savol tuzgan egasining Telegramiga yuborish
+  // 2. @qoryulduz kanaliga obuna bo'lganini haqiqiy tekshirish (getChatMember)
+  if (body.action === 'check_sub') {
+    const userId = String(body.userId || '').trim();
+    const channel = String(body.channel || '@qoryulduz').trim();
+    if (!userId) {
+      return res.status(400).json({ ok: false, subscribed: false, error: 'userId kerak' });
+    }
+
+    try {
+      const checkUrl = `https://api.telegram.org/bot${token}/getChatMember?chat_id=${encodeURIComponent(channel)}&user_id=${encodeURIComponent(userId)}`;
+      const tgRes = await fetch(checkUrl);
+      const tgData = await tgRes.json();
+
+      if (!tgData.ok) {
+        const desc = String(tgData.description || '');
+        const botNotAdmin = desc.toLowerCase().includes('inaccessible') || desc.toLowerCase().includes('chat not found') || desc.toLowerCase().includes('administrator');
+        return res.status(200).json({
+          ok: true,
+          subscribed: false,
+          botNotAdmin,
+          error: desc
+        });
+      }
+
+      const status = tgData.result?.status || 'left';
+      const subscribed = ['member', 'administrator', 'creator'].includes(status);
+      return res.status(200).json({ ok: true, subscribed, status });
+    } catch (e) {
+      return res.status(200).json({ ok: false, subscribed: false, error: 'Tarmoq xatoligi' });
+    }
+  }
+
+  // 3. Do'st testni tugatganda FAQAT savol tuzgan egasining Telegramiga yuborish
   if (body.action === 'notify') {
     const { treeId, friendName, score, total, wish, details } = body;
     if (!treeId) return res.status(400).json({ ok: false, error: 'treeId kerak' });
@@ -77,7 +110,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 3. Inline tugmalar bosilganda (Faqat ADMIN_CHAT_ID uchun)
+  // 4. Inline tugmalar bosilganda (Faqat ADMIN_CHAT_ID uchun)
   if (body.callback_query) {
     const cb = body.callback_query;
     const chatId = String(cb.message?.chat?.id || '');
@@ -131,7 +164,7 @@ module.exports = async function handler(req, res) {
           ownerTgId: { stringValue: chatId }
         });
       } else if (action === 'top') {
-        const toppers = ['star', 'snowflake', 'crown', 'crystal'];
+        const toppers = ['star', 'snow', 'crown', 'crystal'];
         const docRes = await fetch(`${baseDocUrl}/${encodeURIComponent(treeId)}`);
         if (docRes.ok) {
           const doc = await docRes.json();
@@ -183,7 +216,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   }
 
-  // 4. Oddiy matnli buyruqlar (/start t_..., /start connect_..., /admin, /id)
+  // 5. Oddiy matnli buyruqlar (/start, /magazin, /admin, /id)
   if (body.message && body.message.chat) {
     const chatId = String(body.message.chat.id);
     const text = (body.message.text || '').trim();
@@ -193,6 +226,20 @@ module.exports = async function handler(req, res) {
         chat_id: chatId,
         text: `🆔 <b>Sizning Telegram ID raqamingiz:</b>\n<code>${chatId}</code>`,
         parse_mode: 'HTML'
+      });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (text.startsWith('/magazin')) {
+      await tgApi(token, 'sendMessage', {
+        chat_id: chatId,
+        text: `🛍️ <b>QorYulduz Online Magazin (@qoryulduz)</b>\n\n⭐ <b>Telegram Stars</b> (50 ⭐ — 10 000 ⭐)\n💎 <b>Telegram Premium</b> (1 / 3 / 6 / 12 oy)\n🎁 <b>Eksklyuziv Sovg'alar</b>\n\nRasmiy kanalimizga o'tib narxlar va aksiyalar bilan tanishing:`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: '📢 @qoryulduz Magazin kanaliga kirish', url: 'https://t.me/qoryulduz' }]
+          ]
+        }
       });
       return res.status(200).json({ ok: true });
     }
@@ -217,7 +264,6 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
-    // Do'st ulashilgan archa silkasi orqali botga kirganda (?start=t_<treeId>)
     if (text.startsWith('/start t_')) {
       const treeId = text.replace('/start t_', '').trim();
       let ownerName = "Do'stingiz";
@@ -247,6 +293,26 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
 
+    if (text.startsWith('/start ref_')) {
+      const refUid = text.replace('/start ref_', '').trim();
+      await tgApi(token, 'sendMessage', {
+        chat_id: chatId,
+        text: `🎁 <b>Do'stingiz sizni QorYulduzga taklif qildi!</b>\n\nIlovani oching va <b>+30 ❄️</b> boshlang'ich bonus tangalarni qo'lga kiriting:`,
+        parse_mode: 'HTML',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              {
+                text: `🎄 Bonusni olish va archa yaratish`,
+                web_app: { url: `https://qoryulduz.vercel.app/?ref=${encodeURIComponent(refUid)}` }
+              }
+            ]
+          ]
+        }
+      });
+      return res.status(200).json({ ok: true });
+    }
+
     if (text.startsWith('/start connect_')) {
       const treeId = text.replace('/start connect_', '').trim();
       const ok = await patchTreeFields(baseDocUrl, treeId, {
@@ -264,7 +330,7 @@ module.exports = async function handler(req, res) {
     } else if (text.startsWith('/start')) {
       await tgApi(token, 'sendMessage', {
         chat_id: chatId,
-        text: `🎄 <b>QorYulduz botiga xush kelibsiz!</b>\n\nPastdagi <b>🎄 QorYulduz</b> tugmasini bosib o'z archangizni yarating. Do'stlaringiz savollarga javob berishi bilanoq natijalari shu yerga keladi!`,
+        text: `🎄 <b>QorYulduz botiga xush kelibsiz!</b>\n\nO'z archangizni yarating, missiyalarni bajarib ❄️ tangalar yig'ing va <b>@qoryulduz</b> magazinimizda Telegram Stars & Premium xizmatlaridan foydalaning!`,
         parse_mode: 'HTML',
         reply_markup: {
           inline_keyboard: [
@@ -272,6 +338,12 @@ module.exports = async function handler(req, res) {
               {
                 text: `🎄 O'z archamni yaratish`,
                 web_app: { url: `https://qoryulduz.vercel.app/` }
+              }
+            ],
+            [
+              {
+                text: `⭐ QorYulduz Magazin (@qoryulduz)`,
+                url: `https://t.me/qoryulduz`
               }
             ]
           ]
@@ -427,7 +499,7 @@ async function tgApi(token, method, payload) {
 
 function escapeHtml(str) {
   return String(str)
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
