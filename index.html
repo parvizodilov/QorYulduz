@@ -216,6 +216,12 @@
         <span id="ornamentCountBadge" class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
       </button>
 
+      <button id="missionsShopBtn" type="button" class="glass-pill touch-target rounded-xl px-2.5 py-1.5 text-xs font-bold text-cyan-200 border-cyan-400/35 flex items-center gap-1.5">
+        <span>🎯</span>
+        <span class="hidden sm:inline">Missiyalar</span>
+        <span id="userCoinsBadge" class="bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">50 ❄️</span>
+      </button>
+
       <button id="openCreatorBtn" type="button" class="btn-gold touch-target rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
         <span>🎄</span>
         <span>O'z archamni yaratish</span>
@@ -355,21 +361,27 @@
       </div>
 
       <!-- 2-HOLAT: ULASHILGAN ARCHA (?t=<treeId>) — Do'st ism kiritib javob beradi -->
-      <div id="dockStartForm" class="hidden w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <input
-          id="guestNameInput"
-          type="text"
-          maxlength="24"
-          placeholder="Ismingiz..."
-          autocomplete="off"
-          class="touch-target w-full sm:w-36 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400"
-        />
-        <button id="startQuizBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1">
-          <span>🎁 Javob berish</span>
-        </button>
-        <button id="shareCurrentTreeBtn" type="button" title="Havolani ulashish" class="glass-pill touch-target rounded-xl px-3 py-2.5 text-xs font-bold text-cyan-200 whitespace-nowrap flex items-center justify-center gap-1">
-          <span>🔗 Ulashish</span>
-        </button>
+      <div id="dockStartForm" class="hidden w-full sm:w-auto flex-col gap-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input
+            id="guestNameInput"
+            type="text"
+            maxlength="24"
+            placeholder="Ismingiz..."
+            autocomplete="off"
+            class="touch-target w-full sm:w-36 bg-white/10 border border-white/20 focus:border-amber-300 outline-none rounded-xl px-3.5 py-2.5 text-white placeholder-slate-400"
+          />
+          <button id="startQuizBtn" type="button" class="btn-gold touch-target w-full sm:w-auto rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1">
+            <span>🎁 Javob berish</span>
+          </button>
+          <button id="shareCurrentTreeBtn" type="button" title="Havolani ulashish" class="glass-pill touch-target rounded-xl px-3 py-2.5 text-xs font-bold text-cyan-200 whitespace-nowrap flex items-center justify-center gap-1">
+            <span>🔗 Ulashish</span>
+          </button>
+        </div>
+        <label class="flex items-center justify-center sm:justify-start gap-2 text-[11px] text-slate-300 cursor-pointer select-none px-1">
+          <input id="anonModeCheckbox" type="checkbox" class="w-3.5 h-3.5 accent-amber-400 rounded" />
+          <span>🎭 Sirli Do'st bo'lib qolish <span class="text-amber-300 font-semibold">(archada ismingiz yashirinadi)</span></span>
+        </label>
       </div>
 
       <div id="dockClosedBanner" class="hidden w-full sm:w-auto bg-rose-500/15 border border-rose-400/35 rounded-2xl px-4 py-2.5 text-xs font-bold text-rose-200 text-center">
@@ -893,6 +905,76 @@
     </div>
   </div>
 
+  <!-- ==================== 10. MISSIYALAR & VIP DO'KON MODALI ==================== -->
+  <div id="missionsShopModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/85 backdrop-blur-md p-2 sm:p-4">
+    <div class="glass-card w-full max-w-[560px] max-h-[90dvh] overflow-y-auto custom-scroll rounded-t-3xl sm:rounded-3xl p-4 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display font-extrabold text-base sm:text-xl text-white">🎯 Missiyalar & VIP Do'kon</h2>
+          <p class="text-[11px] text-slate-300">Topshiriqlarni bajaring, ❄️ tangalar yig'ing va VIP bezaklarni oching</p>
+        </div>
+        <button id="closeMissionsShopBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <!-- Foydalanuvchi balansi kartasi -->
+      <div class="grid grid-cols-3 gap-2 bg-white/5 border border-white/10 rounded-2xl p-3 mb-4 text-center">
+        <div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">Qor Tangalari</div>
+          <div id="shopCoinsDisplay" class="font-display font-black text-lg text-cyan-300 mt-0.5">50 ❄️</div>
+        </div>
+        <div class="border-x border-white/10">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">Takliflar</div>
+          <div id="shopRefCountDisplay" class="font-display font-black text-lg text-amber-300 mt-0.5">0 ta</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">Maqom</div>
+          <div id="shopVipStatusDisplay" class="font-display font-black text-sm text-emerald-300 mt-1">🎄 Oddiy</div>
+        </div>
+      </div>
+
+      <!-- Tab tugmalari -->
+      <div class="grid grid-cols-3 gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10 mb-4">
+        <button type="button" id="tabMissionsBtn" class="touch-target rounded-xl py-2 px-1 text-[11px] sm:text-xs font-extrabold bg-amber-400 text-slate-950">
+          🎯 Missiyalar
+        </button>
+        <button type="button" id="tabMagazinBtn" class="touch-target rounded-xl py-2 px-1 text-[11px] sm:text-xs font-bold text-slate-200">
+          ⭐ Magazin
+        </button>
+        <button type="button" id="tabStoreBtn" class="touch-target rounded-xl py-2 px-1 text-[11px] sm:text-xs font-bold text-slate-200">
+          👑 Archa VIP
+        </button>
+      </div>
+
+      <!-- TAB 1: MISSIYALAR -->
+      <div id="shopTabMissions" class="space-y-2.5">
+        <div id="missionsList" class="space-y-2.5"></div>
+
+        <!-- Shaxsiy Referral Silka -->
+        <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl p-3.5 space-y-2 mt-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-cyan-200">👥 Do'st taklif qilish (+100 ❄️)</span>
+            <span class="text-[10px] bg-cyan-400/20 text-cyan-200 px-2 py-0.5 rounded-full font-bold">Cheksiz bonus</span>
+          </div>
+          <p class="text-[11px] text-slate-300">Ushbu shaxsiy havolangiz orqali kirgan har bir yangi do'stingiz uchun sizga <b>+100 ❄️</b> beriladi:</p>
+          <div class="flex items-center gap-2">
+            <input id="personalRefLinkInput" type="text" readonly class="touch-target flex-1 min-w-0 bg-black/35 border border-white/15 rounded-xl px-3 py-2 text-xs text-cyan-200 outline-none" />
+            <button id="copyRefLinkBtn" type="button" class="btn-gold touch-target px-3.5 py-2 rounded-xl font-extrabold text-xs whitespace-nowrap">
+              Nusxa 📋
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: QORYULDUZ ONLINE MAGAZIN (@qoryulduz) -->
+      <div id="shopTabMagazin" class="hidden space-y-3"></div>
+
+      <!-- TAB 3: ARCHA VIP DO'KON -->
+      <div id="shopTabStore" class="hidden space-y-2.5">
+        <div id="storeItemsList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Xabarnoma -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] text-center glass-card text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl border border-amber-400/40"></div>
 
@@ -913,9 +995,12 @@
 
     /* ==================== 1. TELEGRAM WEBAPP SDK INITSIALIZATSIYASI ==================== */
     const TELEGRAM_BOT_USERNAME = "qoryulduz_bot";
+    const OFFICIAL_CHANNEL_USERNAME = "qoryulduz";
+    const OFFICIAL_CHANNEL_URL = "https://t.me/qoryulduz";
     let tgWebApp = null;
     let currentTelegramUserId = "";
     let startParamTreeId = "";
+    let startParamRefId = "";
 
     function initTelegramWebApp() {
       try {
@@ -928,8 +1013,13 @@
           if (tgUser && tgUser.id) {
             currentTelegramUserId = String(tgUser.id);
           }
-          if (unsafe.start_param && String(unsafe.start_param).startsWith("t_")) {
-            startParamTreeId = String(unsafe.start_param).slice(2).trim();
+          if (unsafe.start_param) {
+            const sp = String(unsafe.start_param);
+            if (sp.startsWith("t_")) {
+              startParamTreeId = sp.slice(2).trim();
+            } else if (sp.startsWith("ref_")) {
+              startParamRefId = sp.slice(4).trim();
+            }
           }
           if (tgUser && tgUser.first_name) {
             const guestInp = document.getElementById("guestNameInput");
@@ -949,6 +1039,539 @@
 
     function getTelegramShareUrl(treeId) {
       return `https://t.me/${TELEGRAM_BOT_USERNAME}?start=t_${encodeURIComponent(treeId)}`;
+    }
+
+    /* ==================== 1.5 FOYDALANUVCHI BALANSI, MISSIYALAR & VIP DO'KON ==================== */
+    let userEconomy = {
+      uid: "",
+      coins: 50,
+      isVip: false,
+      streak: 1,
+      lastDailyAt: 0,
+      claimedMissions: [],
+      unlockedItems: [],
+      referralsCount: 0,
+      referredBy: ""
+    };
+
+    const MISSIONS_CATALOG = [
+      {
+        id: "daily_login",
+        icon: "📅",
+        title: "Kunlik kirish bonusi",
+        desc: "Har kuni kirib sovg'a tangalarini oling",
+        reward: 25,
+        type: "daily"
+      },
+      {
+        id: "create_tree",
+        icon: "🎄",
+        title: "O'z archangizni yarating",
+        desc: "Savollar tuzib shaxsiy archa oching",
+        reward: 60,
+        type: "auto_tree"
+      },
+      {
+        id: "subscribe_channel",
+        icon: "📢",
+        title: "QorYulduz kanaliga obuna bo'lish",
+        desc: "@qoryulduz — Stars & Premium onlayn magaziniga a'zo bo'ling",
+        reward: 100,
+        type: "channel_verify",
+        channel: "@qoryulduz",
+        url: OFFICIAL_CHANNEL_URL
+      }
+    ];
+
+    const MAGAZIN_PRODUCTS = [
+      {
+        id: "tg_stars",
+        icon: "⭐",
+        badge: "Ommabop",
+        title: "Telegram Stars (50 ⭐ — 10 000 ⭐)",
+        desc: "Profil, botlar va postlar uchun tezkor rasmiy yulduzlar",
+        url: OFFICIAL_CHANNEL_URL
+      },
+      {
+        id: "tg_premium",
+        icon: "💎",
+        badge: "1 / 3 / 6 / 12 oy",
+        title: "Telegram Premium Obuna",
+        desc: "Profilga yulduzcha, tez yuklash, ovozni matnga o'girish va boshqa imkoniyatlar",
+        url: OFFICIAL_CHANNEL_URL
+      },
+      {
+        id: "tg_gifts",
+        icon: "🎁",
+        badge: "Eksklyuziv",
+        title: "Telegram Sovg'alar & NFT",
+        desc: "Do'stlaringiz uchun noyob kolleksiya sovg'alari",
+        url: OFFICIAL_CHANNEL_URL
+      }
+    ];
+
+    const STORE_CATALOG = [
+      {
+        id: "vip_crown",
+        icon: "👑",
+        title: "Qirollik Oltin Toji",
+        desc: "Archa uchiga oltin toj bezagi va VIP maqomini beradi",
+        priceCoins: 150,
+        applyType: "topper",
+        applyValue: "crown"
+      },
+      {
+        id: "ice_crystal",
+        icon: "💎",
+        title: "Muz Kristall Bezak",
+        desc: "Archa uchiga yorqin muz kristallini o'rnatadi",
+        priceCoins: 100,
+        applyType: "topper",
+        applyValue: "crystal"
+      },
+      {
+        id: "purple_aurora",
+        icon: "🔮",
+        title: "Sehrli Binafsha Osmon",
+        desc: "Eksklyuziv sehrli binafsha orqa fon muhiti",
+        priceCoins: 120,
+        applyType: "theme",
+        applyValue: "theme-purple"
+      },
+      {
+        id: "mystery_pro",
+        icon: "🎭",
+        title: "Sirli Do'st PRO Nishoni",
+        desc: "Javoblarda maxsus VIP nishon bilan ajralib turing",
+        priceCoins: 200,
+        applyType: "badge",
+        applyValue: "pro"
+      }
+    ];
+
+    function getUserEconomyUid() {
+      if (currentTelegramUserId) return "tg_" + currentTelegramUserId;
+      try {
+        let guestUid = localStorage.getItem("qy_guest_uid");
+        if (!guestUid) {
+          guestUid = "u_" + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem("qy_guest_uid", guestUid);
+        }
+        return guestUid;
+      } catch (e) {
+        return "u_guest";
+      }
+    }
+
+    function getPersonalReferralLink(uid) {
+      return `https://t.me/${TELEGRAM_BOT_USERNAME}?start=ref_${encodeURIComponent(uid)}`;
+    }
+
+    function updateEconomyUI() {
+      const coinsText = `${Number(userEconomy.coins) || 0} ❄️`;
+      const badgeEl = document.getElementById("userCoinsBadge");
+      const shopCoinsEl = document.getElementById("shopCoinsDisplay");
+      const shopRefEl = document.getElementById("shopRefCountDisplay");
+      const shopVipEl = document.getElementById("shopVipStatusDisplay");
+      const refInputEl = document.getElementById("personalRefLinkInput");
+
+      if (badgeEl) badgeEl.textContent = coinsText;
+      if (shopCoinsEl) shopCoinsEl.textContent = coinsText;
+      if (shopRefEl) shopRefEl.textContent = `${userEconomy.referralsCount || 0} ta`;
+      if (shopVipEl) shopVipEl.textContent = userEconomy.isVip ? "👑 VIP" : "🎄 Oddiy";
+      if (refInputEl && userEconomy.uid) {
+        refInputEl.value = getPersonalReferralLink(userEconomy.uid);
+      }
+    }
+
+    function saveUserEconomyLocal() {
+      if (!userEconomy.uid) return;
+      try {
+        localStorage.setItem("qy_user_economy_" + userEconomy.uid, JSON.stringify(userEconomy));
+      } catch (e) {}
+    }
+
+    async function syncUserEconomyToCloud() {
+      saveUserEconomyLocal();
+      updateEconomyUI();
+      if (isFirebaseReady && db && userEconomy.uid) {
+        try {
+          await setDoc(doc(db, "users", userEconomy.uid), {
+            uid: userEconomy.uid,
+            coins: Number(userEconomy.coins) || 0,
+            isVip: Boolean(userEconomy.isVip),
+            streak: Number(userEconomy.streak) || 1,
+            lastDailyAt: Number(userEconomy.lastDailyAt) || 0,
+            claimedMissions: userEconomy.claimedMissions || [],
+            unlockedItems: userEconomy.unlockedItems || [],
+            referralsCount: Number(userEconomy.referralsCount) || 0,
+            referredBy: userEconomy.referredBy || "",
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }
+    }
+
+    async function addUserCoins(amount, toastMsg = "") {
+      userEconomy.coins = Math.max(0, (Number(userEconomy.coins) || 0) + Number(amount || 0));
+      await syncUserEconomyToCloud();
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function initUserEconomy() {
+      const uid = getUserEconomyUid();
+      userEconomy.uid = uid;
+      try {
+        const raw = localStorage.getItem("qy_user_economy_" + uid);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          userEconomy = { ...userEconomy, ...parsed, uid };
+        }
+      } catch (e) {}
+
+      const refUid = (urlParams.get("ref") || startParamRefId || "").trim();
+      if (refUid && refUid !== uid && !userEconomy.referredBy) {
+        userEconomy.referredBy = refUid;
+        userEconomy.coins = (Number(userEconomy.coins) || 50) + 30;
+        saveUserEconomyLocal();
+        if (isFirebaseReady && db) {
+          setDoc(doc(db, "users", refUid), {
+            coins: increment(100),
+            referralsCount: increment(1)
+          }, { merge: true }).catch(() => {});
+        }
+        setTimeout(() => {
+          showToast("🎁 Do'st taklifi bonusi: +30 ❄️ Qor Tangasi qo'shildi!");
+        }, 700);
+      }
+
+      updateEconomyUI();
+
+      if (isFirebaseReady && db) {
+        onSnapshot(doc(db, "users", uid), (snap) => {
+          if (snap.exists()) {
+            const cloud = snap.data();
+            userEconomy.coins = Math.max(Number(userEconomy.coins) || 0, Number(cloud.coins) || 0);
+            userEconomy.referralsCount = Math.max(Number(userEconomy.referralsCount) || 0, Number(cloud.referralsCount) || 0);
+            if (cloud.isVip) userEconomy.isVip = true;
+            saveUserEconomyLocal();
+            updateEconomyUI();
+          }
+        }, () => {});
+      }
+    }
+
+    function openTelegramUrlSafe(url) {
+      if (tgWebApp && typeof tgWebApp.openTelegramLink === "function" && url.startsWith("https://t.me/")) {
+        tgWebApp.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+
+    async function verifyChannelSubscription(btnEl, mission) {
+      if (!currentTelegramUserId) {
+        openTelegramUrlSafe(mission.url || OFFICIAL_CHANNEL_URL);
+        showToast("📢 Obunani avtomatik tekshirish uchun ilovani @qoryulduz_bot ichidan oching!");
+        return;
+      }
+
+      const origText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ Tekshirilmoqda...";
+
+      try {
+        const res = await fetch("/api/telegram", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "check_sub",
+            userId: currentTelegramUserId,
+            channel: mission.channel || "@qoryulduz"
+          })
+        });
+        const data = await res.json();
+
+        if (data && data.subscribed) {
+          if (!userEconomy.claimedMissions.includes(mission.id)) {
+            userEconomy.claimedMissions.push(mission.id);
+          }
+          playChime("win");
+          launchFireworksBurst();
+          await addUserCoins(mission.reward, `✅ @qoryulduz kanaliga obuna tasdiqlandi! +${mission.reward} ❄️`);
+          renderMissionsAndStore();
+          return;
+        }
+
+        if (data && data.botNotAdmin) {
+          showToast("⚠️ Tekshirish uchun @qoryulduz_bot ni @qoryulduz kanaliga Admin qiling!");
+        } else {
+          showToast("❌ Siz hali @qoryulduz kanaliga obuna bo'lmagansiz! Avval obuna bo'ling.");
+          openTelegramUrlSafe(mission.url || OFFICIAL_CHANNEL_URL);
+        }
+      } catch (err) {
+        showToast("⚠️ Tarmoq xatoligi. Qaytadan urinib ko'ring.");
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+    }
+
+    function renderMagazinTab() {
+      const box = document.getElementById("shopTabMagazin");
+      if (!box) return;
+
+      const promoClaimed = userEconomy.claimedMissions.includes("magazin_coupon_500");
+      const savedCoupon = (() => {
+        try { return localStorage.getItem("qy_magazin_coupon_" + userEconomy.uid) || ""; } catch (e) { return ""; }
+      })();
+
+      box.innerHTML = `
+        <div class="bg-gradient-to-br from-amber-400/20 via-sky-500/15 to-purple-500/20 border border-amber-400/35 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🛍️</span>
+              <div>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-white">QorYulduz Online Magazin</h3>
+                <div class="text-[11px] font-bold text-amber-300">@${OFFICIAL_CHANNEL_USERNAME} — Rasmiy kanal</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 px-2.5 py-1 rounded-full">24/7 Tezkor</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Telegram Stars, Telegram Premium va eksklyuziv sovg'alarni hamyonbop narxlarda va kafolat bilan xarid qiling!
+          </p>
+          <button type="button" id="openOfficialChannelBtn" class="btn-gold touch-target w-full py-2.5 px-4 rounded-xl font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>📢 @qoryulduz Magazin kanaliga kirish</span>
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          ${MAGAZIN_PRODUCTS.map((p) => `
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-lg flex-shrink-0">${p.icon}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-extrabold text-white">${p.title}</span>
+                    <span class="text-[9px] font-bold bg-cyan-400/20 text-cyan-200 px-1.5 py-0.5 rounded-full">${p.badge}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 leading-snug mt-0.5">${p.desc}</div>
+                </div>
+              </div>
+              <button type="button" data-magurl="${p.url}" class="mag-order-btn glass-pill touch-target px-3 py-2 rounded-xl text-xs font-extrabold text-amber-200 border-amber-400/35 whitespace-nowrap">
+                🛒 Ko'rish
+              </button>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="bg-cyan-500/10 border border-cyan-400/30 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-cyan-200">🎟️ 500 ❄️ Tanga = Magazin Bonus Kuponi</span>
+            <span class="text-[10px] font-bold bg-cyan-400/20 text-cyan-200 px-2 py-0.5 rounded-full">Chegirma</span>
+          </div>
+          <p class="text-[11px] text-slate-300">
+            500 ❄️ tanga yig'ib shaxsiy promo-kod oling va <b>@qoryulduz</b> magazinida Stars yoki Premium buyurtmasida taqdim eting!
+          </p>
+          ${
+            promoClaimed && savedCoupon
+              ? `<div class="flex items-center gap-2">
+                  <input type="text" readonly value="${savedCoupon}" class="touch-target flex-1 bg-black/35 border border-emerald-400/40 rounded-xl px-3 py-2 text-xs font-extrabold text-emerald-300 outline-none" />
+                  <button type="button" id="copyCouponBtn" class="btn-gold touch-target px-3 py-2 rounded-xl text-xs font-extrabold">Nusxa 📋</button>
+                </div>`
+              : `<button type="button" id="redeemCouponBtn" class="btn-telegram touch-target w-full py-2.5 rounded-xl text-xs font-extrabold">
+                  🎁 500 ❄️ evaziga Promo-kod olish
+                </button>`
+          }
+        </div>
+      `;
+
+      const openChBtn = document.getElementById("openOfficialChannelBtn");
+      if (openChBtn) openChBtn.onclick = () => openTelegramUrlSafe(OFFICIAL_CHANNEL_URL);
+
+      box.querySelectorAll(".mag-order-btn").forEach((btn) => {
+        btn.onclick = () => openTelegramUrlSafe(btn.dataset.magurl || OFFICIAL_CHANNEL_URL);
+      });
+
+      const copyCpnBtn = document.getElementById("copyCouponBtn");
+      if (copyCpnBtn && savedCoupon) {
+        copyCpnBtn.onclick = () => copyTextSafe(savedCoupon);
+      }
+
+      const redeemBtn = document.getElementById("redeemCouponBtn");
+      if (redeemBtn) {
+        redeemBtn.onclick = async () => {
+          if (userEconomy.coins < 500) {
+            showToast("❄️ Promo-kod uchun 500 ❄️ tanga kerak! Missiyalarni bajaring va do'st taklif qiling.");
+            return;
+          }
+          const code = "QY-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+          userEconomy.coins -= 500;
+          if (!userEconomy.claimedMissions.includes("magazin_coupon_500")) {
+            userEconomy.claimedMissions.push("magazin_coupon_500");
+          }
+          try {
+            localStorage.setItem("qy_magazin_coupon_" + userEconomy.uid, code);
+          } catch (e) {}
+          playChime("win");
+          await syncUserEconomyToCloud();
+          showToast(`🎟️ Promo-kod tayyor: ${code}! Uni @qoryulduz magazinida ko'rsating.`);
+          renderMagazinTab();
+        };
+      }
+    }
+
+    function renderMissionsAndStore() {
+      const mList = document.getElementById("missionsList");
+      const now = Date.now();
+      const oneDayMs = 24 * 60 * 60 * 1000;
+      const dailyReady = (now - (userEconomy.lastDailyAt || 0)) >= oneDayMs;
+      let hasOwnTree = false;
+      try {
+        hasOwnTree = Boolean(localStorage.getItem("qy_my_tree_id"));
+      } catch (e) {}
+
+      if (mList) {
+        mList.innerHTML = MISSIONS_CATALOG.map((m) => {
+          const isClaimed = m.type === "daily" ? !dailyReady : userEconomy.claimedMissions.includes(m.id);
+          let btnHtml = "";
+          if (isClaimed) {
+            btnHtml = `<span class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold whitespace-nowrap">✅ Olindi</span>`;
+          } else if (m.type === "auto_tree" && !hasOwnTree) {
+            btnHtml = `<button type="button" data-maction="create" class="touch-target px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-amber-200 text-xs font-bold whitespace-nowrap">🎄 Yaratish</button>`;
+          } else if (m.type === "channel_verify") {
+            btnHtml = `
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 flex-shrink-0">
+                <button type="button" data-mopen="${m.id}" class="glass-pill min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-cyan-200 border-cyan-400/35 whitespace-nowrap">📢 Kirish</button>
+                <button type="button" data-mverify="${m.id}" class="btn-gold min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap">✅ +${m.reward} ❄️ Tekshirish</button>
+              </div>
+            `;
+          } else {
+            btnHtml = `<button type="button" data-mclaim="${m.id}" class="btn-gold touch-target px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">+${m.reward} ❄️ Olish</button>`;
+          }
+
+          return `
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-lg flex-shrink-0">${m.icon}</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${m.title}</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">${m.desc}</div>
+                </div>
+              </div>
+              ${btnHtml}
+            </div>
+          `;
+        }).join("");
+
+        mList.querySelectorAll("[data-maction='create']").forEach((btn) => {
+          btn.onclick = () => {
+            document.getElementById("missionsShopModal").classList.add("hidden");
+            document.getElementById("missionsShopModal").classList.remove("flex");
+            openCreatorModal();
+          };
+        });
+
+        mList.querySelectorAll("[data-mopen]").forEach((btn) => {
+          btn.onclick = () => {
+            const mission = MISSIONS_CATALOG.find((x) => x.id === btn.dataset.mopen);
+            openTelegramUrlSafe((mission && mission.url) || OFFICIAL_CHANNEL_URL);
+          };
+        });
+
+        mList.querySelectorAll("[data-mverify]").forEach((btn) => {
+          btn.onclick = () => {
+            const mission = MISSIONS_CATALOG.find((x) => x.id === btn.dataset.mverify);
+            if (mission) verifyChannelSubscription(btn, mission);
+          };
+        });
+
+        mList.querySelectorAll("[data-mclaim]").forEach((btn) => {
+          btn.onclick = async () => {
+            const mid = btn.dataset.mclaim;
+            const mission = MISSIONS_CATALOG.find((x) => x.id === mid);
+            if (!mission) return;
+
+            if (mission.type === "daily") {
+              userEconomy.lastDailyAt = Date.now();
+              userEconomy.streak = (userEconomy.streak || 0) + 1;
+            } else {
+              if (!userEconomy.claimedMissions.includes(mid)) {
+                userEconomy.claimedMissions.push(mid);
+              }
+            }
+
+            playChime("win");
+            await addUserCoins(mission.reward, `🎉 +${mission.reward} ❄️ Qor Tangasi qo'shildi!`);
+            renderMissionsAndStore();
+          };
+        });
+      }
+
+      renderMagazinTab();
+
+      const sList = document.getElementById("storeItemsList");
+      if (sList) {
+        sList.innerHTML = STORE_CATALOG.map((item) => {
+          const owned = userEconomy.unlockedItems.includes(item.id);
+          return `
+            <div class="bg-white/5 border ${owned ? "border-emerald-400/35" : "border-white/10"} rounded-2xl p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-lg flex-shrink-0">${item.icon}</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${item.title}</div>
+                  <div class="text-[11px] text-slate-400 leading-snug">${item.desc}</div>
+                </div>
+              </div>
+              ${
+                owned
+                  ? `<button type="button" data-sapply="${item.id}" class="glass-pill touch-target px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 border-emerald-400/35 whitespace-nowrap">✨ Qo'llash</button>`
+                  : `<button type="button" data-sbuy="${item.id}" class="btn-gold touch-target px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap">${item.priceCoins} ❄️ Olish</button>`
+              }
+            </div>
+          `;
+        }).join("");
+
+        sList.querySelectorAll("[data-sbuy]").forEach((btn) => {
+          btn.onclick = async () => {
+            const item = STORE_CATALOG.find((x) => x.id === btn.dataset.sbuy);
+            if (!item) return;
+            if (userEconomy.coins < item.priceCoins) {
+              showToast(`❄️ Tangalar yetarli emas! Missiyalarni bajarib ${item.priceCoins} ❄️ yig'ing.`);
+              return;
+            }
+            userEconomy.coins -= item.priceCoins;
+            if (!userEconomy.unlockedItems.includes(item.id)) {
+              userEconomy.unlockedItems.push(item.id);
+            }
+            if (item.id === "vip_crown") userEconomy.isVip = true;
+            playChime("win");
+            await syncUserEconomyToCloud();
+            applyStoreItem(item);
+            renderMissionsAndStore();
+          };
+        });
+
+        sList.querySelectorAll("[data-sapply]").forEach((btn) => {
+          btn.onclick = () => {
+            const item = STORE_CATALOG.find((x) => x.id === btn.dataset.sapply);
+            if (item) applyStoreItem(item);
+          };
+        });
+      }
+    }
+
+    function applyStoreItem(item) {
+      if (item.applyType === "topper") {
+        appState.topper = item.applyValue;
+        applyThemeAndLights();
+      } else if (item.applyType === "theme") {
+        appState.bgTheme = item.applyValue;
+        applyThemeAndLights();
+      }
+      playChime("tap");
+      showToast(`✨ "${item.title}" faollashtirildi!`);
     }
 
     /* ==================== 2. FIREBASE MODULAR v10.12.2 SOZLAMALARI ==================== */
@@ -1129,6 +1752,8 @@
 
     let quizSession = {
       guestName: "",
+      realName: "",
+      isAnonymous: false,
       currentIndex: 0,
       userAnswers: [],
       score: 0,
@@ -1767,16 +2392,21 @@
         return;
       }
       const nameInput = document.getElementById("guestNameInput");
-      const name = (nameInput.value || "").trim();
-      if (!name) {
-        showToast("Avval ismingizni kiriting! 😊");
+      const rawName = (nameInput.value || "").trim();
+      const anonChecked = Boolean(document.getElementById("anonModeCheckbox")?.checked);
+      if (!rawName && !anonChecked) {
+        showToast("Avval ismingizni kiriting yoki Sirli Do'st rejimini tanlang! 😊");
         nameInput.focus();
         return;
       }
 
+      const displayName = anonChecked ? "🎭 Sirli Do'st" : rawName;
+
       playChime("tap");
       quizSession = {
-        guestName: name,
+        guestName: displayName,
+        realName: rawName || "Yashirin",
+        isAnonymous: anonChecked,
         currentIndex: 0,
         userAnswers: [],
         score: 0,
@@ -1856,6 +2486,9 @@
 
       const autoPayload = {
         guestName: quizSession.guestName,
+        realName: quizSession.realName,
+        isAnonymous: quizSession.isAnonymous,
+        isProBadge: userEconomy.unlockedItems.includes("mystery_pro"),
         score: quizSession.score,
         total,
         shape: quizSession.selectedShape,
@@ -1887,15 +2520,21 @@
       if (!quizSession.initialNotified && appState.treeId !== "demo") {
         quizSession.initialNotified = true;
         const details = formatAnswersForTelegram(quizSession.userAnswers);
+        const tgDisplayFriend = quizSession.isAnonymous
+          ? `🎭 Sirli Do'st (Haqiqiy ismi: ${quizSession.realName})`
+          : quizSession.guestName;
         sendTelegramNotification({
           treeId: appState.treeId,
-          friendName: quizSession.guestName,
+          friendName: tgDisplayFriend,
           score: quizSession.score,
           total,
           wish: "",
           details
         });
       }
+
+      // Ishtirok uchun +15 Qor Tangasi mukofoti
+      addUserCoins(15);
 
       setTimeout(() => {
         document.getElementById("quizModal").classList.add("hidden");
@@ -2047,9 +2686,12 @@
       // Faqat do'st maxsus tilak yozgan bo'lsa (yoki avval xabar ketmagan bo'lsa) tilakni Telegramga yuborish
       if (appState.treeId !== "demo" && (rawWish || !quizSession.initialNotified)) {
         quizSession.initialNotified = true;
+        const tgDisplayFriend = quizSession.isAnonymous
+          ? `🎭 Sirli Do'st (Haqiqiy ismi: ${quizSession.realName})`
+          : quizSession.guestName;
         sendTelegramNotification({
           treeId: appState.treeId,
-          friendName: quizSession.guestName,
+          friendName: tgDisplayFriend,
           score: quizSession.score,
           total,
           wish: wishText,
@@ -2066,7 +2708,7 @@
 
       playChime("hang");
       launchFireworksBurst();
-      showToast(`🎄 ${quizSession.guestName}ning o'yinchog'i archaga osildi!`);
+      showToast(`🎄 ${quizSession.guestName}ning o'yinchog'i archaga osildi! (+15 ❄️)`);
     }
 
     /* ==================== 13. DO'ST O'YINCHOG'I TAFSILOTI & REYTING ==================== */
@@ -2336,6 +2978,7 @@
       btn.disabled = false;
       btn.textContent = "✨ Archani yaratish va havola olish";
       playChime("win");
+      addUserCoins(60);
       showCreatorStep(3);
     }
 
@@ -3205,11 +3848,52 @@
       document.getElementById("copyLinkBtn").onclick = () => {
         copyTextSafe(document.getElementById("shareLinkInput").value);
       };
+
+      // Missiyalar & VIP Do'kon modali
+      document.getElementById("missionsShopBtn").onclick = () => {
+        updateEconomyUI();
+        renderMissionsAndStore();
+        const modal = document.getElementById("missionsShopModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+      document.getElementById("closeMissionsShopBtn").onclick = () => {
+        document.getElementById("missionsShopModal").classList.add("hidden");
+        document.getElementById("missionsShopModal").classList.remove("flex");
+      };
+      const setActiveShopTab = (activeTab) => {
+        const tabs = [
+          { btn: "tabMissionsBtn", panel: "shopTabMissions", key: "missions" },
+          { btn: "tabMagazinBtn", panel: "shopTabMagazin", key: "magazin" },
+          { btn: "tabStoreBtn", panel: "shopTabStore", key: "store" }
+        ];
+        tabs.forEach((t) => {
+          const isAct = t.key === activeTab;
+          const bEl = document.getElementById(t.btn);
+          const pEl = document.getElementById(t.panel);
+          if (bEl) {
+            bEl.className = isAct
+              ? "touch-target rounded-xl py-2 px-1 text-[11px] sm:text-xs font-extrabold bg-amber-400 text-slate-950"
+              : "touch-target rounded-xl py-2 px-1 text-[11px] sm:text-xs font-bold text-slate-200";
+          }
+          if (pEl) pEl.classList.toggle("hidden", !isAct);
+        });
+      };
+      document.getElementById("tabMissionsBtn").onclick = () => setActiveShopTab("missions");
+      document.getElementById("tabMagazinBtn").onclick = () => {
+        renderMagazinTab();
+        setActiveShopTab("magazin");
+      };
+      document.getElementById("tabStoreBtn").onclick = () => setActiveShopTab("store");
+      document.getElementById("copyRefLinkBtn").onclick = () => {
+        copyTextSafe(document.getElementById("personalRefLinkInput").value);
+      };
     }
 
     /* ==================== 19. ILOVANI ISHGA TUSHIRISH ==================== */
     window.addEventListener("DOMContentLoaded", () => {
       initTelegramWebApp();
+      initUserEconomy();
       initCanvasFX();
       initZoomAndPan();
       bindAllEvents();
