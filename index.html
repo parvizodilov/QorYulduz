@@ -999,8 +999,29 @@
     const OFFICIAL_CHANNEL_URL = "https://t.me/qoryulduz";
     let tgWebApp = null;
     let currentTelegramUserId = "";
+    let isVerifiedMainAdmin = false;
     let startParamTreeId = "";
     let startParamRefId = "";
+
+    async function verifyMainAdminWithServer(tgId) {
+      if (!tgId) {
+        isVerifiedMainAdmin = false;
+        syncTopManageButtonVisibility();
+        return;
+      }
+      try {
+        const res = await fetch("/api/telegram", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify_admin", userId: String(tgId) })
+        });
+        const data = await res.json();
+        isVerifiedMainAdmin = Boolean(data && data.isAdmin);
+      } catch (e) {
+        isVerifiedMainAdmin = false;
+      }
+      syncTopManageButtonVisibility();
+    }
 
     function initTelegramWebApp() {
       try {
@@ -1012,6 +1033,7 @@
           const tgUser = unsafe.user;
           if (tgUser && tgUser.id) {
             currentTelegramUserId = String(tgUser.id);
+            verifyMainAdminWithServer(currentTelegramUserId);
           }
           if (unsafe.start_param) {
             const sp = String(unsafe.start_param);
@@ -1429,7 +1451,7 @@
       const dailyReady = (now - (userEconomy.lastDailyAt || 0)) >= oneDayMs;
       let hasOwnTree = false;
       try {
-        hasOwnTree = Boolean(localStorage.getItem("qy_my_tree_id"));
+        hasOwnTree = Boolean(localStorage.getItem(getMyTreeStorageKey()));
       } catch (e) {}
 
       if (mList) {
@@ -1844,6 +1866,12 @@
       return res;
     }
 
+    function getMyTreeStorageKey() {
+      return currentTelegramUserId
+        ? "qy_my_tree_id_tg_" + currentTelegramUserId
+        : "qy_my_tree_id_guest";
+    }
+
     function getOwnedTreePinsMap() {
       try {
         return JSON.parse(localStorage.getItem("qy_owned_tree_pins") || "{}");
@@ -1854,10 +1882,7 @@
 
     function markTreeAsOwned(treeId, pin, tgId = currentTelegramUserId) {
       try {
-        localStorage.setItem("qy_my_tree_id", treeId);
-        if (tgId) {
-          localStorage.setItem("qy_my_tree_owner_tg", String(tgId));
-        }
+        localStorage.setItem(getMyTreeStorageKey(), treeId);
         const map = getOwnedTreePinsMap();
         map[treeId] = {
           pin: String(pin || getActiveSecretPin()),
@@ -1868,49 +1893,15 @@
     }
 
     function isCurrentUserTreeOwner() {
+      if (!isVerifiedMainAdmin) return false;
       const treeId = appState.treeId;
       if (!treeId || treeId === "demo") return false;
-
-      const treeOwnerTg = String(appState.ownerTgId || appState.telegramChatId || "");
-
-      // Telegram ichida ochilganda: faqat egasining Telegram ID si mos kelsa ruxsat beriladi
-      if (currentTelegramUserId) {
-        if (treeOwnerTg) {
-          const matched = treeOwnerTg === currentTelegramUserId;
-          if (matched) markTreeAsOwned(treeId, getActiveSecretPin(), currentTelegramUserId);
-          return matched;
-        }
-        try {
-          const map = getOwnedTreePinsMap();
-          const entry = map[treeId];
-          if (entry && typeof entry === "object" && entry.tgId) {
-            return String(entry.tgId) === currentTelegramUserId;
-          }
-          const savedOwnerTg = localStorage.getItem("qy_my_tree_owner_tg");
-          if (savedOwnerTg) {
-            return savedOwnerTg === currentTelegramUserId && localStorage.getItem("qy_my_tree_id") === treeId;
-          }
-        } catch (e) {}
-        return false;
-      }
-
-      // Telegramdan tashqaridagi brauzerda ochilganda: Telegram egasi biriktirilgan bo'lsa yashiriladi
-      if (treeOwnerTg) return false;
-      try {
-        const map = getOwnedTreePinsMap();
-        if (map[treeId]) {
-          if (typeof map[treeId] === "object" && map[treeId].tgId) return false;
-          return true;
-        }
-        return localStorage.getItem("qy_my_tree_id") === treeId && !localStorage.getItem("qy_my_tree_owner_tg");
-      } catch (e) {
-        return false;
-      }
+      return true;
     }
 
     function isBrowserCreatorOfTree(treeId) {
       if (!treeId || treeId === "demo") return false;
-      if (treeId === appState.treeId) return isCurrentUserTreeOwner();
+      if (isVerifiedMainAdmin) return true;
       try {
         const map = getOwnedTreePinsMap();
         const entry = map[treeId];
@@ -1925,14 +1916,10 @@
     }
 
     function canShowMyTreeShortcut(currentTreeId) {
+      if (!currentTelegramUserId) return false;
       try {
-        const savedMyId = localStorage.getItem("qy_my_tree_id");
-        if (!savedMyId || savedMyId === currentTreeId) return false;
-        const savedOwnerTg = localStorage.getItem("qy_my_tree_owner_tg") || "";
-        if (currentTelegramUserId) {
-          return Boolean(savedOwnerTg) && savedOwnerTg === currentTelegramUserId;
-        }
-        return !savedOwnerTg;
+        const savedMyId = localStorage.getItem(getMyTreeStorageKey());
+        return Boolean(savedMyId && savedMyId !== currentTreeId);
       } catch (e) {
         return false;
       }
@@ -3042,6 +3029,7 @@
     }
 
     function openManageModal() {
+      if (!isVerifiedMainAdmin) return;
       const modal = document.getElementById("manageModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -3548,7 +3536,7 @@
 
       document.getElementById("myTreeBtn").onclick = () => {
         try {
-          const myId = localStorage.getItem("qy_my_tree_id");
+          const myId = localStorage.getItem(getMyTreeStorageKey());
           if (myId) {
             window.history.pushState({}, "", `?t=${myId}`);
             subscribeToTree(myId);
@@ -3556,11 +3544,11 @@
         } catch (e) {}
       };
 
-      // Yashirin kirish: faqat archaning haqiqiy egasi QorYulduz yozuvini 3 marta bosganda ochiladi
+      // Yashirin kirish: faqat asosiy egasi QorYulduz yozuvini 3 marta bosganda ochiladi
       let logoTapCount = 0;
       let logoTapTimer = null;
       document.getElementById("brandLogoTrigger").onclick = () => {
-        if (!isCurrentUserTreeOwner()) return;
+        if (!isVerifiedMainAdmin || !isCurrentUserTreeOwner()) return;
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
         logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
