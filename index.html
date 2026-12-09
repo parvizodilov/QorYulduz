@@ -59,18 +59,32 @@
     }
 
     .glass-pill {
-      background: rgba(15, 23, 42, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .glass-card {
-      background: rgba(11, 18, 36, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(11, 18, 36, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Mobil telefonlarda GPU yuklamasini kamaytirish */
+    @media (max-width: 640px) {
+      .glass-pill {
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+      .glass-card {
+        background: rgba(11, 18, 36, 0.96);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
     }
 
     .btn-gold {
@@ -88,25 +102,29 @@
     }
 
     @keyframes bulbGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.42; transform: scale(0.84); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
     .bulb-anim {
-      transform-box: fill-box;
-      transform-origin: center;
+      will-change: opacity;
       animation: bulbGlow 1.6s infinite ease-in-out;
     }
     .bulb-fast { animation-duration: 0.6s; }
     .bulb-calm { animation-duration: 3s; }
 
     @keyframes topperFloat {
-      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.9)); }
-      50% { transform: scale(1.08) rotate(3deg); filter: drop-shadow(0 0 22px rgba(253, 224, 71, 1)); }
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.07) rotate(3deg); }
     }
     .topper-anim {
       transform-box: fill-box;
       transform-origin: center;
+      will-change: transform;
       animation: topperFloat 2.8s infinite ease-in-out;
+    }
+
+    #treeTransformBox {
+      will-change: transform;
     }
 
     @keyframes modalPop {
@@ -238,10 +256,10 @@
 
   <!-- ==================== 2. MARKAZIY INTERAKTIV ARCHA SAHNASI ==================== -->
   <main id="treeStage" class="relative z-10 flex-1 w-full max-w-[100vw] flex items-center justify-center py-2 overflow-hidden min-h-[290px] sm:min-h-[420px]">
-    <div class="absolute w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute w-[280px] h-[280px] sm:w-[420px] sm:h-[420px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 70%);"></div>
 
     <div id="treeTransformBox" class="origin-center transition-transform duration-150 ease-out flex items-center justify-center" style="transform: translate(0px, 0px) scale(1);">
-      <svg id="treeSvg" viewBox="0 0 400 540" class="h-[44dvh] sm:h-[58dvh] min-h-[260px] max-h-[540px] w-auto max-w-[92vw] drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]">
+      <svg id="treeSvg" viewBox="0 0 400 540" class="h-[44dvh] sm:h-[58dvh] min-h-[260px] max-h-[540px] w-auto max-w-[92vw]">
         <defs>
           <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#10b981" />
@@ -1186,19 +1204,21 @@
       const layer = document.getElementById("treeTopperLayer");
       if (!layer) return;
       const t = appState.topper || "star";
+      const glowHalo = `<circle cx="0" cy="0" r="28" fill="rgba(253, 224, 71, 0.22)" />`;
       if (t === "snow") {
         layer.innerHTML = `
+          <circle cx="0" cy="0" r="28" fill="rgba(56, 189, 248, 0.22)" />
           <g stroke="#e0f2fe" stroke-width="3.6" stroke-linecap="round">
             <line x1="0" y1="-22" x2="0" y2="22"/><line x1="-22" y1="0" x2="22" y2="0"/>
             <line x1="-16" y1="-16" x2="16" y2="16"/><line x1="-16" y1="16" x2="16" y2="-16"/>
           </g>
           <circle cx="0" cy="0" r="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>`;
       } else if (t === "crown") {
-        layer.innerHTML = `<path d="M-18,12 L-18,-8 L-8,3 L0,-16 L8,3 L18,-8 L18,12 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
+        layer.innerHTML = `${glowHalo}<path d="M-18,12 L-18,-8 L-8,3 L0,-16 L8,3 L18,-8 L18,12 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
       } else if (t === "crystal") {
-        layer.innerHTML = `<polygon points="0,-24 18,0 0,24 -18,0" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.2"/>`;
+        layer.innerHTML = `<circle cx="0" cy="0" r="28" fill="rgba(56, 189, 248, 0.22)" /><polygon points="0,-24 18,0 0,24 -18,0" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2.2"/>`;
       } else {
-        layer.innerHTML = `<polygon points="0,-24 7,-8 24,-8 10,3 15,20 0,10 -15,20 -10,3 -24,-8 -7,-8" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
+        layer.innerHTML = `${glowHalo}<polygon points="0,-24 7,-8 24,-8 10,3 15,20 0,10 -15,20 -10,3 -24,-8 -7,-8" fill="#fbbf24" stroke="#fef08a" stroke-width="2"/>`;
       }
     }
 
@@ -1223,11 +1243,18 @@
       const colors = palettes[appState.lightMode] || palettes.colorful;
       const speedClass = appState.lightMode === "disco" ? "bulb-fast" : appState.lightMode === "ice" ? "bulb-calm" : "";
 
-      layer.innerHTML = pts.map(([x, y], i) => {
+      // 30 ta alohida animatsiya o'rniga 3 ta guruhda GPU-tezlashtirilgan miltillash
+      const groups = [[], [], []];
+      pts.forEach(([x, y], i) => {
         const c = colors[i % colors.length];
-        const delay = (i * 0.14).toFixed(2);
-        return `<circle cx="${x}" cy="${y}" r="4.2" fill="${c}" class="bulb-anim ${speedClass}" style="animation-delay:${delay}s; filter: drop-shadow(0 0 6px ${c});"/>`;
-      }).join("");
+        groups[i % 3].push(
+          `<circle cx="${x}" cy="${y}" r="8" fill="${c}" opacity="0.28"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`
+        );
+      });
+
+      layer.innerHTML = groups.map((items, gIdx) =>
+        `<g class="bulb-anim ${speedClass}" style="animation-delay:${(gIdx * 0.52).toFixed(2)}s;">${items.join("")}</g>`
+      ).join("");
     }
 
     function renderOrnaments() {
@@ -2336,26 +2363,31 @@
 
     function initZoomAndPan() {
       const stage = document.getElementById("treeStage");
+      const box = document.getElementById("treeTransformBox");
       let dragging = false;
       let startX = 0;
       let startY = 0;
 
       document.getElementById("zoomInBtn").onclick = () => {
+        box.style.transition = "transform 150ms ease-out";
         treeZoom = Math.min(2.3, +(treeZoom + 0.25).toFixed(2));
         applyTreeTransform();
       };
       document.getElementById("zoomOutBtn").onclick = () => {
+        box.style.transition = "transform 150ms ease-out";
         treeZoom = Math.max(0.75, +(treeZoom - 0.25).toFixed(2));
         if (treeZoom <= 1) treePan = { x: 0, y: 0 };
         applyTreeTransform();
       };
       document.getElementById("resetZoomBtn").onclick = () => {
+        box.style.transition = "transform 150ms ease-out";
         treeZoom = 1;
         treePan = { x: 0, y: 0 };
         applyTreeTransform();
       };
 
       stage.addEventListener("dblclick", () => {
+        box.style.transition = "transform 180ms ease-out";
         treeZoom = treeZoom > 1.1 ? 1 : 1.75;
         if (treeZoom === 1) treePan = { x: 0, y: 0 };
         applyTreeTransform();
@@ -2364,6 +2396,7 @@
       stage.addEventListener("pointerdown", (e) => {
         if (e.target.closest(".ornament-node") || e.target.closest("button")) return;
         dragging = true;
+        box.style.transition = "none";
         startX = e.clientX - treePan.x;
         startY = e.clientY - treePan.y;
       });
@@ -2373,38 +2406,22 @@
         treePan.x = e.clientX - startX;
         treePan.y = e.clientY - startY;
         applyTreeTransform();
-      });
+      }, { passive: true });
 
-      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        dragging = false;
+        box.style.transition = "transform 150ms ease-out";
+      });
     }
 
     /* ==================== 15. YULDUZLAR, QOR VA MUSHAKBOZLIK CANVAS ==================== */
     let fireworksList = [];
-
-    function launchFireworksBurst() {
-      const canvas = document.getElementById("fxCanvas");
-      const palette = ["#fde047", "#38bdf8", "#f43f5e", "#4ade80", "#c084fc"];
-      for (let b = 0; b < 3; b++) {
-        const cx = canvas.width * (0.25 + Math.random() * 0.5);
-        const cy = canvas.height * (0.18 + Math.random() * 0.35);
-        const col = palette[Math.floor(Math.random() * palette.length)];
-        for (let p = 0; p < 34; p++) {
-          const angle = (Math.PI * 2 * p) / 34;
-          const speed = 1.6 + Math.random() * 3.4;
-          fireworksList.push({
-            x: cx, y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            alpha: 1,
-            color: col
-          });
-        }
-      }
-    }
-
+// ... existing code ... -->
     function initCanvasFX() {
       const canvas = document.getElementById("fxCanvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const isMobileScreen = () => window.innerWidth < 640;
 
       function resize() {
         canvas.width = window.innerWidth;
@@ -2413,55 +2430,85 @@
       resize();
       window.addEventListener("resize", resize);
 
-      const stars = Array.from({ length: 85 }, () => ({
+      const starCount = isMobileScreen() ? 42 : 85;
+      const maxSnow = isMobileScreen() ? 55 : 110;
+
+      const stars = Array.from({ length: starCount }, (_, idx) => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height * 0.72,
-        r: Math.random() * 1.4 + 0.4,
-        phase: Math.random() * Math.PI * 2
+        r: Math.random() * 1.3 + 0.5,
+        bucket: idx % 3
       }));
 
-      const snow = Array.from({ length: 120 }, () => ({
+      const snow = Array.from({ length: maxSnow }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.3 + 0.8,
-        vy: Math.random() * 0.9 + 0.4,
-        vx: (Math.random() - 0.5) * 0.4
+        r: Math.random() * 2.1 + 0.9,
+        vy: Math.random() * 0.85 + 0.45,
+        vx: (Math.random() - 0.5) * 0.35
       }));
 
-      function frame() {
+      const modalIds = ["quizModal", "studioModal", "creatorModal", "manageModal", "leaderboardModal"];
+      function isAnyFullscreenModalOpen() {
+        return modalIds.some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+      }
+
+      let lastFrameTime = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (document.hidden) return;
+        // Modal ochiq paytda orqa fon animatsiyasini tejash (60fps UI uchun)
+        if (isAnyFullscreenModalOpen() && fireworksList.length === 0) return;
+
+        const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 16.67, 2.5) : 1;
+        lastFrameTime = now;
+
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const t = Date.now() * 0.002;
-        stars.forEach((s) => {
-          const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t + s.phase));
-          ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+        const t = now * 0.002;
+        // Yulduzlarni 3 ta guruhda chizish (85 ta alohida fill o'rniga 3 ta)
+        for (let b = 0; b < 3; b++) {
+          const alpha = (0.3 + 0.45 * (0.5 + 0.5 * Math.sin(t + b * 2.1))).toFixed(2);
+          ctx.fillStyle = `rgba(255,255,255,${alpha})`;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        const speedMult = appState.snowIntensity === "blizzard" ? 2.5 : appState.snowIntensity === "light" ? 0.45 : 1;
-        const activeSnowCount = appState.snowIntensity === "light" ? 45 : appState.snowIntensity === "blizzard" ? snow.length : 80;
-
-        ctx.fillStyle = "rgba(255,255,255,0.72)";
-        for (let i = 0; i < activeSnowCount; i++) {
-          const f = snow[i];
-          f.y += f.vy * speedMult;
-          f.x += (f.vx + Math.sin(t * 0.5 + f.y * 0.01) * 0.25) * speedMult;
-          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-          if (f.x > canvas.width) f.x = 0;
-          if (f.x < 0) f.x = canvas.width;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          for (let i = b; i < stars.length; i += 3) {
+            const s = stars[i];
+            ctx.moveTo(s.x + s.r, s.y);
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          }
           ctx.fill();
         }
 
+        const speedMult = (appState.snowIntensity === "blizzard" ? 2.3 : appState.snowIntensity === "light" ? 0.5 : 1) * dt;
+        const activeSnowCount = Math.min(
+          snow.length,
+          appState.snowIntensity === "light" ? 28 : appState.snowIntensity === "blizzard" ? maxSnow : Math.round(maxSnow * 0.7)
+        );
+
+        // Barcha qor parchalarini bitta batch siklida chizish
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        ctx.beginPath();
+        for (let i = 0; i < activeSnowCount; i++) {
+          const f = snow[i];
+          f.y += f.vy * speedMult;
+          f.x += (f.vx + Math.sin(t * 0.5 + f.y * 0.01) * 0.22) * speedMult;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+          ctx.moveTo(f.x + f.r, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+
         for (let i = fireworksList.length - 1; i >= 0; i--) {
           const p = fireworksList[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.045;
-          p.alpha -= 0.018;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 0.045 * dt;
+          p.alpha -= 0.018 * dt;
           if (p.alpha <= 0) {
             fireworksList.splice(i, 1);
             continue;
@@ -2473,8 +2520,6 @@
           ctx.fill();
         }
         ctx.globalAlpha = 1;
-
-        requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     }
